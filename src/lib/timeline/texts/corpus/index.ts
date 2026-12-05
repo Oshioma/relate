@@ -20,6 +20,7 @@ import { MEMPHITE_THEOLOGY_CORPUS } from "./memphite-theology";
 import { AMDUAT_CORPUS } from "./amduat";
 import { BOOK_OF_GATES_CORPUS } from "./book-of-gates";
 import { HEAVENLY_COW_CORPUS } from "./heavenly-cow";
+import { BOOKS_OF_BREATHING_CORPUS } from "./books-of-breathing";
 import { HORTULANUS_CORPUS } from "./hortulanus";
 import { TURBA_CORPUS } from "./turba-philosophorum";
 import { CRITIAS_CORPUS, TIMAEUS_CORPUS } from "./plato";
@@ -59,6 +60,7 @@ import { PLAIN_MEMPHITE_THEOLOGY } from "./plain/memphite-theology";
 import { PLAIN_AMDUAT } from "./plain/amduat";
 import { PLAIN_BOOK_OF_GATES } from "./plain/book-of-gates";
 import { PLAIN_HEAVENLY_COW } from "./plain/heavenly-cow";
+import { PLAIN_BOOKS_OF_BREATHING } from "./plain/books-of-breathing";
 import { PLAIN_HORTULANUS } from "./plain/hortulanus";
 import { PLAIN_TURBA } from "./plain/turba-philosophorum";
 import { PLAIN_PISTIS_SOPHIA } from "./plain/pistis-sophia";
@@ -93,6 +95,7 @@ export const ALL_CORPORA: TextCorpusFile[] = [
   withPlainWords(AMDUAT_CORPUS, PLAIN_AMDUAT),
   withPlainWords(BOOK_OF_GATES_CORPUS, PLAIN_BOOK_OF_GATES),
   withPlainWords(HEAVENLY_COW_CORPUS, PLAIN_HEAVENLY_COW),
+  withPlainWords(BOOKS_OF_BREATHING_CORPUS, PLAIN_BOOKS_OF_BREATHING),
   withPlainWords(TIMAEUS_CORPUS, PLAIN_TIMAEUS),
   withPlainWords(CRITIAS_CORPUS, PLAIN_CRITIAS),
   withPlainWords(HERMETICA_CORPUS, PLAIN_HERMETICA),

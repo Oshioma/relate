@@ -30,6 +30,7 @@ import { PLAIN_MEMPHITE_THEOLOGY } from "./memphite-theology";
 import { PLAIN_AMDUAT } from "./amduat";
 import { PLAIN_BOOK_OF_GATES } from "./book-of-gates";
 import { PLAIN_HEAVENLY_COW } from "./heavenly-cow";
+import { PLAIN_BOOKS_OF_BREATHING } from "./books-of-breathing";
 import { PLAIN_PTAHHOTEP } from "./ptahhotep";
 import { PLAIN_PYRAMID_TEXTS } from "./pyramid-texts";
 import { PLAIN_SECRETUM } from "./secretum";
@@ -53,6 +54,7 @@ const PLAIN: Record<string, Record<string, string>> = {
   "egy.amduat": PLAIN_AMDUAT,
   "egy.book-of-gates": PLAIN_BOOK_OF_GATES,
   "egy.heavenly-cow": PLAIN_HEAVENLY_COW,
+  "egy.books-of-breathing": PLAIN_BOOKS_OF_BREATHING,
   "greek.timaeus": PLAIN_TIMAEUS,
   "greek.critias": PLAIN_CRITIAS,
   "herm.corpus-hermeticum": PLAIN_HERMETICA,
@@ -313,6 +315,22 @@ test("every chapter of Babbitt's Plutarch, On Isis and Osiris, has plain words t
   assert.match(PLAIN_PLUTARCH_ISIS_OSIRIS["greek.plut.19"], /Harpocrates/);
   assert.match(PLAIN_PLUTARCH_ISIS_OSIRIS["greek.plut.46"], /Zoroaster/);
   assert.match(PLAIN_PLUTARCH_ISIS_OSIRIS["greek.plut.80"], /kyphi/);
+});
+
+test("every section of de Horrack's First Book of Breathing has plain words that say they report the text's religious claim, and only those", () => {
+  const breath = ALL_CORPORA.find((c) => c.workKey === "egy.books-of-breathing")!;
+  const withText = breath.passages.filter((p) => p.layers.some((l) => l.key === "eng-1875")).map((p) => p.key);
+  assert.deepEqual(Object.keys(PLAIN_BOOKS_OF_BREATHING).sort(), [...withText].sort());
+  assert.equal(withText.length, 15);
+  // Every paraphrase reports what the text says, and calls its promise a claim, not a fact.
+  for (const [key, words] of Object.entries(PLAIN_BOOKS_OF_BREATHING)) {
+    assert.match(words, /^The text (says|gives|calls|asks)/, key);
+    assert.match(words, /This is the text's religious claim, not a fact\.$/, key);
+  }
+  // Isis and Thoth as makers of the book are the text's own claims.
+  assert.match(PLAIN_BOOKS_OF_BREATHING["egy.breath.1"], /That Isis made it is the text's own claim\./);
+  assert.match(PLAIN_BOOKS_OF_BREATHING["egy.breath.5"], /That Thoth writes the book is the text's own claim\./);
+  assert.match(PLAIN_BOOKS_OF_BREATHING["egy.breath.13"], /chapter 125 of the Book of the Dead/);
 });
 
 test("every chapter of Robbins's Ptolemy, Tetrabiblos, has plain words that name Ptolemy and call his doctrine a claim, and only those", () => {

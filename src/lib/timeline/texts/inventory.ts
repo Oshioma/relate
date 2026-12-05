@@ -1491,6 +1491,92 @@ export const INVENTORY_SOURCES: SeedSource[] = [
       "Cited, second-hand, for Wolfgang Hübner's edition, which was not read: 'The latest critical Greek edition, by Wolfgang Hübner, was published by Teubner in 1998' (Claudii Ptolemaei opera quae exstant omnia 1, Apotelesmatika, Stuttgart and Leipzig), 'Based on 33 complete and 14 partial manuscripts', and Hübner's preference for the title Apotelesmatika ('(books on) effects'); and for the first printed Latin, Egidio Tebaldi's translation from the Arabic, 'first published by Erhard Ratdolt in 1484'. Also for its summary that Ptolemy's 'account of stellar effects was expressed in terms of the four Aristotelian qualities (hot, cold, wet, and dry)'. None of the scholarship it cites was read.",
   },
   {
+    key: "de-horrack-1875-respirations",
+    title: "The Book of Respirations, translated by P. J. de Horrack, in Records of the Past, being English Translations of the Assyrian and Egyptian Monuments, vol. IV: Egyptian Texts",
+    author: "P. J. de Horrack (trans.); S. Birch (ed. of the series)",
+    publisher: "Samuel Bagster and Sons, London, for the Society of Biblical Archaeology",
+    publishedYear: 1875,
+    reference:
+      "Vol. IV, pp. 119–128: de Horrack's introduction (pp. 119–120) and his English (pp. 121–128) in fifteen marginally numbered sections (1–10, 11a, 11b, 12–14), with 22 footnotes numbered page by page; read on the page images of the University of Toronto copy (archive.org recordsofpastbei04sociuoft), every page; Birch's preface to the volume is dated '1st July, 1875'",
+    url: "https://archive.org/details/recordsofpastbei04sociuoft",
+    sourceType: "primary",
+    notes:
+      "The English imported. Public domain: published in 1875, and the translator, Philippe-Jacques de Horrack, was born on 7 September 1820 and died on 5 October 1902 (Virey's biographical notice: see de-horrack-1907-oeuvres). The copy text is the OCR of the Princeton copy, voted word by word against the OCR of four other copies and read on the page images of the Toronto copy; every decision and hand correction is in scripts/texts/de-horrack-breathing.py. Cited also for what de Horrack's introduction says: the manuscript 'belongs to the Museum of the Louvre in Paris, where it is registered under the No. 3284, (Devéria, Catalogue des MS. égypt. p. 132)'; 'It probably dates from the epoch of the Ptolemies. It is in hieratic writing'; the name 'Book of Respirations, or Book of the Breaths of Life according to Mr. Le Page Renouf's ingenious interpretation'; that the book 'seems to have been deposited exclusively with the mummies of the priests and priestesses of the god Ammon-Ra, if we may judge from the titles inserted into the manuscripts'; that Brugsch published a Berlin copy in 1851 'under the title of Shaï an Sinsin, sive liber Metempsychosis'; that a few corrupt passages were restored from other Louvre copies; and that it 'has a great analogy with that of the Lamentations of Isis and Nephthys'. The introduction itself is not imported.",
+  },
+  {
+    key: "records-of-the-past-iv-scans",
+    title: "Records of the Past, vol. IV: Egyptian Texts (1875), five copies on archive.org",
+    author: "S. Birch (ed.)",
+    publisher: "Internet Archive (scans of the printed volume)",
+    reference:
+      "archive.org: recordsofpastbei04unse (Princeton Theological Seminary Library; the copy text), recordsofpastbei04sociuoft (University of Toronto; its page images used for all proofreading), recordsofpastbei04sociiala (University of California Libraries), recordsofthepast04unknuoft (Trinity College, Toronto) and recordsofpastbei04lond (Brigham Young University, vols. II and IV bound together); their OCR text read in December 2026",
+    url: "https://archive.org/details/recordsofpastbei04unse",
+    sourceType: "historical_document",
+    notes:
+      "The witnesses of the vote: five physical copies of the one 1875 printing (same pages, same line breaks). Their OCR was compared word by word with the copy text; wherever three of the four other copies agreed on another reading the place was flagged and looked at on the page image. Eight places were flagged, all of them the row of dots on p. 128 that no OCR reads; no printed reading had to be taken against the copy text. Thirty-nine corrections were made by hand to the copy text's OCR (13 section numerals and 20 footnote numbers read into the lines, three misreadings, the semicolon after 'West', the row of dots and the rule before the closing rubric), each checked on the page images; 17 lines the printer turned over were joined to the lines they finish.",
+  },
+  {
+    key: "de-horrack-1907-oeuvres",
+    title: "P.-J. de Horrack, Œuvres diverses, publiées sous la direction de Ph. Virey et G. Maspero",
+    author: "Philippe-Jacques de Horrack; Philippe Virey (biographical notice)",
+    publisher: "Ernest Leroux, Paris",
+    publishedYear: 1907,
+    reference: "Virey's 'Notice biographique de Philippe-Jacques de Horrack' at the front, and the reprint of 'The Book of Respirations' (pp. 99 ff.); read in the archive.org OCR of oeuvresdiversesp00horruoft",
+    url: "https://archive.org/details/oeuvresdiversesp00horruoft",
+    sourceType: "historical_document",
+    notes:
+      "Cited for de Horrack's dates ('Philippe-Jacques DE HORRACK 1820-1902'; born at Frankfurt am Main on 7 September 1820; died on 5 October 1902), on which the public-domain status of his English rests; for the note that the translation 'parut dans les Records of the Past, 1re Série, t. IV, p. 119-128' (and, on the reprint, '1875'); for his letter to Chabas of 1 December 1873, which says Chabas's notes let him complete 'la traduction du Shai-en-Sinsin', just sent to Birch; and for his French edition of 1877, Le Livre des Respirations (Paris: Klincksieck), which was not read. The 1907 reprint of the English is a resetting that differs from the 1875 print in places (it drops lines and reads 'health' for 'breath' in section 3), so it was not used as a witness.",
+  },
+  {
+    key: "wikipedia-books-of-breathing",
+    title: "Books of Breathing",
+    author: "Wikipedia contributors",
+    publisher: "Wikipedia",
+    reference: "https://en.wikipedia.org/wiki/Books_of_Breathing, read for this import in December 2026 through the site's raw wikitext",
+    url: "https://en.wikipedia.org/wiki/Books_of_Breathing",
+    sourceType: "encyclopedia",
+    notes:
+      "Cited, second-hand, for the period of the texts: 'The earliest known copy dates to circa 350 BC' (citing Hornung 1999, pp. 23–25) and 'Other copies come from the Ptolemaic Kingdom and Roman Egypt, as late as the 2nd century AD' (citing Smith 2009); for the statement that it 'is a simplified form of the Book of the Dead'; for the ancient titles, 'The Letter for Breathing Which Isis Made for Her Brother Osiris, The First Letter for Breathing' and 'The Second Letter for Breathing', which are often confused with each other (citing Smith 2009); for 'breathing' as a metaphor for all the aspects of life the dead hoped to regain; and for the statement that some of the Joseph Smith papyri are parts of the Books of Breathing (citing Ritner 2013). None of the scholarship it cites was read.",
+  },
+  {
+    key: "wikipedia-breathing-permit-of-hor",
+    title: "Breathing Permit of Hôr",
+    author: "Wikipedia contributors",
+    publisher: "Wikipedia",
+    reference: "https://en.wikipedia.org/wiki/Breathing_Permit_of_H%C3%B4r, read for this import in December 2026 through the site's raw wikitext",
+    url: "https://en.wikipedia.org/wiki/Breathing_Permit_of_H%C3%B4r",
+    sourceType: "encyclopedia",
+    notes:
+      "Cited, second-hand, for the papyrus of Hôr (Horos), a Theban priest of Amon-Re: 'a Ptolemaic-era (305–30 BCE) funerary text'; its handwriting identified (by Baer) as 'of the late Ptolemaic or early Roman Period, about the time of Christ', with Quaegebeur suggesting the first half of the second century BC; that it came to Joseph Smith in 1835 among the Joseph Smith Papyri, from which he said he translated the Book of Abraham; that fragments were found in the Metropolitan Museum of Art in 1966 and are owned by the Church of Jesus Christ of Latter-day Saints. Also for the range it gives the Ptolemaic period. None of the scholarship it cites was read.",
+  },
+  {
+    key: "smith-2009-traversing-eternity",
+    title: "Traversing Eternity: Texts for the Afterlife from Ptolemaic and Roman Egypt",
+    author: "Mark Smith",
+    publisher: "Oxford University Press",
+    publishedYear: 2009,
+    sourceType: "academic_book",
+    notes: "A modern English translation of the Books of Breathing, among other late funerary texts; in copyright, not read. Known here only from the Wikipedia article 'Books of Breathing', which cites it for the dates of the copies and the ancient titles.",
+  },
+  {
+    key: "goyon-1972-rituels-funeraires",
+    title: "Rituels funéraires de l'ancienne Égypte",
+    author: "Jean-Claude Goyon",
+    publisher: "Éditions du Cerf, Paris (Littératures anciennes du Proche-Orient 4)",
+    publishedYear: 1972,
+    sourceType: "academic_book",
+    notes: "A French translation of the Books of Breathing among other funerary rituals; in copyright. Named in the brief for this stage and not read: known here by name only.",
+  },
+  {
+    key: "herbin-2008-books-of-breathing-bm",
+    title: "Books of Breathing and Related Texts (Catalogue of the Books of the Dead and Other Religious Texts in the British Museum, vol. IV)",
+    author: "François-René Herbin",
+    publisher: "British Museum Press, London",
+    publishedYear: 2008,
+    sourceType: "academic_book",
+    notes: "The catalogue and edition of the British Museum's Books of Breathing; in copyright. Named in the brief for this stage and not read: known here by name only.",
+  },
+  {
     key: "waite-1896-turba",
     title:
       "The Turba Philosophorum or Assembly of the Sages, called also the Book of Truth in the Art and the Third Pythagorical Synod: an ancient alchemical treatise translated from the Latin, the chief readings of the shorter codex, parallels from the Greek alchemists, and explanations of obscure terms",
@@ -2473,6 +2559,115 @@ export const INVENTORY: InventoryWork[] = [
     prominence: 3,
   },
   {
+    // Brief item 10 listed the Books of Breathing among the proposed members
+    // of egy.temple-ritual; the First Book of Breathing is imported here as
+    // its own work, in de Horrack's English of 1875 from the Louvre papyrus
+    // no. 3284. No timeline record is about the Books of Breathing, so a new
+    // event anchors it.
+    workKey: "egy.books-of-breathing",
+    passagePrefix: "egy.breath",
+    briefItem: 10,
+    title: "The First Book of Breathing, in de Horrack's English (1875)",
+    alternativeTitles: [
+      "Book of Breathing",
+      "Books of Breathing",
+      "Book of Respirations",
+      "Shai en sensen",
+      "Shaï an Sinsin",
+      "The Letter for Breathing Which Isis Made for Her Brother Osiris",
+      "Breathing Permit",
+    ],
+    corpusGroup: "egyptian",
+    traditionClass: "ancient_primary",
+    civilisation: "Ptolemaic and Roman Egypt",
+    geographicalOrigin: "Thebes, as far as the owners' titles show (priests of Amun-Ra); the Louvre papyrus's findspot is not stated by de Horrack",
+    originalLanguage: "Egyptian, written in hieratic",
+    attribution: "Anonymous Egyptian funerary text; the text itself says it was 'made by Isis for her brother Osiris'",
+    attributionNote:
+      "The opening line, 'Commencement of the Book of Respirations made by Isis for her brother Osiris', is the text's own claim about its origin in myth, not an authorship: it is an anonymous priestly composition, copied for individual dead people whose names stand in it (in the Louvre papyrus, Asar-aau, prophet of Amun-Ra). Section 5 likewise says that Thoth writes the book for the dead man 'with his own fingers'. The Books of Breathing are late funerary texts, partly drawing on and partly taking the place of the Book of the Dead: Wikipedia calls them 'a simplified form of the Book of the Dead' (second-hand; the scholarship it cites was not read). Section 13 repeats, in order, the first seven addresses of the negative confession of Book of the Dead 125.",
+    summary:
+      "An Egyptian funerary text of the Ptolemaic and Roman periods, written in hieratic on papyrus and laid with the mummy, which promises the dead person, as an Osiris, purification, breath, a living body and soul, the company of the gods, a place in the hall of judgement and the freedom to come and go: 'the Book of Respirations' that 'Isis made for her brother Osiris'. In P. J. de Horrack's English (Records of the Past IV, 1875) from the Louvre papyrus no. 3284, in his fifteen sections. Its promises are the text's religious claims, not facts.",
+    referenceEdition:
+      "De Horrack, 'The Book of Respirations', Records of the Past IV (1875), pp. 121–128, by his marginal sections 1–10, 11a, 11b, 12–14 (from the Louvre papyrus no. 3284)",
+    expectedUnits: 15,
+    unitLabel: "sections",
+    unitDivisionKind: "section",
+    inventoryBasis:
+      "De Horrack's fifteen marginal sections (1–10, 11a, 11b, 12–14), read on the page images of the 1875 printing; all fifteen imported, each with its pages. Listed, not imported: his introduction (pp. 119–120) and one of his 22 footnotes (p. 125, n. 4). This is one translator's division of one papyrus of one of the Books of Breathing; it was not compared with the hieratic or with the modern editions (Goyon 1972, Herbin 2008, Smith 2009), which divide and number the text differently or not at all (not checked), so the count is not marked verified.",
+    inventoryConfidence: "high",
+    inventoryVerified: false,
+    copyrightSummary:
+      "De Horrack's English (1875) is public domain: he died in 1902. Goyon (1972), Herbin (2008) and Smith (2009) are in copyright and cited only. The pictures carry the licences their Commons file pages state.",
+    fullTextEditions: ["De Horrack, 'The Book of Respirations', Records of the Past IV (1875): the English of all fifteen sections, from the OCR of five copies, checked on the page images"],
+    referenceOnlyEditions: [
+      "J.-C. Goyon, Rituels funéraires de l'ancienne Égypte (Paris, 1972), French; known by name only, not read",
+      "F.-R. Herbin, Books of Breathing and Related Texts (British Museum, 2008); known by name only, not read",
+      "M. Smith, Traversing Eternity (Oxford, 2009), English; known second-hand from Wikipedia, not read",
+      "P. J. de Horrack, Le Livre des Respirations (Paris: Klincksieck, 1877), his French edition of the Louvre papyrus; known from Virey's notice, not read",
+      "H. Brugsch, Sai an sinsin, sive liber Metempsychosis (Berlin, 1851), the first edition of a Berlin copy, with Latin; known from de Horrack's introduction, not read",
+    ],
+    imageCollections: [
+      "Wikimedia Commons: papyri its file pages call Books of Breathing (Museo Egizio, Turin C 1986; Neues Museum, Berlin; the papyrus of Hôr, JSP I), all UNVERIFIED",
+      "Metropolitan Museum of Art, Open Access: Ptolemaic funerary papyri of the priest Imhotep (35.9.20a–w, 35.9.21a–o) and a Roman Osiris shroud (25.184.20), as related evidence",
+    ],
+    anchor: {
+      event: {
+        slug: "books-of-breathing",
+        title: "The Books of Breathing: late Egyptian funerary papyri 'made by Isis for her brother Osiris'",
+        summary:
+          "In Ptolemaic and Roman Egypt, priestly families of Thebes were buried with short hieratic papyri, the Books of Breathing, which promised the dead breath, a living body and a place among the gods.",
+        description:
+          "The Books of Breathing are Egyptian funerary texts of the Ptolemaic and Roman periods, from the earliest known copy of about 350 BCE to copies of the second century CE (as Wikipedia reports Hornung and Smith). Written in hieratic and laid with the mummy, they draw on and partly take the place of the Book of the Dead. The First Book of Breathing calls itself the book 'made by Isis for her brother Osiris' to give life to his soul and body, a claim of the text, not an authorship. P. J. de Horrack translated a Louvre copy, papyrus no. 3284, which he thought Ptolemaic, into English in Records of the Past (1875). One Book of Breathing, made for the Theban priest Hôr, is among the Joseph Smith Papyri. The texts' promises about the afterlife are religious claims, not facts.",
+        category: "religion",
+        eventType: "historical",
+        tags: ["ancient texts", "egypt", "osiris", "isis", "afterlife", "funerary texts"],
+        civilisations: ["Ptolemaic Egypt", "Roman Egypt"],
+        people: ["P. J. de Horrack"],
+        claims: [
+          dated("earliest_evidence", {
+            qualifier: "the earliest known copy of a Book of Breathing (second-hand)",
+            sourceKey: "wikipedia-books-of-breathing",
+            startYear: bce(350),
+            datePrecision: "decade",
+            originalDateText: "'The earliest known copy dates to circa 350 BC' (Wikipedia, citing Hornung 1999, pp. 23–25)",
+            evidence: "Second-hand: Hornung was not read, and which Book of Breathing that copy is was not checked. Approximate.",
+          }),
+          dated("manuscript", {
+            qualifier: "the period of the copies, Ptolemaic and Roman (second-hand)",
+            sourceKey: "wikipedia-books-of-breathing",
+            startYear: bce(350),
+            endYear: 200,
+            datePrecision: "century",
+            originalDateText:
+              "'The earliest known copy dates to circa 350 BC. Other copies come from the Ptolemaic Kingdom and Roman Egypt, as late as the 2nd century AD' (Wikipedia, citing Hornung 1999 and Smith 2009)",
+            evidence: "Second-hand: neither Hornung nor Smith was read. The span runs from the earliest copy to the latest copies reported, to the century.",
+          }),
+          dated("manuscript", {
+            qualifier: "the Louvre papyrus no. 3284, the copy de Horrack translates",
+            sourceKey: "de-horrack-1875-respirations",
+            startYear: bce(305),
+            endYear: bce(30),
+            datePrecision: "century",
+            originalDateText: "'It probably dates from the epoch of the Ptolemies' (de Horrack's introduction, 1875)",
+            evidence:
+              "De Horrack's own estimate, 'probably', with no reason given; the range is the Ptolemaic period as Wikipedia gives it ('Ptolemaic-era (305–30 BCE)'). Not checked against the Louvre's catalogue or a modern edition.",
+          }),
+          dated("translation_publication", {
+            qualifier: "de Horrack's English, the text imported",
+            sourceKey: "de-horrack-1875-respirations",
+            startYear: 1875,
+            datePrecision: "year",
+            isApproximate: false,
+            originalDateText: "Birch's preface to Records of the Past IV, '1st July, 1875'; 'Records of the Past, 1re Série, 1875, t. IV, p. 121-128' (the 1907 reprint)",
+            datingMethod: "historical_record",
+            evidence: "The volume's title page carries no date in the scanned copies; the preface is dated 1 July 1875, and the 1907 reprint of the translation gives 1875.",
+          }),
+        ],
+      },
+    },
+    prominence: 2,
+  },
+  {
     workKey: "egy.temple-ritual",
     passagePrefix: "egy.temple",
     briefItem: 10,
@@ -2498,7 +2693,7 @@ export const INVENTORY: InventoryWork[] = [
       "Litany of Re (royal tombs, New Kingdom)",
       "Book of Nut / Fundamentals of the Course of the Stars (cenotaph of Seti I, Abydos)",
       "Opening of the Mouth ritual",
-      "Books of Breathing (Ptolemaic and Roman)",
+      "Books of Breathing (Ptolemaic and Roman); the First Book of Breathing, in de Horrack's English of 1875, imported as its own work, egy.books-of-breathing",
       "Edfu and Dendera inscriptions on Thoth, Ma'at and the House of Life",
       "Hermopolitan cosmogony texts (Ogdoad)",
       "Hymns to Thoth (e.g. Papyrus Sallier I, ostraca)",
