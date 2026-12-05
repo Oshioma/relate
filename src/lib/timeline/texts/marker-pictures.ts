@@ -1210,6 +1210,38 @@ export const MARKER_PICTURES: Record<string, SeedPicture[]> = {
       depictsActualRemains: false,
     },
   ],
+  "books-of-breathing": [
+    {
+      url: "https://upload.wikimedia.org/wikipedia/commons/1/1e/Book_of_Breathing_written_in_hieratic%2C_papyurs_-_Museo_Egizio%2C_Turin_C_1986_p01.jpg",
+      kind: "image",
+      shows: "manuscript",
+      caption:
+        "UNVERIFIED — A tall sheet of papyrus written in horizontal lines of hieratic, with holes and losses, which its Commons file page, credited to the Museo Egizio, Turin, names a Book of Breathing (Turin C 1986) of the Roman period, 1–200 CE. The identification, number and date rest on the file page alone; the museum's record was not read, and which Book of Breathing it is is not known here. It is not the Louvre papyrus de Horrack translated.",
+      credit: "Museo Egizio, Turin, CC0, via Wikimedia Commons",
+      licence: "CC0 1.0 (Creative Commons Zero, Public Domain Dedication), as the file page states",
+      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Book_of_Breathing_written_in_hieratic,_papyurs_-_Museo_Egizio,_Turin_C_1986_p01.jpg",
+      institution: "Museo Egizio, Turin, as the file page states",
+      accessionNumber: "C 1986 (the file page's number)",
+      identificationStatus: "unverified",
+      verifiedIdentity: false,
+      depictsActualRemains: false,
+    },
+    {
+      url: "https://upload.wikimedia.org/wikipedia/commons/2/23/Part_of_the_Book_of_Breathing%2C_Hieratic_papyrus%2C_probably_from_Thebes%2C_Egypt._Ptolemaic_period%2C_323-30_BCE._Neues_Museum%2C_Berlin.jpg",
+      kind: "image",
+      shows: "manuscript",
+      caption:
+        "UNVERIFIED — A papyrus on display in the Neues Museum, Berlin, which its Commons file page calls 'Part of the Book of Breathing, hieratic papyrus. Probably from Thebes, Egypt. Ptolemaic period': lines of signs, many of them recognisable hieroglyphs in cursive outline. The identification and date come from the photographer's file page, not the museum's record, and the signs look more like cursive hieroglyphs than hieratic.",
+      credit: "Osama Shukir Muhammed Amin FRCP(Glasg), CC BY-SA 4.0, via Wikimedia Commons",
+      licence: "CC BY-SA 4.0, as the file page states (attribution required)",
+      sourcePageUrl:
+        "https://commons.wikimedia.org/wiki/File:Part_of_the_Book_of_Breathing,_Hieratic_papyrus,_probably_from_Thebes,_Egypt._Ptolemaic_period,_323-30_BCE._Neues_Museum,_Berlin.jpg",
+      institution: "Neues Museum, Berlin, as the file page states",
+      identificationStatus: "unverified",
+      verifiedIdentity: false,
+      depictsActualRemains: false,
+    },
+  ],
   "story-of-atlantis-published": [
     {
       url: "https://upload.wikimedia.org/wikipedia/commons/d/d3/ELLIOT%281896%29_Atlantis%2C_Map4.jpg",

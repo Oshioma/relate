@@ -3034,3 +3034,142 @@ There are 61 entries, one per chapter, and none for the work or the books. Each 
 - The pictures listed above as left out could not be looked at.
 - The licence holds in the United States only.
 - `inventoryVerified` stays false.
+
+## 36. Stage 30: The First Book of Breathing, in de Horrack's English (1875)
+
+Brief item 10 listed the Books of Breathing among the proposed members of `egy.temple-ritual` ("Temple inscriptions and ritual papyri"). The First Book of Breathing (the "Shai en sensen") is now imported as its own work, whole, from P. J. de Horrack's English, "The Book of Respirations", in *Records of the Past* vol. IV (London: Bagster, 1875), translated from the Louvre papyrus no. 3284. The proposed-member line now reads "Books of Breathing (Ptolemaic and Roman); the First Book of Breathing, in de Horrack's English of 1875, imported as its own work, egy.books-of-breathing".
+
+- **`egy.books-of-breathing`** (prefix `egy.breath`), brief item 10. Tradition class `ancient_primary`, corpus group `egyptian`. No timeline record was about the Books of Breathing, so the work makes its **own marker**, **`books-of-breathing`** (category `religion`, prominence 2), with four dated claims (below).
+
+**Why de Horrack.** The brief preferred him, and his English could be reached in five scanned copies of the 1875 volume. It is public domain everywhere: published in 1875, and de Horrack died on 5 October 1902 (Virey's biographical notice in de Horrack's *Œuvres diverses*, 1907). No Budge version was needed or used, so there is no second translation to report differences from. The 1907 reprint of de Horrack's English in the *Œuvres diverses* is a resetting that drops lines and misprints ("health" for "breath" in section 3), so it was read and not used as a witness. The reprint in *Egyptian Literature* (1901) was found and not compared.
+
+**What it is.** One of the Books of Breathing: short Egyptian funerary texts written in hieratic on papyrus and laid with the mummy. They draw on the Book of the Dead and partly take its place (Wikipedia: "a simplified form of the Book of the Dead"). The First Book promises the dead person, addressed as "the Osiris N", purification, entry to the Hall of the Two Truths, breath, a living body and soul, food, the company of the gods and freedom to go where he will. It closes with a rubric for writing the papyrus and placing it under the left arm, by the heart.
+
+**Presented honestly.**
+- **"Made by Isis for her brother Osiris"** is the text's own claim about its origin in myth, not an authorship, and the attribution, the work passage, the marker, section 1's notes and the plain words all say so. Section 5's claim that Thoth writes the book "with his own fingers" is treated the same way. The papyrus's owner, the priest Asar-aau, is named as its owner, not its author.
+- **Religious claims, not facts.** Every section's notes say "What it promises the dead is the text's religious claim, not a fact", and every plain-words entry ends "This is the text's religious claim, not a fact."
+- **The Book of the Dead.** The relation is stated in the attribution note and shown in the links: section 13 hails, in the same order, the first seven judges of the negative confession of Book of the Dead 125.
+- **Dates, only from what was read.** The brief gave about the 1st century BCE to the 2nd century CE. The source read (the Wikipedia article, second-hand from Hornung 1999 and Smith 2009) gives an earliest copy of about 350 BC and copies as late as the 2nd century AD, so its range is the one used, and the evidence says the brief's was narrower. The Louvre papyrus is dated only by de Horrack's "probably dates from the epoch of the Ptolemies".
+- **Goyon 1972 and Herbin 2008** are known here **by name only** (from the brief) and were not read. **Smith 2009** is known **second-hand**, from Wikipedia, and was not read. All three are cited only, as `copyrighted_reference` layers and reference-only editions.
+
+The inventory gained eight sources:
+- `de-horrack-1875-respirations`: the English imported, read on the page images of the Toronto copy; also cited for what de Horrack's introduction says (Louvre no. 3284, Devéria's Catalogue p. 132, "probably ... the Ptolemies", hieratic, priests and priestesses of Amun-Ra, Brugsch's Berlin copy of 1851, the restorations from other Louvre papyri, the likeness to the Lamentations of Isis and Nephthys);
+- `records-of-the-past-iv-scans`: the five archive.org copies whose OCR served as witnesses;
+- `de-horrack-1907-oeuvres`: Virey's notice (de Horrack's dates, on which the licence rests) and the 1907 reprint;
+- `wikipedia-books-of-breathing`: second-hand, for the dates of the copies, the ancient titles and the relation to the Book of the Dead;
+- `wikipedia-breathing-permit-of-hor`: second-hand, for the papyrus of Hôr and the span of the Ptolemaic period;
+- `smith-2009-traversing-eternity`, `goyon-1972-rituels-funeraires`, `herbin-2008-books-of-breathing-bm`: cited only.
+
+Files:
+- `corpus/books-of-breathing.ts`;
+- the generated `corpus/books-of-breathing-text.ts`, made by `scripts/texts/de-horrack-breathing.py`, which records the witnesses, the method, every decision on a flagged place and every correction by hand;
+- `corpus/books-of-breathing-related-images.ts`;
+- plain words in `corpus/plain/books-of-breathing.ts`.
+
+### Source and checking
+
+| Siglum | Witness |
+|---|---|
+| P | archive.org OCR of `recordsofpastbei04unse` (Princeton Theological Seminary Library). The copy text. |
+| T | `recordsofpastbei04sociuoft` (University of Toronto); its page images were used for all the proofreading |
+| C | `recordsofpastbei04sociiala` (University of California Libraries) |
+| R | `recordsofthepast04unknuoft` (Trinity College, Toronto) |
+| B | `recordsofpastbei04lond` (Brigham Young University; vols. II and IV bound together) |
+
+All five are copies of the one 1875 printing, with the same pages and line breaks.
+
+- **Extraction.** From each OCR, pp. 121–128 were cut out, the running heads dropped, and the footnotes at the foot of each page separated from the text (the trailing run of note lines on each page). The 17 lines the printer turned over are joined to the lines they finish (`TURNOVERS`).
+- **The vote.** P's words were aligned with each of the other four. A place is flagged wherever at least three of the four agree on another reading. **Eight places** were flagged, all of them the row of dots on p. 128, which no OCR reads; each has an entry in `DECISIONS`, and the printed reading was taken against P in **no** place. Run with `--report`, the script also lists places where two of the four agree: the only ones were "(osmis)" and "secret" in T and C, both OCR misreadings: the page image reads "(Osiris)" and "Sechet". The script's docstring records them.
+- **`FIXES`**, 39 entries, each checked on T's page images: the 13 marginal section numerals and 20 footnote numbers that the OCR read into the lines, three misreadings, the semicolon after "West", the row of eight dots in section 14, and the rule before the closing rubric (kept as a blank line).
+- **The section numerals** 3 and 4 were confirmed on the image of p. 122.
+- The script stops if a flag has no decision, a decision is unused, a fix or turnover does not apply exactly once, a footnote is found in fewer than three OCRs, or a stray mark survives.
+
+### Units
+
+- **`egy.breath.book`** (`part`) holds no text. It carries:
+  - the Egyptian as a cited layer (`egy-hieratic`, no content), and the modern translations as cited layers (`fra-goyon`, `eng-herbin`, `eng-smith`);
+  - the dates, the themes (death and rebirth; immortality; the underworld) and the work's pictures;
+  - notes on what is imported and what is listed.
+- 15 **`section`** units in de Horrack's marginal numbering: `egy.breath.1` to `egy.breath.10`, `egy.breath.11a`, `egy.breath.11b`, `egy.breath.12` to `egy.breath.14`. Each has the layer `eng-1875` (kind `translation`, licence `public_domain`), its pages (121–128), the Louvre papyrus as its witness, and notes giving the voice, the claim statement and its footnotes. The numbering is de Horrack's, not that of any modern edition.
+
+That makes 15 units with text and 16 passages. `expectedUnits` is 15. `inventoryVerified` stays false: the division was not compared with the hieratic or with Goyon, Herbin or Smith.
+
+**Imported notes:** 21 of de Horrack's 22 footnotes (numbered page by page), each given in its section's notes as "De Horrack's note (p. N, n. M) to '...': '...'". They gloss names (Nut, Seb, Shu, Atum, Neshem, An, Sesennu), give his other readings, and mark the places he restored from other Louvre papyri.
+
+**Listed, not imported:**
+- his introduction (pp. 119–120), whose statements are cited on the source and the work;
+- note 4 on p. 125, his own reading of section 9 ("the acknowledgment of the resurrection effected by the ceremonies of the mummification") with his thanks to Chabas.
+
+### Dates
+
+On `egy.breath.book`, and as the claims of the new marker:
+
+- **Earliest evidence:** about 350 BCE (`decade`, approximate), `wikipedia-books-of-breathing`, citing Hornung 1999. Second-hand; which copy it is was not checked.
+- **Manuscripts:** about 350 BCE to the 2nd century CE (`century`), `wikipedia-books-of-breathing`, citing Hornung and Smith. Second-hand.
+- **Manuscript, Louvre no. 3284:** 305–30 BCE (`century`), `de-horrack-1875-respirations`. De Horrack's "probably dates from the epoch of the Ptolemies", given the span of the Ptolemaic period as Wikipedia gives it. Not checked against the Louvre's catalogue, which refused automated requests.
+- **Translation and publication:** 1875 (`year`), `de-horrack-1875-respirations`. The volume's preface is dated "1st July, 1875", and the 1907 reprint gives 1875.
+
+The papyrus of Hôr (`jsp-hor`) is a second manuscript record, dated second-hand from Wikipedia (Quaegebeur's first half of the 2nd century BC to Baer's "about the time of Christ"). The English of it that Wikipedia quotes runs close to de Horrack's section 9.
+
+### Links
+
+All 23 are `proposed`, and every one begins "None shown." for transmission: nothing shows that one passage was modelled on another. None says one text copied another.
+
+| From | To | Class | What it rests on |
+|---|---|---|---|
+| §1 | `egy.pt.442` | `close_conceptual_parallel` | the dead with Osiris as Orion |
+| §1 | `egy.ct.lacau-xi` | `broad_thematic_resemblance` | "Reaching Orion" (title only) |
+| §1 | `greek.plut.21` | `close_conceptual_parallel` | the souls of the gods as stars; Horus's soul is Orion |
+| §1 | `greek.plut.18` | `broad_thematic_resemblance` | Isis restoring the dead Osiris |
+| §1 | `herm.ascl.32.4` | `broad_thematic_resemblance` | "Conceal it" / "in silence hide the mysteries" |
+| §1 | `greek.iamb.6.7` | `broad_thematic_resemblance` | the arcana never disclosed; the power of Osiris |
+| §2 | `egy.bd.125` | `close_conceptual_parallel` | the Hall of the Two Truths |
+| §2 | `egy.bd.110` | `close_conceptual_parallel` | the Fields of Peace |
+| §4 | `modern.hall.7.s1` | `contradiction` | Hall calls a physical resurrection "untenable"; the text promises the body life |
+| §4 | `modern.hall.18.p2` | `symbolic_similarity` | the bird-soul over the mummy and the vital breath |
+| §5 | `egy.bd.42.1` | `close_conceptual_parallel` | the members of the dead are those of the gods |
+| §5 | `egy.cow.4` | `close_conceptual_parallel` | Thoth as the gods' scribe |
+| §5 | `herm.sh.ex25.3` | `symbolic_similarity` | the god of writing writes hidden sacred books |
+| §6 | `egy.amd.2.lower-2` | `close_conceptual_parallel` | breath to the nostrils, sight and walking for the dead |
+| §6 | `egy.bd.55` | `close_conceptual_parallel` | Shu gives breath |
+| §7 | `greek.plut.20` | `close_conceptual_parallel` | Abydos, the place of Osiris |
+| §10 | `egy.bd.26` | `close_conceptual_parallel` | the heart and eyes given back |
+| §13 | `egy.bd.125.1` | `direct_textual_parallel` | the first seven judges of the negative confession, in the same order; the denials differ after the first, and the seventh comes from Saut in Budge's Ani but Sechem in de Horrack |
+| §13 | `modern.hpb.isis.2.364` | `broad_thematic_resemblance` | the judges of the dead |
+| §14 | `modern.hpb.isis.2.361` | `close_conceptual_parallel` | food to the hungry, drink to the thirsty, clothes to the naked |
+| §14 | `modern.hall.7.s1` | `close_conceptual_parallel` | Porphyry's Egyptian prayer of innocence for the dead |
+| §14 | `egy.gates.6.hall-1` | `broad_thematic_resemblance` | Osiris in the Judgment Hall |
+| §14 | `egy.bd.76` | `close_conceptual_parallel` | the power to take any form |
+
+The one `direct_textual_parallel` shows that the two texts use the same list of judges. It does not show that the Papyrus of Ani is the Book of Breathing's source, and its transmission note says so.
+
+### Images
+
+Every picture was looked at before it was added, and its licence is as its file page or catalogue record states. None repeats a picture shown elsewhere in the archive. No picture of the Louvre papyrus no. 3284 could be reached: the Louvre's collection site refused automated requests.
+
+| Image | Placed on | Identification |
+|---|---|---|
+| A sheet of hieratic papyrus that its file page, credited to the Museo Egizio, names a Book of Breathing, Turin C 1986, Roman period (1–200 CE); CC0 | `egy.breath.book`; the marker's cover | `UNVERIFIED`: identification, number and date rest on the file page; the museum's record and the hieratic were not read; which Book of Breathing is unknown |
+| A papyrus in the Neues Museum, Berlin, called on its file page "Part of the Book of Breathing, hieratic papyrus ... Ptolemaic period"; photograph by Osama Shukir Muhammed Amin, 2019; CC BY-SA 4.0 | `egy.breath.book`; the marker's second picture | `UNVERIFIED`: from the photographer's file page only, with no inventory number; the signs look like cursive hieroglyphs, not hieratic |
+| JSP I, the vignette (a figure on a lion bier, four jars, a crocodile) from the papyrus of Hôr among the Joseph Smith Papyri, pasted on paper with pencil restorations; public domain as the file page states | the manuscript record `jsp-hor` | `UNVERIFIED`: the photograph's identity rests on the file page, and its place in Hôr's Book of Breathing on Wikipedia's report of Baer and Ritner (not read) |
+| The Book of the Dead of the priest Imhotep, early Ptolemaic, probably from Meir (Met 35.9.20a–w); CC0 (Met Open Access) | `egy.breath.book` | `secure`, related evidence: the book the Books of Breathing draw on, of their period |
+| Six "Osiris Liturgies" for the same Imhotep, early Ptolemaic, hieratic (Met 35.9.21a–o); CC0 | `egy.breath.book` | `secure`, related evidence: late funerary texts of Osiris in the same script and period |
+| An "Osiris shroud" from Roman Egypt, about 125 CE, showing the dead as Osiris (Met 25.184.20); CC0 | `egy.breath.1` | `secure`, related evidence: the dead as an Osiris, as the text addresses him, in the century of the latest copies |
+
+The facts in the Met captions are those of the Met's own records, read through its public collection API. Wikimedia Commons refused requests (HTTP 429) for over an hour, through repeated back-off, before the four candidate file pages could be read through its API and their pictures fetched. A fourth file, a modern partial reconstruction of Hôr's papyrus, was found and left out; a wider Commons search for other Books of Breathing could not be run.
+
+### Plain words
+
+There are 15 entries, one per section, and none for the work. Each begins "The text says" (or "gives", "calls", "asks") and ends "This is the text's religious claim, not a fact." Sections 1 and 5 add that Isis's making and Thoth's writing of the book are the text's own claims. The paraphrase follows de Horrack's English closely; where he leaves a word untranslated ("Suten" in the rubric), the plain words say so.
+
+### Not done
+
+- The hieratic was not read, and nothing is marked verified; de Horrack's English is a careful copy of his printing, not checked against the Egyptian.
+- Goyon 1972 and Herbin 2008 are known by name only; Smith 2009 second-hand from Wikipedia. None was read. De Horrack's French edition (1877) and Brugsch's Berlin edition (1851) were not read.
+- The Louvre's own record of papyrus no. 3284 (its current number, date and findspot) could not be reached.
+- The dates of the copies are second-hand (Hornung and Smith, via Wikipedia).
+- De Horrack's fifteen sections were not compared with any modern division of the text.
+- His introduction and one footnote are listed, not imported.
+- The Second Book of Breathing and the other Books of Breathing are not imported.
+- The three Commons papyri are UNVERIFIED; their museums' records were not read, and a wider Commons search could not be run.
+- `inventoryVerified` stays false.
