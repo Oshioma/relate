@@ -25,6 +25,7 @@ import { THAYER_PUBLIC_DOMAIN_STATEMENT } from "./corpus/plutarch-isis-osiris";
 import { TETRABIBLOS_NOTES, TETRABIBLOS_NOTE_COUNT, TETRABIBLOS_TAKEN_COUNT, TETRABIBLOS_UNITS } from "./corpus/ptolemy-tetrabiblos-text";
 import { THAYER_TETRABIBLOS_PUBLIC_DOMAIN_STATEMENT } from "./corpus/ptolemy-tetrabiblos";
 import { BREATHING_NOTES, BREATHING_SECTIONS } from "./corpus/books-of-breathing-text";
+import { LITANY_NOTES, LITANY_PARAGRAPHS } from "./corpus/litany-of-re-text";
 import { SET_SUTEKH_EVENTS } from "../set-sutekh-seed";
 import { MARKER_PICTURES } from "./marker-pictures";
 import { COPYRIGHT_EXCERPT_MAX_CHARS, dateRoleFromWhatIsDated, whatIsDatedFor } from "./taxonomy";
@@ -3974,6 +3975,220 @@ test("the Book of Breathing's pictures: the papyri called Books of Breathing are
   // The new marker: the Turin papyrus first, then the Berlin one, both UNVERIFIED.
   const marker = MARKER_PICTURES["books-of-breathing"];
   assert.deepEqual(marker.map((m) => m.url), [seen.get("breath-turin-c-1986")!.url, seen.get("breath-berlin-neues-museum-shukir")!.url]);
+  for (const m of marker) assert.match(m.caption ?? "", /^UNVERIFIED — /);
+});
+
+test("the Litany of Re is imported whole from Naville 1876 (public domain), in his 131 numbered paragraphs with their pages", () => {
+  const file = corpusFor("egy.litany-of-re")!;
+  const work = INVENTORY.find((w) => w.workKey === "egy.litany-of-re")!;
+  assert.equal(work.passagePrefix, "egy.litany");
+  assert.equal(work.briefItem, 10);
+  assert.equal(work.corpusGroup, "egyptian");
+  assert.equal(work.unitDivisionKind, "paragraph");
+  assert.equal(work.expectedUnits, 131);
+  assert.equal(work.inventoryVerified, false, "the hieroglyphic text and Hornung's edition were not compared");
+  assert.match(work.copyrightSummary, /public domain: he died in 1926/);
+  assert.match(work.attributionNote!, /the text's religious claim, not a fact/);
+  // Hornung by name only; Piankoff second-hand; Naville's French edition not read.
+  assert.ok(work.referenceOnlyEditions!.some((e) => e.startsWith("E. Hornung") && /known by name only, not read/.test(e)));
+  assert.ok(work.referenceOnlyEditions!.some((e) => e.startsWith("A. Piankoff") && /second-hand/.test(e) && /not read/.test(e)));
+  assert.ok(work.referenceOnlyEditions!.some((e) => e.startsWith("E. Naville, La Litanie du Soleil") && /not read/.test(e)));
+  // Item 10 of the brief points here.
+  const ritual = INVENTORY.find((w) => w.workKey === "egy.temple-ritual")!;
+  assert.ok(ritual.proposedMembers!.some((m) => m.startsWith("Litany of Re (royal tombs, New Kingdom)") && m.endsWith("imported as its own work, egy.litany-of-re")));
+  for (const key of [
+    "naville-1876-litany",
+    "records-of-the-past-viii-scans",
+    "egyptian-literature-1901",
+    "naville-1875-litanie-du-soleil",
+    "wikipedia-litany-of-re",
+    "wikipedia-edouard-naville",
+    "wikipedia-tomb-of-seti-i",
+    "wikipedia-seti-i",
+    "wikipedia-thutmose-iii",
+    "wikipedia-kv34",
+    "wikipedia-kv11",
+    "wikipedia-tt131",
+    "hornung-1975-76-anbetung-des-re",
+    "hornung-netherworld",
+    "piankoff-1964-litany-of-re",
+  ]) {
+    assert.ok(INVENTORY_SOURCES.some((s) => s.key === key), key);
+    assert.ok(file.sources.some((s) => s.key === key), key);
+  }
+  const naville = INVENTORY_SOURCES.find((s) => s.key === "naville-1876-litany")!;
+  assert.match(naville.notes!, /died on 17 October 1926/);
+  assert.match(naville.notes!, /Belzoni's tomb, has been chosen as the standard text/);
+  assert.match(INVENTORY_SOURCES.find((s) => s.key === "wikipedia-edouard-naville")!.notes!, /14 June 1844 – 17 October 1926/);
+  // The work passage cites the Egyptian and the modern editions, and quotes none.
+  const book = file.passages[0];
+  assert.equal(book.key, "egy.litany.book");
+  assert.equal(book.layers.filter((l) => l.content && l.key !== PLAIN_LAYER_KEY).length, 0);
+  assert.match(book.layers.find((l) => l.key === "egy-hieroglyphic")!.contentAbsentReason!, /Hornung, Das Buch der Anbetung des Re im Westen \(1975–76\), is known here by name only/);
+  for (const key of ["deu-hornung", "eng-piankoff"]) assert.equal(book.layers.find((l) => l.key === key)!.licence, "copyrighted_reference", key);
+  assert.match(book.summary!, /seventy-five forms/);
+  assert.match(book.summary!, /a religious claim, not a fact\.$/);
+  assert.match(book.notes!, /not that of Hornung's edition/);
+  assert.match(book.notes!, /Not imported, and listed here: Naville's introduction \(pp\. 103–104\)/);
+  assert.match(book.notes!, /clearly pantheistic.*his 1876 interpretation, not a finding of this archive/);
+  // Four chapters, chapter IV in three sections; 131 paragraphs in Naville's order.
+  assert.deepEqual(file.passages.filter((p) => p.divisionKind === "chapter").map((p) => p.key), ["1", "2", "3", "4"].map((n) => `egy.litany.${n}`));
+  assert.deepEqual(file.passages.filter((p) => p.divisionKind === "section").map((p) => [p.key, p.parentKey]), [
+    ["egy.litany.4.1", "egy.litany.4"],
+    ["egy.litany.4.2", "egy.litany.4"],
+    ["egy.litany.4.3", "egy.litany.4"],
+  ]);
+  for (const group of file.passages.filter((p) => p.divisionKind === "chapter" || p.divisionKind === "section")) {
+    assert.equal(group.layers.some((l) => l.content), false, `${group.key} holds no text of its own`);
+  }
+  const units = file.passages.filter((p) => p.divisionKind === "paragraph");
+  const expected = [
+    "1.title",
+    ...Array.from({ length: 79 }, (_, i) => `1.${i + 1}`),
+    ...Array.from({ length: 17 }, (_, i) => `2.${i + 1}`),
+    ...Array.from({ length: 15 }, (_, i) => `3.${i + 1}`),
+    ...Array.from({ length: 8 }, (_, i) => `4.1.${i + 1}`),
+    ...Array.from({ length: 9 }, (_, i) => `4.2.${i + 1}`),
+    ...Array.from({ length: 2 }, (_, i) => `4.3.${i + 1}`),
+  ].map((n) => `egy.litany.${n}`);
+  assert.deepEqual(units.map((p) => p.key), expected);
+  assert.equal(units.length, work.expectedUnits);
+  assert.equal(file.passages.length, 1 + 7 + 131);
+  assert.equal(LITANY_PARAGRAPHS.length, 131);
+  assert.deepEqual([LITANY_PARAGRAPHS[0].firstPage, LITANY_PARAGRAPHS[130].lastPage], [105, 128]);
+  assert.notEqual(deriveCompleteness(work, { importedUnits: 131, verifiedUnits: 0 }), "verified_against_edition");
+  for (const unit of units) {
+    assert.equal(unit.parentKey, unit.key.replace(/\.(title|\d+)$/, ""), unit.key);
+    assert.equal(unit.verificationStatus, "unverified", unit.key);
+    assert.match(unit.reference, /^Litany of Re, chapter (I|II|III|IV)(, section (I|II|III))?, (title|paragraph \d+) \(Naville's numbering\); Naville, 'The Litany of Ra', Records of the Past VIII \(1876\), (p\. \d+|pp\. \d+–\d+)$/, unit.key);
+    const layer = unit.layers.find((l) => l.key === "eng-1876")!;
+    assert.equal(layer.licence, "public_domain", unit.key);
+    assert.equal(layer.layer, "translation", unit.key);
+    assert.equal(layer.sourceKey, "naville-1876-litany", unit.key);
+    assert.match(layer.evidence, /scripts\/texts\/naville-litany\.py/, unit.key);
+    assert.ok(unit.layers.some((l) => l.key === PLAIN_LAYER_KEY), `${unit.key} has no plain words`);
+    // Clean text: no OCR debris; the only figures are Naville's '75' in paragraph 76.
+    const content = unit.key === "egy.litany.1.76" ? layer.content!.replace(/ 75 /g, " ") : layer.content!;
+    assert.doesNotMatch(content, /™|_|�|\{|\||  |"|\w- [a-z]|\d|\n/, unit.key);
+    assert.deepEqual(unit.witnesses!.map((w) => w.manuscriptKey), ["kv17"], unit.key);
+    assert.match(unit.notes!, /the text's religious claim, not a fact/, unit.key);
+  }
+  // The invocations are labelled by the form each names.
+  const label = (key: string) => file.passages.find((p) => p.key === `egy.litany.${key}`)!.label;
+  assert.equal(label("1.11"), "Chapter I, invocation 11: Ra in the form of Tum");
+  assert.equal(label("1.2"), "Chapter I, invocation 2: Ra as the beetle that folds its wings and is born as its own son");
+  const text = (key: string) => file.passages.find((p) => p.key === `egy.litany.${key}`)!.layers.find((l) => l.key === "eng-1876")!.content!;
+  assert.match(text("1.title"), /^The beginning of the book of the worship of Ra in the Ament, of the worship of Temt in the Ament\./);
+  assert.match(text("1.1"), /^Homage to thee, Ra! Supreme power, the master of the hidden spheres/);
+  assert.match(text("1.33"), /into their pnson, his form is that of the lion\.$/);
+  assert.match(text("1.48"), /his form is that of the god who makes the roads\.$/);
+  assert.match(text("1.53"), /that shines in \. \. \. \. \. \. its form is that of the horn\./);
+  assert.match(text("1.76"), /thou createst them, thou createst the royal Osiris/);
+  assert.match(text("1.76"), /in thy 75 forms which are in thy 75 spheres/);
+  assert.match(text("4.1.8"), /his shin-bones are uræus\./);
+  assert.match(text("4.2.8"), /he is the mysterious phœnix,/);
+  assert.match(text("4.3.2"), /completely\.$/);
+  assert.match(file.passages.find((p) => p.key === "egy.litany.1.33")!.notes!, /'pnson' is a printer's error of 1876 for 'prison'/);
+  // All 69 of Naville's footnotes, in the notes of their paragraphs.
+  assert.equal(LITANY_NOTES.length, 69);
+  const notes = file.passages.map((p) => p.notes ?? "").join(" ");
+  assert.equal((notes.match(/Naville's note \(p\. \d+, n\. \d\)/g) ?? []).length, 69);
+  assert.match(file.passages.find((p) => p.key === "egy.litany.4.1.8")!.notes!, /Naville's note \(p\. 123, n\. 3\) to 'his spleen is the god Fenti;': 'The god of the nose\. Each part of the body of the deceased becomes a god\. The same is found in the funereal texts, and especially in the Book of the Dead, ch\. xlii\.'/);
+});
+
+test("the Litany of Re is dated from Wikipedia (second-hand) and the 1876 preface, on a new marker; Naville's standard text is the tomb of Seti I", () => {
+  const file = corpusFor("egy.litany-of-re")!;
+  const book = file.passages[0];
+  assert.deepEqual(
+    book.dates!.map((d) => [d.role, d.startYear, d.endYear, d.datePrecision, d.isApproximate, d.sourceKey]),
+    [
+      ["earliest_evidence", -1478, -1424, "decade", true, "wikipedia-litany-of-re"],
+      ["manuscript", -1289, -1278, "decade", true, "wikipedia-seti-i"],
+      ["translation_publication", 1876, 1876, "year", false, "naville-1876-litany"],
+    ]
+  );
+  assert.match(book.dates![0].originalDateText, /we first know of it from the burial chamber of Thutmose III and the tomb of his vizier Useramun/);
+  assert.match(book.dates![0].evidence, /^Second-hand: Hornung was not read/);
+  assert.match(book.dates![0].evidence, /When the text was composed is not established here/);
+  assert.match(book.dates![2].originalDateText, /26th November, 1876/);
+  assert.deepEqual(file.manuscripts!.map((m) => m.key), ["kv17", "kv34", "tt131", "kv11"]);
+  const kv17 = file.manuscripts!.find((m) => m.key === "kv17")!;
+  assert.match(kv17.notes!, /has been chosen as the standard text/);
+  assert.deepEqual([kv17.startYear, kv17.endYear], [-1289, -1278]);
+  // No record was about the Litany, so the work makes its own marker.
+  const work = INVENTORY.find((w) => w.workKey === "egy.litany-of-re")!;
+  assert.ok(work.anchor && "event" in work.anchor);
+  assert.equal(work.anchor.event.slug, "litany-of-re");
+  assert.match(work.anchor.event.description, /What it says of the gods and the king is a religious claim, not a fact\.$/);
+  assert.deepEqual(
+    work.anchor.event.claims.map((c) => [dateRoleFromWhatIsDated(c.whatIsDated!), c.startYear, c.endYear, c.sourceKey]),
+    [
+      ["earliest_evidence", -1478, -1424, "wikipedia-litany-of-re"],
+      ["manuscript", -1289, -1278, "wikipedia-seti-i"],
+      ["translation_publication", 1876, undefined, "naville-1876-litany"],
+    ]
+  );
+});
+
+test("the Litany of Re's links are proposed resemblances, none claiming that one text knew another", () => {
+  const file = corpusFor("egy.litany-of-re")!;
+  const links = file.links ?? [];
+  const keys = new Set(ALL_CORPORA.flatMap((f) => f.passages.map((p) => p.key)));
+  assert.equal(new Set(links.map((l) => l.key)).size, links.length, "duplicate link key");
+  assert.equal(links.length, 23);
+  for (const link of links) {
+    assert.ok(keys.has(link.from) && keys.has(link.to), link.key);
+    assert.equal(link.reviewStatus, "proposed", link.key);
+    assert.match(link.from, /^egy\.litany\.\d\.(title|\d+)(\.\d+)?$/, link.key);
+    assert.match(link.transmissionEvidence, /^None shown\./, link.key);
+    assert.doesNotMatch(`${link.similarities} ${link.differences} ${link.transmissionEvidence}`, /\bcop(ied|y)\b/, link.key);
+    assert.notEqual(link.connectionClass, "direct_textual_parallel", link.key);
+    assert.notEqual(link.connectionClass, "documented_transmission", link.key);
+  }
+  const byKey = new Map(links.map((l) => [l.key, l]));
+  // Naville himself points to Book of the Dead 42 for the members made gods; still no transmission is claimed.
+  const bd42 = byKey.get("litany-4-1-8-bd-42-1-members-as-gods")!;
+  assert.equal(bd42.to, "egy.bd.42.1");
+  assert.match(bd42.transmissionEvidence, /Naville points out the parallel/);
+  assert.equal(byKey.get("litany-1-title-hpb-isis-2-361-age-of-the-hymns")!.connectionClass, "contradiction");
+  assert.ok(byKey.get("litany-1-title-hpb-isis-2-361-age-of-the-hymns")!.contradictionNote);
+  // The links reach the Amduat, the Book of Gates, the Book of the Dead, the Books of Breathing, the Heavenly Cow,
+  // the Pyramid Texts, the Hermetica, Plutarch, Iamblichus, Hall and Blavatsky.
+  for (const prefix of ["egy.amd.", "egy.gates.", "egy.bd.", "egy.breath.", "egy.cow.", "egy.pt.", "herm.", "greek.plut.", "greek.iamb.", "modern.hall.", "modern.hpb."]) {
+    assert.ok(links.some((l) => l.to.startsWith(prefix)), prefix);
+  }
+});
+
+test("the Litany of Re's pictures: the Commons copies are UNVERIFIED; the Met's objects are related evidence that says so", () => {
+  const file = corpusFor("egy.litany-of-re")!;
+  const placed = file.passages.flatMap((p) => (p.images ?? []).map((i) => [p.key, i] as const));
+  const images = [...(file.images ?? []), ...placed.map(([, i]) => i)];
+  const seen = new Map(images.map((i) => [i.key, i]));
+  assert.equal(seen.size, images.length, "duplicate image key");
+  const elsewhere = new Set(ALL_CORPORA.filter((f) => f.workKey !== "egy.litany-of-re").flatMap((f) => [...(f.images ?? []), ...f.passages.flatMap((p) => p.images ?? [])].map((i) => i.url)));
+  for (const image of seen.values()) {
+    assert.match(image.url, /^https:\/\/(upload\.wikimedia\.org\/wikipedia\/commons|images\.metmuseum\.org\/CRDImages)\//, image.key);
+    assert.match(image.sourcePageUrl, /^https:\/\/(commons\.wikimedia\.org\/wiki\/File:|www\.metmuseum\.org\/art\/collection\/search\/\d+$)/, image.key);
+    assert.ok(image.licence, image.key);
+    assert.ok(!elsewhere.has(image.url), `${image.key} repeats a picture shown elsewhere`);
+    if (image.identificationStatus === "unverified") {
+      assert.match(image.caption, /^UNVERIFIED — /, image.key);
+      assert.ok(image.whatIsUnverified, image.key);
+    } else {
+      assert.doesNotMatch(image.caption, /UNVERIFIED/, image.key);
+    }
+    if (image.url.includes("metmuseum")) assert.match(image.caption, /Related evidence/, image.key);
+    else assert.equal(image.identificationStatus, "unverified", image.key);
+  }
+  // The KV34 photographs carry the licence their file page states, with its limits.
+  for (const key of ["litany-kv34-pillar-1b-bucher-1932", "litany-kv34-pillar-2a-bucher-1932"]) {
+    assert.match(seen.get(key)!.licence!, /United States, Canada and Egypt/, key);
+  }
+  assert.match(seen.get("litany-kv34-pillar-colour-2002")!.caption, /the same pillar face as Bucher's photograph of 1932/);
+  assert.match(seen.get("litany-met-shabti-seti-i")!.caption, /whether figures like this one are meant is not established here/);
+  // The new marker: the opening scene in KV17, then the KV34 pillar, both UNVERIFIED.
+  const marker = MARKER_PICTURES["litany-of-re"];
+  assert.deepEqual(marker.map((m) => m.url), [seen.get("litany-kv17-corridor-b-sun-disk")!.url, seen.get("litany-kv34-pillar-1b-bucher-1932")!.url]);
   for (const m of marker) assert.match(m.caption ?? "", /^UNVERIFIED — /);
 });
 

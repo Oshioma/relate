@@ -31,6 +31,7 @@ import { PLAIN_AMDUAT } from "./amduat";
 import { PLAIN_BOOK_OF_GATES } from "./book-of-gates";
 import { PLAIN_HEAVENLY_COW } from "./heavenly-cow";
 import { PLAIN_BOOKS_OF_BREATHING } from "./books-of-breathing";
+import { PLAIN_LITANY_OF_RE } from "./litany-of-re";
 import { PLAIN_PTAHHOTEP } from "./ptahhotep";
 import { PLAIN_PYRAMID_TEXTS } from "./pyramid-texts";
 import { PLAIN_SECRETUM } from "./secretum";
@@ -55,6 +56,7 @@ const PLAIN: Record<string, Record<string, string>> = {
   "egy.book-of-gates": PLAIN_BOOK_OF_GATES,
   "egy.heavenly-cow": PLAIN_HEAVENLY_COW,
   "egy.books-of-breathing": PLAIN_BOOKS_OF_BREATHING,
+  "egy.litany-of-re": PLAIN_LITANY_OF_RE,
   "greek.timaeus": PLAIN_TIMAEUS,
   "greek.critias": PLAIN_CRITIAS,
   "herm.corpus-hermeticum": PLAIN_HERMETICA,
@@ -331,6 +333,24 @@ test("every section of de Horrack's First Book of Breathing has plain words that
   assert.match(PLAIN_BOOKS_OF_BREATHING["egy.breath.1"], /That Isis made it is the text's own claim\./);
   assert.match(PLAIN_BOOKS_OF_BREATHING["egy.breath.5"], /That Thoth writes the book is the text's own claim\./);
   assert.match(PLAIN_BOOKS_OF_BREATHING["egy.breath.13"], /chapter 125 of the Book of the Dead/);
+});
+
+test("every numbered paragraph of Naville's Litany of Re has plain words that say they report the text's religious claim, and only those", () => {
+  const litany = ALL_CORPORA.find((c) => c.workKey === "egy.litany-of-re")!;
+  const withText = litany.passages.filter((p) => p.layers.some((l) => l.key === "eng-1876")).map((p) => p.key);
+  assert.deepEqual(Object.keys(PLAIN_LITANY_OF_RE).sort(), [...withText].sort());
+  assert.equal(withText.length, 131);
+  // Every paraphrase reports what the text says, and calls it a religious claim, not a fact.
+  for (const [key, words] of Object.entries(PLAIN_LITANY_OF_RE)) {
+    assert.match(words, /^The text (says|hails|gives|asks|calls)/, key);
+    assert.match(words, /This is the text's religious claim, not a fact\.$/, key);
+  }
+  // The seventy-five invocations hail Ra, and the forms are named as the text names them.
+  for (let n = 1; n <= 75; n++) assert.match(PLAIN_LITANY_OF_RE[`egy.litany.1.${n}`], /^The text hails Ra, 'supreme power', as /, String(n));
+  assert.match(PLAIN_LITANY_OF_RE["egy.litany.1.11"], /it says this form is Tum/);
+  assert.match(PLAIN_LITANY_OF_RE["egy.litany.1.33"], /the misprint 'pnson'/);
+  assert.match(PLAIN_LITANY_OF_RE["egy.litany.1.51"], /'those who are and those who are not'/);
+  assert.match(PLAIN_LITANY_OF_RE["egy.litany.4.1.8"], /Book of the Dead, chapter 42/);
 });
 
 test("every chapter of Robbins's Ptolemy, Tetrabiblos, has plain words that name Ptolemy and call his doctrine a claim, and only those", () => {
