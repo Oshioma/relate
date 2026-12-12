@@ -50,7 +50,7 @@ import { isCropImageGenConfigured } from "@/lib/ai/crop-image";
 import type { CropRegion, CommunityCropRegion } from "@/types/database";
 import { getSpaceVolunteerProjects } from "@/lib/data/volunteer-hub";
 import { getSpaceCourses } from "@/lib/data/courses";
-import { getSpaceLiveSessions, splitLiveSessions, getLiveSessionRsvps, groupRsvpsBySession, getLiveSessionInvites, groupInvitesBySession } from "@/lib/data/live-events";
+import { getSpaceLiveSeries, getSpaceLiveSessions, splitLiveSessions, getLiveSessionRsvps, groupRsvpsBySession, getLiveSessionInvites, groupInvitesBySession } from "@/lib/data/live-events";
 import { isJaasConfigured } from "@/lib/jitsi";
 import {
   getDirectoryMembers,
@@ -379,6 +379,7 @@ export default async function SpaceDetailPage({
   const liveInvitesBySession = Object.fromEntries(groupInvitesBySession(liveInvites));
   // The name the viewer shows up as in the meeting.
   const liveViewer = isLiveSpace && user ? await getProfile(supabase, user.id) : null;
+  const liveSeries = isLiveSpace ? await getSpaceLiveSeries(supabase, space.id) : [];
   const liveDisplayName = liveViewer?.full_name || liveViewer?.username || null;
 
   // The teaching library for a Lessons space. RLS scopes it to what the viewer
@@ -1020,6 +1021,7 @@ export default async function SpaceDetailPage({
           active={activeLiveSession}
           scheduled={scheduledLiveSessions}
           past={pastLiveSessions}
+          series={liveSeries}
           rsvpsBySession={liveRsvpsBySession}
           invitesBySession={liveInvitesBySession}
           inviteMembers={liveInviteMembers}

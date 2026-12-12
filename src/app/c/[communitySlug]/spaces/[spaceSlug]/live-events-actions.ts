@@ -9,6 +9,17 @@ import { getProfile } from "@/lib/data/profile";
 import { isJaasConfigured, getJaasAppId, mintJaasToken } from "@/lib/jitsi";
 import { decodeSnapshot, publicSnapshotPath } from "@/lib/live-snapshot";
 import { SPACE_FILES_BUCKET, spaceFilePath, spaceFileUrl, uploadTargetFor } from "@/lib/space-files";
+import { sendLiveEventConfirmationEmail } from "@/lib/email";
+import {
+  cleanReminderMinutes,
+  formatEventTime,
+  googleCalendarUrl,
+  icsFile,
+  icsFileName,
+  isValidTimeZone,
+  splitLocalDateTime,
+} from "@/lib/live-calendar";
+import type { LiveRsvpResponse } from "@/types/database";
 
 export type LiveActionResult = { error: string } | { error: null };
 
@@ -100,6 +111,17 @@ export async function startLiveSession(input: {
   return { error: null };
 }
 
+// When to remind members and whether the room opens by itself at the start.
+// Left out, the database defaults apply (7 days, 1 day, 20 minutes; opens).
+type ReminderSettings = { reminderMinutes?: number[]; autoStart?: boolean };
+
+function cleanReminders(input: ReminderSettings): { reminder_minutes?: number[]; auto_start?: boolean } {
+  return {
+    ...(input.reminderMinutes ? { reminder_minutes: cleanReminderMinutes(input.reminderMinutes) } : {}),
+    ...(typeof input.autoStart === "boolean" ? { auto_start: input.autoStart } : {}),
+  };
+}
+
 // Staff-only (RLS): schedule a live session ahead of time. Inserts as
 // 'scheduled' with a start time; a DB trigger (notify_live_session) then
 // notifies every member. The room name is minted now so it's stable from
@@ -112,7 +134,7 @@ export async function scheduleLiveSession(input: {
   title: string;
   scheduledStart: string;
   scheduledEnd?: string;
-} & SessionDetails): Promise<LiveActionResult> {
+} & SessionDetails & ReminderSettings): Promise<LiveActionResult> {
   const title = input.title.trim() || "Live session";
   const when = parseSchedule(input.scheduledStart, input.scheduledEnd);
   if ("error" in when) return { error: when.error };
@@ -133,12 +155,196 @@ export async function scheduleLiveSession(input: {
     scheduled_start: when.start,
     scheduled_end: when.end,
     ...cleanDetails(input),
+    ...cleanReminders(input),
   });
 
   if (error) return { error: error.message };
 
   revalidateSpace(input.communitySlug, input.spaceSlug);
   return { error: null };
+}
+
+// Staff-only (RLS live_session_series_manage_staff): a repeating event, e.g.
+// 07:30 every Monday to Friday. The time is kept as the host's local time in
+// their time zone, so it stays at 07:30 for them across clock changes; members
+// see it in their own time. A database trigger makes the next 14 days of dates
+// straight away and tells members once; a Supabase cron job keeps topping it
+// up every hour.
+export async function createLiveSeries(input: {
+  spaceId: string;
+  communityId: string;
+  communitySlug: string;
+  spaceSlug: string;
+  title: string;
+  // The first date and time as typed (a datetime-local value, the host's time).
+  startLocal: string;
+  endLocal?: string;
+  timeZone: string;
+  weekdays: number[];
+  // Last date it runs on ("YYYY-MM-DD"), or blank to keep going.
+  endsOn?: string;
+} & SessionDetails & ReminderSettings): Promise<LiveActionResult> {
+  const title = input.title.trim() || "Live session";
+  const start = splitLocalDateTime(input.startLocal);
+  if (!start) return { error: "Pick the date and time of the first one." };
+  if (!isValidTimeZone(input.timeZone)) return { error: "We couldn't tell your time zone. Refresh the page and try again." };
+
+  const weekdays = Array.from(new Set(input.weekdays.map(Number))).filter((d) => Number.isInteger(d) && d >= 0 && d <= 6);
+  if (weekdays.length === 0) return { error: "Pick at least one day for it to repeat on." };
+
+  let durationMinutes: number | null = null;
+  if (input.endLocal) {
+    const ms = Date.parse(input.endLocal) - Date.parse(input.startLocal);
+    if (!Number.isFinite(ms) || ms <= 0) return { error: "The end time needs to be after the start." };
+    durationMinutes = Math.round(ms / 60_000);
+    if (durationMinutes > 1440) return { error: "A repeating event can last up to a day." };
+  }
+
+  const endsOn = input.endsOn && /^\d{4}-\d{2}-\d{2}$/.test(input.endsOn) ? input.endsOn : null;
+  if (endsOn && endsOn < start.date) return { error: "The last date needs to be on or after the first one." };
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "You need to be signed in." };
+
+  const { error } = await supabase.from("live_session_series").insert({
+    space_id: input.spaceId,
+    community_id: input.communityId,
+    created_by: user.id,
+    title: title.slice(0, 200),
+    weekdays,
+    start_time: start.time,
+    duration_minutes: durationMinutes,
+    timezone: input.timeZone,
+    starts_on: start.date,
+    ends_on: endsOn,
+    ...cleanDetails(input),
+    ...cleanReminders(input),
+  });
+
+  if (error) return { error: error.message };
+
+  revalidateSpace(input.communitySlug, input.spaceSlug);
+  return { error: null };
+}
+
+// Staff-only (RLS): stop a repeating event. Its upcoming dates are removed;
+// past ones stay in the history.
+export async function stopLiveSeries(input: {
+  seriesId: string;
+  communitySlug: string;
+  spaceSlug: string;
+}): Promise<LiveActionResult> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("live_session_series")
+    .update({ active: false })
+    .eq("id", input.seriesId)
+    .select("id");
+  if (error) return { error: error.message };
+  if (!data || data.length === 0) return { error: "You can't change this repeating event." };
+
+  const { error: deleteError } = await supabase
+    .from("live_sessions")
+    .delete()
+    .eq("series_id", input.seriesId)
+    .eq("status", "scheduled");
+  if (deleteError) return { error: deleteError.message };
+
+  revalidateSpace(input.communitySlug, input.spaceSlug);
+  return { error: null };
+}
+
+export type RespondResult = { error: string } | { error: null; response: LiveRsvpResponse | null; emailed: boolean };
+
+// A member answers an upcoming event: 'going' (Attending), 'declined' (Can't
+// make it) or null (take the answer back). Declining stops every reminder for
+// that date, "starting now" included. Attending sends a confirmation email
+// with the start time in the member's own time zone, a Google Calendar link
+// and an .ics file.
+export async function respondToLiveSession(input: {
+  sessionId: string;
+  communitySlug: string;
+  spaceSlug: string;
+  response: LiveRsvpResponse | null;
+  // The browser's time zone, for the email's start time.
+  timeZone?: string;
+}): Promise<RespondResult> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "You need to be signed in." };
+
+  const { data: session } = await supabase
+    .from("live_sessions")
+    .select("id, title, description, status, scheduled_start, scheduled_end, community_id")
+    .eq("id", input.sessionId)
+    .maybeSingle();
+  if (!session) return { error: "That event no longer exists." };
+  if (session.status === "ended") return { error: "That event has already finished." };
+
+  const membership = await getMembership(supabase, session.community_id, user.id);
+  if (membership?.status !== "active") return { error: "Join this community to answer." };
+
+  if (input.response === null) {
+    const { error } = await supabase
+      .from("live_session_rsvps")
+      .delete()
+      .eq("session_id", session.id)
+      .eq("user_id", user.id);
+    if (error) return { error: error.message };
+    revalidateSpace(input.communitySlug, input.spaceSlug);
+    return { error: null, response: null, emailed: false };
+  }
+
+  const { error } = await supabase.from("live_session_rsvps").upsert(
+    { session_id: session.id, community_id: session.community_id, user_id: user.id, response: input.response },
+    { onConflict: "session_id,user_id" }
+  );
+  if (error) return { error: error.message };
+
+  let emailed = false;
+  if (input.response === "going" && session.status === "scheduled" && session.scheduled_start && user.email) {
+    const profile = await getProfile(supabase, user.id);
+    const timeZone = isValidTimeZone(input.timeZone)
+      ? input.timeZone
+      : isValidTimeZone(profile?.timezone)
+      ? profile!.timezone!
+      : "UTC";
+    const { data: community } = await supabase
+      .from("communities")
+      .select("name")
+      .eq("id", session.community_id)
+      .maybeSingle();
+    const site = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
+    const spacePath = `/c/${input.communitySlug}/spaces/${input.spaceSlug}`;
+    const calendarEvent = {
+      id: session.id,
+      title: session.title,
+      description: session.description,
+      start: session.scheduled_start,
+      end: session.scheduled_end,
+      url: `${site}${spacePath}?join=1`,
+    };
+    const sent = await sendLiveEventConfirmationEmail({
+      to: user.email,
+      communityName: community?.name ?? null,
+      title: session.title,
+      whenText: formatEventTime(session.scheduled_start, session.scheduled_end, timeZone),
+      eventUrl: `${site}${spacePath}/event/${session.id}`,
+      googleCalendarUrl: googleCalendarUrl(calendarEvent),
+      ics: icsFile(calendarEvent),
+      icsFileName: icsFileName(session.title),
+    });
+    emailed = sent.ok;
+    if (!sent.ok) console.warn("[live events] attending email not sent:", sent.reason);
+  }
+
+  revalidateSpace(input.communitySlug, input.spaceSlug);
+  return { error: null, response: input.response, emailed };
 }
 
 // Staff-only (RLS live_sessions_manage_staff): change a scheduled session's
@@ -356,8 +562,8 @@ export async function deleteLiveSession(input: {
   return { error: null };
 }
 
-// Member self-service (RLS): RSVP to a scheduled session. Idempotent — a second
-// RSVP hits the unique(session_id, user_id) index and is treated as success.
+// Member self-service (RLS): RSVP (attending) to a scheduled session.
+// Idempotent. The space page uses respondToLiveSession, which also emails.
 export async function rsvpToLiveSession(input: {
   sessionId: string;
   communityId: string;
@@ -370,13 +576,13 @@ export async function rsvpToLiveSession(input: {
   } = await supabase.auth.getUser();
   if (!user) return { error: "You need to be signed in." };
 
-  const { error } = await supabase.from("live_session_rsvps").insert({
-    session_id: input.sessionId,
-    community_id: input.communityId,
-    user_id: user.id,
-  });
+  // Upsert so an earlier "can't make it" turns into attending.
+  const { error } = await supabase.from("live_session_rsvps").upsert(
+    { session_id: input.sessionId, community_id: input.communityId, user_id: user.id, response: "going" },
+    { onConflict: "session_id,user_id" }
+  );
 
-  if (error && error.code !== UNIQUE_VIOLATION) return { error: error.message };
+  if (error) return { error: error.message };
 
   revalidateSpace(input.communitySlug, input.spaceSlug);
   return { error: null };
