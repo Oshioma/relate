@@ -24,6 +24,7 @@ import { PLUTARCH_ISIS_NOTES, PLUTARCH_ISIS_NOTE_COUNT, PLUTARCH_ISIS_TAKEN_COUN
 import { THAYER_PUBLIC_DOMAIN_STATEMENT } from "./corpus/plutarch-isis-osiris";
 import { TETRABIBLOS_NOTES, TETRABIBLOS_NOTE_COUNT, TETRABIBLOS_TAKEN_COUNT, TETRABIBLOS_UNITS } from "./corpus/ptolemy-tetrabiblos-text";
 import { THAYER_TETRABIBLOS_PUBLIC_DOMAIN_STATEMENT } from "./corpus/ptolemy-tetrabiblos";
+import { BREATHING_NOTES, BREATHING_SECTIONS } from "./corpus/books-of-breathing-text";
 import { SET_SUTEKH_EVENTS } from "../set-sutekh-seed";
 import { MARKER_PICTURES } from "./marker-pictures";
 import { COPYRIGHT_EXCERPT_MAX_CHARS, dateRoleFromWhatIsDated, whatIsDatedFor } from "./taxonomy";
@@ -3779,6 +3780,201 @@ test("Ptolemy's pictures: the 1535 title page and Robbins's Loeb are secure; the
   assert.equal(marker[0].identificationStatus, "secure");
   assert.equal(marker[1].url, seen.get("ptol-quadripartitum-latin-opening")!.url);
   assert.match(marker[1].caption ?? "", /^UNVERIFIED — /);
+});
+
+test("the First Book of Breathing is imported whole from de Horrack 1875 (public domain), in his fifteen sections with their pages", () => {
+  const file = corpusFor("egy.books-of-breathing")!;
+  const work = INVENTORY.find((w) => w.workKey === "egy.books-of-breathing")!;
+  assert.equal(work.passagePrefix, "egy.breath");
+  assert.equal(work.briefItem, 10);
+  assert.equal(work.corpusGroup, "egyptian");
+  assert.equal(work.unitDivisionKind, "section");
+  assert.equal(work.expectedUnits, 15);
+  assert.equal(work.inventoryVerified, false, "the hieratic and the modern editions were not compared");
+  assert.match(work.copyrightSummary, /public domain: he died in 1902/);
+  // Isis is the text's claim, not an author; the link to the Book of the Dead is stated.
+  assert.match(work.attribution!, /the text itself says it was 'made by Isis for her brother Osiris'/);
+  assert.match(work.attributionNote!, /the text's own claim about its origin in myth, not an authorship/);
+  assert.match(work.attributionNote!, /partly drawing on and partly taking the place of the Book of the Dead/);
+  // Goyon and Herbin by name only; Smith second-hand.
+  assert.ok(work.referenceOnlyEditions!.some((e) => e.startsWith("J.-C. Goyon") && /known by name only, not read/.test(e)));
+  assert.ok(work.referenceOnlyEditions!.some((e) => e.startsWith("F.-R. Herbin") && /known by name only, not read/.test(e)));
+  assert.ok(work.referenceOnlyEditions!.some((e) => e.startsWith("M. Smith") && /second-hand/.test(e) && /not read/.test(e)));
+  // Item 10 of the brief points here.
+  const ritual = INVENTORY.find((w) => w.workKey === "egy.temple-ritual")!;
+  assert.ok(ritual.proposedMembers!.some((m) => m.startsWith("Books of Breathing") && m.endsWith("imported as its own work, egy.books-of-breathing")));
+  for (const key of [
+    "de-horrack-1875-respirations",
+    "records-of-the-past-iv-scans",
+    "de-horrack-1907-oeuvres",
+    "wikipedia-books-of-breathing",
+    "wikipedia-breathing-permit-of-hor",
+    "smith-2009-traversing-eternity",
+    "goyon-1972-rituels-funeraires",
+    "herbin-2008-books-of-breathing-bm",
+  ]) {
+    assert.ok(INVENTORY_SOURCES.some((s) => s.key === key), key);
+    assert.ok(file.sources.some((s) => s.key === key), key);
+  }
+  const horrack = INVENTORY_SOURCES.find((s) => s.key === "de-horrack-1875-respirations")!;
+  assert.match(horrack.notes!, /died on 5 October 1902/);
+  assert.match(horrack.notes!, /No\. 3284/);
+  // The work passage cites the hieratic and the modern editions, and quotes none.
+  const book = file.passages[0];
+  assert.equal(book.key, "egy.breath.book");
+  assert.equal(book.layers.filter((l) => l.content && l.key !== PLAIN_LAYER_KEY).length, 0);
+  const hieratic = book.layers.find((l) => l.key === "egy-hieratic")!;
+  assert.equal(hieratic.layer, "primary_text");
+  assert.match(hieratic.contentAbsentReason!, /Goyon, Rituels .* known here by name only/);
+  assert.match(hieratic.contentAbsentReason!, /Herbin, Books of Breathing .* known here by name only/);
+  assert.match(hieratic.contentAbsentReason!, /Smith, Traversing Eternity .* known here only second-hand, from the Wikipedia article 'Books of Breathing'/);
+  for (const key of ["fra-goyon", "eng-herbin", "eng-smith"]) assert.equal(book.layers.find((l) => l.key === key)!.licence, "copyrighted_reference", key);
+  assert.match(book.summary!, /a claim of the text, not an authorship/);
+  assert.match(book.summary!, /religious claims, not facts\.$/);
+  assert.match(book.notes!, /The numbering is de Horrack's marginal numbering/);
+  assert.match(book.notes!, /Not imported, and listed here: his introduction/);
+  // Fifteen sections in de Horrack's order, under the work, each with its pages.
+  const sections = file.passages.filter((p) => p.divisionKind === "section");
+  assert.deepEqual(
+    sections.map((s) => s.key),
+    ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11a", "11b", "12", "13", "14"].map((n) => `egy.breath.${n}`)
+  );
+  assert.equal(sections.length, work.expectedUnits);
+  assert.equal(file.passages.length, 16);
+  assert.equal(BREATHING_SECTIONS.length, 15);
+  assert.deepEqual([BREATHING_SECTIONS[0].firstPage, BREATHING_SECTIONS[14].lastPage], [121, 128]);
+  assert.notEqual(deriveCompleteness(work, { importedUnits: 15, verifiedUnits: 0 }), "verified_against_edition");
+  for (const section of sections) {
+    assert.equal(section.parentKey, "egy.breath.book", section.key);
+    assert.equal(section.verificationStatus, "unverified", section.key);
+    assert.match(section.reference, /^First Book of Breathing, section (\d+|11a|11b); de Horrack, 'The Book of Respirations', Records of the Past IV \(1875\), (p\. \d+|pp\. \d+–\d+)$/, section.key);
+    const layer = section.layers.find((l) => l.key === "eng-1875")!;
+    assert.equal(layer.licence, "public_domain", section.key);
+    assert.equal(layer.layer, "translation", section.key);
+    assert.equal(layer.sourceKey, "de-horrack-1875-respirations", section.key);
+    assert.match(layer.evidence, /scripts\/texts\/de-horrack-breathing\.py/, section.key);
+    assert.ok(section.layers.some((l) => l.key === PLAIN_LAYER_KEY), `${section.key} has no plain words`);
+    assert.doesNotMatch(layer.content!, /™|_|�|\{|\||  |"|\w- [a-z]|\d/, section.key);
+    assert.deepEqual(section.witnesses!.map((w) => w.manuscriptKey), ["louvre-3284"], section.key);
+    // Every section says whose voice it is in, and that its promise is a claim.
+    assert.match(section.notes!, /the text's religious claim, not a fact/, section.key);
+  }
+  const text = (key: string) => file.passages.find((p) => p.key === `egy.breath.${key}`)!.layers.find((l) => l.key === "eng-1875")!.content!;
+  assert.match(text("1"), /^Commencement of the Book of Respirations\nmade by Isis for her brother Osiris,/);
+  assert.match(text("1"), /Conceal \(it\), conceal \(it\)!\nLet it not be read by any one\./);
+  assert.match(text("5"), /He writeth for thee the Book of Respirations, with his own fingers\./);
+  assert.match(text("11b"), /He is received in the divine Nether-World,/);
+  assert.match(text("14"), /evenly with his heart; \. \. \. \. \. \. \. \.\n/);
+  assert.match(text("14"), /It is finished\.$/);
+  // 21 of de Horrack's 22 footnotes, in the notes of their sections.
+  assert.equal(BREATHING_NOTES.length, 22);
+  const notes = file.passages.map((p) => p.notes ?? "").join(" ");
+  assert.equal((notes.match(/De Horrack's note \(p\. \d+, n\. \d\)/g) ?? []).length, 21);
+  assert.match(file.passages.find((p) => p.key === "egy.breath.1")!.notes!, /De Horrack's note \(p\. 121, n\. 1\) to 'on the bosom of Nu-t;': 'Nut personified the Upper Hemisphere of Heaven\.'/);
+  assert.match(file.passages.find((p) => p.key === "egy.breath.9")!.notes!, /Listed, not imported: de Horrack's note 4 on p\. 125/);
+  assert.match(file.passages.find((p) => p.key === "egy.breath.1")!.notes!, /not an authorship/);
+});
+
+test("the Books of Breathing are dated from Wikipedia (second-hand) and de Horrack, on a new marker, and the Louvre papyrus by de Horrack's 'probably'", () => {
+  const file = corpusFor("egy.books-of-breathing")!;
+  const book = file.passages[0];
+  assert.deepEqual(
+    book.dates!.map((d) => [d.role, d.startYear, d.endYear, d.datePrecision, d.isApproximate, d.sourceKey]),
+    [
+      ["earliest_evidence", -349, -349, "decade", true, "wikipedia-books-of-breathing"],
+      ["manuscript", -349, 200, "century", true, "wikipedia-books-of-breathing"],
+      ["manuscript", -304, -29, "century", true, "de-horrack-1875-respirations"],
+      ["translation_publication", 1875, 1875, "year", false, "de-horrack-1875-respirations"],
+    ]
+  );
+  assert.match(book.dates![0].evidence, /^Second-hand: Hornung was not read/);
+  assert.match(book.dates![2].originalDateText, /probably dates from the epoch of the Ptolemies/);
+  const louvre = file.manuscripts!.find((m) => m.key === "louvre-3284")!;
+  assert.equal(louvre.objectKind, "papyrus");
+  assert.equal(louvre.holdingInstitution, "Musée du Louvre, Paris");
+  // No record was about the Books of Breathing, so the work makes its own marker.
+  const work = INVENTORY.find((w) => w.workKey === "egy.books-of-breathing")!;
+  assert.ok(work.anchor && "event" in work.anchor);
+  assert.equal(work.anchor.event.slug, "books-of-breathing");
+  assert.match(work.anchor.event.description, /The texts' promises about the afterlife are religious claims, not facts\.$/);
+  assert.match(work.anchor.event.description, /a claim of the text, not an authorship/);
+  assert.deepEqual(
+    work.anchor.event.claims.map((c) => [dateRoleFromWhatIsDated(c.whatIsDated!), c.startYear, c.endYear, c.sourceKey]),
+    [
+      ["earliest_evidence", -349, undefined, "wikipedia-books-of-breathing"],
+      ["manuscript", -349, 200, "wikipedia-books-of-breathing"],
+      ["manuscript", -304, -29, "de-horrack-1875-respirations"],
+      ["translation_publication", 1875, undefined, "de-horrack-1875-respirations"],
+    ]
+  );
+});
+
+test("the Book of Breathing's links are proposed; only the seven judges of BD 125 are a direct parallel, and none claims one text knew another", () => {
+  const file = corpusFor("egy.books-of-breathing")!;
+  const links = file.links ?? [];
+  const keys = new Set(ALL_CORPORA.flatMap((f) => f.passages.map((p) => p.key)));
+  assert.equal(new Set(links.map((l) => l.key)).size, links.length, "duplicate link key");
+  assert.equal(links.length, 23);
+  for (const link of links) {
+    assert.ok(keys.has(link.from) && keys.has(link.to), link.key);
+    assert.equal(link.reviewStatus, "proposed", link.key);
+    assert.match(link.from, /^egy\.breath\.(\d+|11a|11b)$/, link.key);
+    assert.match(link.transmissionEvidence, /^None shown\./, link.key);
+    assert.doesNotMatch(`${link.similarities} ${link.differences} ${link.transmissionEvidence}`, /\bcop(ied|y)\b/, link.key);
+  }
+  const direct = links.filter((l) => l.connectionClass === "direct_textual_parallel");
+  assert.deepEqual(direct.map((l) => [l.from, l.to]), [["egy.breath.13", "egy.bd.125.1"]]);
+  assert.match(direct[0].differences, /Saut in Budge's Ani but from Sechem/);
+  assert.ok(!links.some((l) => l.connectionClass === "documented_transmission"));
+  const byKey = new Map(links.map((l) => [l.key, l]));
+  assert.equal(byKey.get("breath-4-hall-7-s1-mummification")!.connectionClass, "contradiction");
+  assert.ok(byKey.get("breath-4-hall-7-s1-mummification")!.contradictionNote);
+  // The links reach the Book of the Dead, the Pyramid and Coffin Texts, the Amduat, the
+  // Book of Gates, the Heavenly Cow, Plutarch, Iamblichus, the Hermetica, Hall and Blavatsky.
+  for (const prefix of ["egy.bd.", "egy.pt.", "egy.ct.", "egy.amd.", "egy.gates.", "egy.cow.", "greek.plut.", "greek.iamb.", "herm.", "modern.hall.", "modern.hpb."]) {
+    assert.ok(links.some((l) => l.to.startsWith(prefix)), prefix);
+  }
+});
+test("the Book of Breathing's pictures: the papyri called Books of Breathing are UNVERIFIED; the Met's papyri and shroud are related evidence that says so", () => {
+  const file = corpusFor("egy.books-of-breathing")!;
+  const placed = file.passages.flatMap((p) => (p.images ?? []).map((i) => [p.key, i] as const));
+  const images = [...(file.images ?? []), ...placed.map(([, i]) => i)];
+  const seen = new Map(images.map((i) => [i.key, i]));
+  assert.equal(seen.size, images.length, "duplicate image key");
+  const elsewhere = new Set(ALL_CORPORA.filter((f) => f.workKey !== "egy.books-of-breathing").flatMap((f) => [...(f.images ?? []), ...f.passages.flatMap((p) => p.images ?? [])].map((i) => i.url)));
+  for (const image of seen.values()) {
+    assert.match(image.url, /^https:\/\/(upload\.wikimedia\.org\/wikipedia\/commons|images\.metmuseum\.org\/CRDImages)\//, image.key);
+    assert.match(image.sourcePageUrl, /^https:\/\/(commons\.wikimedia\.org\/wiki\/File:|www\.metmuseum\.org\/art\/collection\/search\/\d+$)/, image.key);
+    assert.ok(image.licence, image.key);
+    assert.ok(!elsewhere.has(image.url), `${image.key} repeats a picture shown elsewhere`);
+    if (image.identificationStatus === "unverified") {
+      assert.match(image.caption, /^UNVERIFIED — /, image.key);
+      assert.ok(image.whatIsUnverified, image.key);
+    } else {
+      assert.doesNotMatch(image.caption, /UNVERIFIED/, image.key);
+    }
+    // None is the Louvre papyrus: a Commons identification is UNVERIFIED, a Met object is labelled related evidence.
+    if (image.url.includes("metmuseum")) assert.match(image.caption, /Related evidence/, image.key);
+    else assert.equal(image.identificationStatus, "unverified", image.key);
+  }
+  assert.deepEqual(
+    placed.map(([key, i]) => [key, i.key, i.identificationStatus]),
+    [
+      ["egy.breath.book", "breath-turin-c-1986", "unverified"],
+      ["egy.breath.book", "breath-berlin-neues-museum-shukir", "unverified"],
+      ["egy.breath.book", "breath-met-book-of-the-dead-of-imhotep", "secure"],
+      ["egy.breath.book", "breath-met-osiris-liturgies-imhotep", "secure"],
+      ["egy.breath.1", "breath-met-roman-osiris-shroud", "secure"],
+    ]
+  );
+  // The papyrus of Hôr is shown with its manuscript record, not on a passage.
+  assert.equal(seen.size, 6);
+  assert.equal(file.images!.find((i) => i.key === "breath-jsp-fragment-i-hor")!.identificationStatus, "unverified");
+  assert.match(seen.get("breath-berlin-neues-museum-shukir")!.whatIsUnverified!, /cursive hieroglyphs rather than hieratic/);
+  // The new marker: the Turin papyrus first, then the Berlin one, both UNVERIFIED.
+  const marker = MARKER_PICTURES["books-of-breathing"];
+  assert.deepEqual(marker.map((m) => m.url), [seen.get("breath-turin-c-1986")!.url, seen.get("breath-berlin-neues-museum-shukir")!.url]);
+  for (const m of marker) assert.match(m.caption ?? "", /^UNVERIFIED — /);
 });
 
 test("the Emerald Tablet keeps its versions apart and says how they connect", () => {
