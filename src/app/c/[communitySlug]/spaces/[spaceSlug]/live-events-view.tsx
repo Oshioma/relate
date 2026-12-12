@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Radio, Video, History, LogOut, ShieldCheck, TriangleAlert, CalendarClock, Trash2, Check, UserPlus, Mail, Pencil } from "lucide-react";
+import { Radio, Video, History, LogOut, ShieldCheck, TriangleAlert, CalendarClock, Trash2, Check, UserPlus, Mail, Pencil, Repeat, Bell } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar } from "@/components/ui/avatar";
@@ -19,21 +19,24 @@ import {
   updateLiveSession,
   endLiveSession,
   deleteLiveSession,
-  rsvpToLiveSession,
-  cancelLiveRsvp,
   saveLiveSessionSnapshot,
+  createLiveSeries,
+  stopLiveSeries,
 } from "./live-events-actions";
+import { LiveEventResponse } from "./live-event-response";
+import { REMINDER_CHOICES, WEEKDAYS, cleanReminderMinutes, weekdaysLabel } from "@/lib/live-calendar";
 import { JitsiRoom } from "./jitsi-room";
 import { LiveSessionFields, localInputToIso } from "./live-session-fields";
 import { InviteMembersModal } from "./invite-members-modal";
 import { MessageMembersModal } from "./message-members-modal";
 import type { LiveSessionWithStarter, LiveRsvpWithAttendee, LiveInviteWithMember } from "@/lib/data/live-events";
-import type { Profile } from "@/types/database";
+import type { LiveSessionSeries, Profile } from "@/types/database";
 
 export function LiveEventsView({
   active,
   scheduled,
   past,
+  series = [],
   rsvpsBySession,
   invitesBySession,
   inviteMembers,
@@ -52,6 +55,8 @@ export function LiveEventsView({
   active: LiveSessionWithStarter | null;
   scheduled: LiveSessionWithStarter[];
   past: LiveSessionWithStarter[];
+  // Repeating events still running in this space.
+  series?: LiveSessionSeries[];
   rsvpsBySession: Record<string, LiveRsvpWithAttendee[]>;
   // Hand-picked invites per session (active + scheduled).
   invitesBySession: Record<string, LiveInviteWithMember[]>;
@@ -100,6 +105,9 @@ export function LiveEventsView({
   // Staff who just left the meeting get a reminder to end the session, since
   // leaving the call doesn't end it for everyone.
   const [hostLeft, setHostLeft] = useState(false);
+  // A daily event makes a lot of dates; show the next few unless asked.
+  const [showAllUpcoming, setShowAllUpcoming] = useState(false);
+  const seriesById = new Map(series.map((s) => [s.id, s]));
 
   // While the meeting is open here, tell the database someone is still in it.
   // A Supabase cron job ends live sessions nobody has been in for a while (see
@@ -163,7 +171,34 @@ export function LiveEventsView({
       setError("Pick a date and time for the event.");
       return;
     }
-    run(() => scheduleLiveSession({ spaceId, communityId, communitySlug, spaceSlug, ...fields, title }), reset);
+    const reminders = { reminderMinutes: fields.reminderMinutes, autoStart: fields.autoStart };
+    if (fields.repeatDays.length > 0) {
+      run(
+        () =>
+          createLiveSeries({
+            spaceId,
+            communityId,
+            communitySlug,
+            spaceSlug,
+            title,
+            description: fields.description,
+            imageUrl: fields.imageUrl,
+            startLocal: fields.startLocal,
+            endLocal: fields.endLocal || undefined,
+            timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+            weekdays: fields.repeatDays,
+            endsOn: fields.repeatUntil || undefined,
+            ...reminders,
+          }),
+        reset
+      );
+      return;
+    }
+    run(() => scheduleLiveSession({ spaceId, communityId, communitySlug, spaceSlug, ...fields, ...reminders, title }), reset);
+  }
+
+  function handleStopSeries(seriesId: string) {
+    run(() => stopLiveSeries({ seriesId, communitySlug, spaceSlug }));
   }
 
   function handleEdit(e: React.FormEvent<HTMLFormElement>, sessionId: string) {
@@ -194,14 +229,6 @@ export function LiveEventsView({
     run(() => deleteLiveSession({ sessionId, communitySlug, spaceSlug }));
   }
 
-  function handleRsvp(sessionId: string, going: boolean) {
-    run(() =>
-      going
-        ? cancelLiveRsvp({ sessionId, communitySlug, spaceSlug })
-        : rsvpToLiveSession({ sessionId, communityId, communitySlug, spaceSlug })
-    );
-  }
-
   const showEmptyState = !active && scheduled.length === 0 && !isStaff;
 
   // Prefill the "Email members" composer from the session context: a live-now
@@ -222,8 +249,8 @@ export function LiveEventsView({
     ? {
         subject: `Live soon: ${soonest.title}`,
         message: soonest.scheduled_start
-          ? `We're scheduled to go live at ${formatDateTime(soonest.scheduled_start)}. Get an email reminder 10 minutes before we start:`
-          : `We're scheduling a live session soon. Get an email reminder before we start:`,
+          ? `We're scheduled to go live at ${formatDateTime(soonest.scheduled_start)}. Tap below to say you're coming and get a reminder before we start:`
+          : `We're scheduling a live session soon. Tap below to get a reminder before we start:`,
         link: `/c/${communitySlug}/spaces/${spaceSlug}/remind/${soonest.id}`,
       }
     : null;
@@ -354,6 +381,36 @@ export function LiveEventsView({
           keep the one-session-per-space model simple. */}
       {isStaff && !active && <SessionComposer spaceId={spaceId} spaceName={spaceName} pending={pending} onSubmit={handleCompose} />}
 
+      {/* Staff: the repeating events running here, with a way to stop each. */}
+      {isStaff && series.length > 0 && (
+        <div>
+          <h2 className="mb-3 flex items-center gap-2 text-sm font-medium uppercase tracking-wide text-muted-foreground">
+            <Repeat className="h-4 w-4" /> Repeating events
+          </h2>
+          <div className="space-y-2">
+            {series.map((s) => (
+              <Card key={s.id}>
+                <CardContent className="flex flex-wrap items-center justify-between gap-3 py-3">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-foreground">{s.title}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {seriesSummary(s)}
+                    </p>
+                  </div>
+                  <Button type="button" variant="secondary" size="sm" onClick={() => handleStopSeries(s.id)} disabled={pending}>
+                    Stop repeating
+                  </Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-muted-foreground">
+            Stopping removes its upcoming dates; past sessions stay. To change the time or days, stop it and set up a new one.
+            To skip a single date, cancel that date below.
+          </p>
+        </div>
+      )}
+
       {/* Upcoming scheduled events, soonest first. */}
       {scheduled.length > 0 && (
         <div>
@@ -361,10 +418,13 @@ export function LiveEventsView({
             <CalendarClock className="h-4 w-4" /> Upcoming
           </h2>
           <div className="space-y-3">
-            {scheduled.map((session) => {
-              const rsvps = rsvpsBySession[session.id] ?? [];
-              const going = rsvps.some((r) => r.user_id === currentUserId);
+            {(showAllUpcoming ? scheduled : scheduled.slice(0, UPCOMING_PREVIEW)).map((session) => {
+              const allRsvps = rsvpsBySession[session.id] ?? [];
+              const rsvps = allRsvps.filter((r) => r.response !== "declined");
+              const declinedCount = allRsvps.length - rsvps.length;
+              const myResponse = allRsvps.find((r) => r.user_id === currentUserId)?.response ?? null;
               const visible = rsvps.slice(0, 5);
+              const repeating = session.series_id ? seriesById.get(session.series_id) : undefined;
               return (
                 <Card key={session.id} className="overflow-hidden">
                   {session.image_url && (
@@ -391,6 +451,11 @@ export function LiveEventsView({
                             <p className="mt-1 text-sm text-muted-foreground">
                               {session.scheduled_start ? formatTimeRange(session.scheduled_start, session.scheduled_end) : "Time to be announced"}
                             </p>
+                            {repeating && (
+                              <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
+                                <Repeat className="h-3 w-3" /> Repeats {weekdaysLabel(repeating.weekdays)}
+                              </p>
+                            )}
                             {session.starter && (
                               <p className="mt-1 text-xs text-muted-foreground">
                                 Hosted by {session.starter.full_name || session.starter.username}
@@ -402,20 +467,13 @@ export function LiveEventsView({
                           </div>
                           <div className="flex shrink-0 items-center gap-2">
                             {canJoin && (
-                              <Button
-                                type="button"
-                                variant={going ? "secondary" : "primary"}
-                                onClick={() => handleRsvp(session.id, going)}
-                                disabled={pending}
-                              >
-                                {going ? (
-                                  <>
-                                    <Check className="h-4 w-4" /> Going
-                                  </>
-                                ) : (
-                                  "RSVP"
-                                )}
-                              </Button>
+                              <LiveEventResponse
+                                session={session}
+                                communitySlug={communitySlug}
+                                spaceSlug={spaceSlug}
+                                initialResponse={myResponse}
+                                size="sm"
+                              />
                             )}
                             {isStaff && (
                               <>
@@ -462,9 +520,13 @@ export function LiveEventsView({
                               ))}
                             </div>
                             <p className="text-xs text-muted-foreground">
-                              {rsvps.length} going{rsvps.length > visible.length ? ` (+${rsvps.length - visible.length} more)` : ""}
+                              {rsvps.length} attending{rsvps.length > visible.length ? ` (+${rsvps.length - visible.length} more)` : ""}
+                              {isStaff && declinedCount > 0 ? ` · ${declinedCount} can't make it` : ""}
                             </p>
                           </div>
+                        )}
+                        {isStaff && rsvps.length === 0 && declinedCount > 0 && (
+                          <p className="mt-3 text-xs text-muted-foreground">{declinedCount} can&apos;t make it</p>
                         )}
                       </>
                     )}
@@ -473,6 +535,11 @@ export function LiveEventsView({
               );
             })}
           </div>
+          {scheduled.length > UPCOMING_PREVIEW && (
+            <Button type="button" variant="ghost" size="sm" className="mt-2" onClick={() => setShowAllUpcoming((v) => !v)}>
+              {showAllUpcoming ? "Show fewer" : `Show all ${scheduled.length} upcoming`}
+            </Button>
+          )}
         </div>
       )}
 
@@ -689,6 +756,7 @@ function SessionComposer({
 
         <form ref={formRef} onSubmit={(e) => onSubmit(e, mode, clearDraft)} className="space-y-3">
           <LiveSessionFields idPrefix="live_new" spaceName={spaceName} showTimes={mode === "schedule"} />
+          {mode === "schedule" && <RepeatAndReminderFields idPrefix="live_new" />}
           {mode === "now" ? (
             <Button type="submit" disabled={pending} className="w-full sm:w-auto">
               <Radio className="h-4 w-4" /> {pending ? "Going live…" : "Go live"}
@@ -702,7 +770,7 @@ function SessionComposer({
         <p className="mt-2 text-xs text-muted-foreground">
           {mode === "now"
             ? "Members get a “live now — join” notification when you go live."
-            : "Members are notified now, can RSVP, and get a “live now” alert when you start."}
+            : "Members are told now, can say Attending or Can’t make it, and get the reminders you’ve ticked."}
         </p>
       </CardContent>
     </Card>
@@ -710,17 +778,123 @@ function SessionComposer({
 }
 
 // Reads the shared session fields off a composer or edit form. Times go to the
-// server as full ISO timestamps, converted in the browser's time zone.
+// server as full ISO timestamps, converted in the browser's time zone; a
+// repeating event also sends the times exactly as typed (the host's local
+// time), plus its days, last date and reminder choices.
 function readSessionFields(form: HTMLFormElement) {
   const data = new FormData(form);
   const text = (name: string) => String(data.get(name) ?? "").trim();
+  const hasReminderFields = form.querySelector('[name="auto_start"]') !== null;
   return {
     title: text("title"),
     description: text("description"),
     imageUrl: text("image_url"),
     scheduledStart: localInputToIso(text("scheduled_start")),
     scheduledEnd: localInputToIso(text("scheduled_end")),
+    startLocal: text("scheduled_start"),
+    endLocal: text("scheduled_end"),
+    repeatDays: data.getAll("repeat_days").map(Number),
+    repeatUntil: text("repeat_until"),
+    reminderMinutes: hasReminderFields ? cleanReminderMinutes(data.getAll("reminder_minutes")) : undefined,
+    autoStart: hasReminderFields ? data.get("auto_start") === "on" : undefined,
   };
+}
+
+// How many upcoming dates show before "Show all".
+const UPCOMING_PREVIEW = 5;
+
+// "Every weekday (Mon–Fri) at 07:30 (Europe/London) · until 31 Jan"
+function seriesSummary(s: LiveSessionSeries): string {
+  const label = weekdaysLabel(s.weekdays);
+  const time = s.start_time.slice(0, 5);
+  const until = s.ends_on
+    ? ` · until ${new Date(`${s.ends_on}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`
+    : "";
+  return `${label.charAt(0).toUpperCase()}${label.slice(1)} at ${time} (${s.timezone})${until}`;
+}
+
+// Scheduling extras: repeat on chosen days (none = a one-off), an optional
+// last date, and which reminders to send. All uncontrolled so the form's
+// draft keeps them across a refresh; the quick-pick buttons tick boxes and
+// fire an input event so the draft saves.
+function RepeatAndReminderFields({ idPrefix }: { idPrefix: string }) {
+  const daysRef = useRef<HTMLDivElement>(null);
+
+  function pick(days: number[]) {
+    const boxes = daysRef.current?.querySelectorAll<HTMLInputElement>('input[name="repeat_days"]') ?? [];
+    boxes.forEach((box) => {
+      box.checked = days.includes(Number(box.value));
+    });
+    boxes[0]?.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  return (
+    <div className="space-y-4 rounded-md border border-border p-3">
+      <div>
+        <p className="flex items-center gap-1.5 text-sm font-medium text-foreground">
+          <Repeat className="h-4 w-4" /> Repeat
+        </p>
+        <p className="mt-0.5 text-xs text-muted-foreground">
+          Tick days to make it a repeating event at the same time, e.g. every weekday. Leave them all clear for a one-off.
+        </p>
+        <div ref={daysRef} className="mt-2 flex flex-wrap gap-1.5">
+          {WEEKDAYS.map((d) => (
+            <label
+              key={d.value}
+              className="cursor-pointer select-none rounded-md border border-border px-2.5 py-1 text-sm text-muted-foreground has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-accent-foreground"
+            >
+              <input type="checkbox" name="repeat_days" value={d.value} className="sr-only" />
+              {d.short}
+            </label>
+          ))}
+        </div>
+        <div className="mt-2 flex flex-wrap gap-2 text-xs">
+          <button type="button" className="text-accent underline-offset-2 hover:underline" onClick={() => pick([1, 2, 3, 4, 5])}>
+            Weekdays
+          </button>
+          <button type="button" className="text-accent underline-offset-2 hover:underline" onClick={() => pick([0, 1, 2, 3, 4, 5, 6])}>
+            Every day
+          </button>
+          <button type="button" className="text-muted-foreground underline-offset-2 hover:underline" onClick={() => pick([])}>
+            Doesn&apos;t repeat
+          </button>
+        </div>
+        <div className="mt-3 max-w-xs">
+          <label htmlFor={`${idPrefix}_repeat_until`} className="text-xs text-muted-foreground">
+            Last date (optional, for repeating events)
+          </label>
+          <input
+            id={`${idPrefix}_repeat_until`}
+            name="repeat_until"
+            type="date"
+            className="mt-1 w-full rounded-md border border-border bg-background px-3 py-1.5 text-sm text-foreground"
+          />
+        </div>
+      </div>
+
+      <div>
+        <p className="flex items-center gap-1.5 text-sm font-medium text-foreground">
+          <Bell className="h-4 w-4" /> Remind members
+        </p>
+        <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
+          {REMINDER_CHOICES.map((c) => (
+            <label key={c.minutes} className="flex items-center gap-2 text-sm text-foreground">
+              <input type="checkbox" name="reminder_minutes" value={c.minutes} defaultChecked />
+              {c.label}
+            </label>
+          ))}
+          <label className="flex items-center gap-2 text-sm text-foreground">
+            <input type="checkbox" name="auto_start" defaultChecked />
+            When it starts (opens the room)
+          </label>
+        </div>
+        <p className="mt-1.5 text-xs text-muted-foreground">
+          Anyone who says they can&apos;t make it gets no reminders for that date. &ldquo;When it starts&rdquo; opens the
+          meeting at the start time and the notification takes members straight in.
+        </p>
+      </div>
+    </div>
+  );
 }
 
 function editDraftKey(sessionId: string) {

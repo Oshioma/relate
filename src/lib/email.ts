@@ -526,6 +526,81 @@ export async function sendNotificationEmail(
 }
 
 // -----------------------------------------------------------------------------
+// "You're attending" email for a live event
+//
+// Sent straight after a member presses Attending, because they asked for it:
+// the start time in their own time zone, a button into the event, an "Add to
+// Google Calendar" link and the event as an .ics file attached (Apple
+// Calendar, Outlook and most mail apps offer "Add to calendar" for it).
+// Transactional, so no unsubscribe footer.
+// -----------------------------------------------------------------------------
+export type LiveEventConfirmationEmailInput = {
+  to: string;
+  communityName: string | null;
+  title: string;
+  whenText: string;
+  eventUrl: string;
+  googleCalendarUrl: string;
+  ics: string;
+  icsFileName: string;
+};
+
+export async function sendLiveEventConfirmationEmail(
+  input: LiveEventConfirmationEmailInput
+): Promise<{ ok: true } | { ok: false; reason: string }> {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return { ok: false, reason: "RESEND_API_KEY is not configured" };
+  const fromAddress = fromAddressFor("notifications", process.env.NOTIFICATION_EMAIL_FROM);
+  if (!fromAddress) return { ok: false, reason: "no sender address — set NOTIFICATION_EMAIL_FROM or NEXT_PUBLIC_SITE_URL" };
+
+  const title = escapeHtml(input.title);
+  const when = escapeHtml(input.whenText);
+  const eventUrl = escapeHtml(input.eventUrl);
+  const googleUrl = escapeHtml(input.googleCalendarUrl);
+  const community = input.communityName ? escapeHtml(input.communityName) : null;
+  const fromName = (input.communityName ?? "Relate").replace(/[<>@"]/g, "") || "Relate";
+
+  const html = `<!doctype html>
+<html>
+  <body style="margin:0;padding:32px 16px;background:#f6f5f1;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+    <div style="max-width:420px;margin:0 auto;background:#ffffff;border-radius:12px;padding:32px;">
+      <p style="margin:0 0 8px;font-size:13px;color:#5c665c;">You're attending</p>
+      <h1 style="margin:0 0 12px;font-size:18px;line-height:1.4;color:#1f2a1f;">${title}</h1>
+      <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#1f2a1f;"><strong>Starts:</strong> ${when}</p>
+      <a href="${eventUrl}" style="display:inline-block;background:#44553f;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:12px 28px;border-radius:8px;">
+        Open the event
+      </a>
+      <p style="margin:24px 0 0;font-size:14px;line-height:1.6;color:#5c665c;">
+        Add it to your calendar:
+        <a href="${googleUrl}" target="_blank" rel="noopener noreferrer" style="color:#44553f;">Google Calendar</a>,
+        or open the attached file for Apple Calendar or Outlook.
+      </p>
+      <p style="margin:16px 0 0;font-size:13px;line-height:1.6;color:#8a938a;">
+        We'll remind you before it starts, and when it begins you can tap the "starting now" notification to go straight in.
+      </p>
+    </div>
+    <p style="max-width:420px;margin:16px auto 0;text-align:center;font-size:11px;color:#a5aca5;">
+      Sent by Relate${community ? ` on behalf of ${community}` : ""} because you said you're attending.
+    </p>
+  </body>
+</html>`;
+
+  return sendViaResend(apiKey, {
+    from: `${fromName} <${fromAddress}>`,
+    to: [input.to],
+    subject: `You're attending: ${input.title}`,
+    html,
+    attachments: [
+      {
+        filename: input.icsFileName,
+        content: Buffer.from(input.ics, "utf8").toString("base64"),
+        content_type: "text/calendar; charset=utf-8; method=PUBLISH",
+      },
+    ],
+  });
+}
+
+// -----------------------------------------------------------------------------
 // Contact-form email
 //
 // The public /contact form sends here, to the platform support inbox. The

@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Database, LiveSession, LiveSessionRsvp, LiveSessionInvite, Profile } from "@/types/database";
+import type { Database, LiveSession, LiveSessionRsvp, LiveSessionInvite, LiveSessionSeries, Profile } from "@/types/database";
 
 type Client = SupabaseClient<Database>;
 
@@ -175,4 +175,24 @@ export async function getUpcomingCommunityLiveSessions(
   return ((data ?? []) as unknown as (UpcomingLiveSession & { space: UpcomingLiveSession["space"] | null })[]).filter(
     (s): s is UpcomingLiveSession => Boolean(s.space?.slug)
   );
+}
+
+// The repeating events in a Live space that are still running, newest first,
+// for the staff "Repeating events" list. RLS limits it to viewers of the space.
+export async function getSpaceLiveSeries(supabase: Client, spaceId: string): Promise<LiveSessionSeries[]> {
+  const { data, error } = await supabase
+    .from("live_session_series")
+    .select("*")
+    .eq("space_id", spaceId)
+    .eq("active", true)
+    .order("created_at", { ascending: false });
+
+  if (error) throw error;
+  return (data ?? []) as LiveSessionSeries[];
+}
+
+// Only the members who said they're attending (declines are kept too, so a
+// member's "can't make it" sticks and stops their reminders).
+export function goingRsvps(rsvps: LiveRsvpWithAttendee[]): LiveRsvpWithAttendee[] {
+  return rsvps.filter((r) => r.response !== "declined");
 }

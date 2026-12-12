@@ -8,9 +8,9 @@ import { LinkButton } from "@/components/ui/button";
 import { formatDateTime } from "@/lib/utils";
 
 // One-tap "remind me" target for the live-session emails. A member arrives here
-// from the "get an email reminder" link, we RSVP them to the scheduled session,
-// and the existing reminder job (send_live_event_reminders) emails everyone
-// who's RSVP'd 10 minutes before it starts. If the session is already live, we
+// from the "get an email reminder" link, we mark them as attending, and the
+// reminder job (send_live_event_reminders, Supabase cron) emails attendees
+// before it starts (by default 7 days, 1 day and 20 minutes before). If the session is already live, we
 // send them straight in instead.
 export default async function RemindPage({
   params,
@@ -67,15 +67,14 @@ export default async function RemindPage({
 
   // RSVP = the reminder subscription. Idempotent: a repeat click hits the
   // unique(session_id, user_id) index and is treated as already-signed-up.
-  const { error } = await supabase.from("live_session_rsvps").insert({
-    session_id: session.id,
-    community_id: session.community_id,
-    user_id: user.id,
-  });
+  // Upsert, so an earlier "can't make it" becomes attending. A failure here
+  // (e.g. not a member) is surfaced honestly.
+  const { error } = await supabase.from("live_session_rsvps").upsert(
+    { session_id: session.id, community_id: session.community_id, user_id: user.id, response: "going" },
+    { onConflict: "session_id,user_id" }
+  );
 
-  // 23505 = unique violation = already RSVP'd; anything else (e.g. not a
-  // member) is a real failure we should surface honestly.
-  if (error && error.code !== "23505") {
+  if (error) {
     return (
       <Shell
         icon={<BellRing className="h-6 w-6" />}
@@ -94,8 +93,8 @@ export default async function RemindPage({
       title="You're on the list 🔔"
       description={
         when
-          ? `We'll email you a reminder about “${session.title}” 10 minutes before it starts — ${when}.`
-          : `We'll email you a reminder about “${session.title}” 10 minutes before it starts.`
+          ? `We'll remind you about “${session.title}” before it starts — ${when}.`
+          : `We'll remind you about “${session.title}” before it starts.`
       }
       ctaLabel="View the event"
       ctaHref={spaceHref}
