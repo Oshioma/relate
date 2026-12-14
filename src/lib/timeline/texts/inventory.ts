@@ -1665,6 +1665,102 @@ export const INVENTORY_SOURCES: SeedSource[] = [
     notes: "Cited, second-hand, for the reign of Seti I, second king of the Nineteenth Dynasty, 'ruling 1290 BC to 1279 BC' (citing Hornung, Ancient Egyptian Chronology, 2006, not read); its infobox gives '1294/1290–1279 BC'.",
   },
   {
+    key: "budge-1909-opening-the-mouth",
+    title: "The Book of Opening the Mouth: The Egyptian Texts with English Translations, vol. I",
+    author: "E. A. Wallis Budge",
+    publisher: "Kegan Paul, Trench, Trübner & Co. (Books on Egypt and Chaldaea, vol. XXVI)",
+    publishedYear: 1909,
+    reference: "London, 1909; vol. I, pp. 148–195: 'The Making of the Opening of the Mouth of the Statue in the House of Gold. I. From the Tomb of Seti I.'",
+    url: "https://archive.org/details/in.ernet.dli.2015.105319",
+    sourceType: "primary",
+    notes:
+      "The text imported: Budge's English of the version in the tomb of Seti I, in his forty-seven numbered scenes, with his figures for 212 lines of the Egyptian text. Public domain: published in 1909, and Budge died on 23 November 1934 (Wikipedia, 'E. A. Wallis Budge'). His preface (pp. v–viii) is signed 'British Museum, August 7th, 1909' and says the work is edited 'from three copies which were written in the XIXth, XXth and XXVIth Dynasties'. His chapter I (p. 2) says the expression 'Opening the Mouth' occurs twice in the tomb of 'Mathen' (Metjen), of the end of the Third or beginning of the Fourth Dynasty (citing Lepsius, not read). His interpretations there (a Neolithic origin 'proved by the flint ... instrument in the British Museum'; the Kher heb as the equivalent of a Central African 'medicine man') are his own views of 1909, cited as such, not findings of this archive.",
+  },
+  {
+    key: "budge-1909-opening-the-mouth-scans",
+    title: "The Book of Opening the Mouth, vol. I (1909): archive.org scans and OCR",
+    author: "E. A. Wallis Budge",
+    publisher: "Internet Archive (Digital Library of India and IGNCA copies)",
+    publishedYear: 1909,
+    reference: "archive.org items in.ernet.dli.2015.105319 (copy text, with page images), in.gov.ignca.28193 and in.ernet.dli.2015.282027; read in December 2026",
+    url: "https://archive.org/details/in.ernet.dli.2015.105319",
+    sourceType: "primary",
+    notes:
+      "Three scanned copies of the same 1909 printing of vol. I. Their OCR texts were compared word by word by scripts/texts/budge-opening-of-the-mouth.py, and every disagreement or hand correction was settled on the page images of in.ernet.dli.2015.105319. Vol. II is at in.gov.ignca.28194 and in.ernet.dli.2015.105320 (contents read, text not imported).",
+  },
+  {
+    key: "budge-1909-liturgy-of-funerary-offerings",
+    title: "The Liturgy of Funerary Offerings: The Egyptian Texts with English Translations",
+    author: "E. A. Wallis Budge",
+    publisher: "Kegan Paul, Trench, Trübner & Co. (Books on Egypt and Chaldaea, vol. XXV)",
+    publishedYear: 1909,
+    reference: "London, 1909; archive.org item liturgyoffunerar00budg",
+    url: "https://archive.org/details/liturgyoffunerar00budg",
+    sourceType: "primary",
+    notes: "Budge's companion volume to The Book of Opening the Mouth. Listed only: its title and place in the series were read; its text is not imported and how it relates to the Opening of the Mouth is not examined.",
+  },
+  {
+    key: "wikipedia-e-a-wallis-budge",
+    title: "E. A. Wallis Budge",
+    author: "Wikipedia contributors",
+    publisher: "Wikipedia",
+    reference: "https://en.wikipedia.org/wiki/E._A._Wallis_Budge, read for this import in December 2026 through the site's raw wikitext",
+    url: "https://en.wikipedia.org/wiki/E._A._Wallis_Budge",
+    sourceType: "encyclopedia",
+    notes: "Cited for Budge's dates, 27 July 1857 – 23 November 1934, on which the public-domain status of his English rests.",
+  },
+  {
+    key: "wikipedia-opening-of-the-mouth-ceremony",
+    title: "Opening of the mouth ceremony",
+    author: "Wikipedia contributors",
+    publisher: "Wikipedia",
+    reference: "https://en.wikipedia.org/wiki/Opening_of_the_mouth_ceremony, read for this import in December 2026 through the site's raw wikitext",
+    url: "https://en.wikipedia.org/wiki/Opening_of_the_mouth_ceremony",
+    sourceType: "encyclopedia",
+    notes:
+      "Cited, second-hand, for the rite being attested from the Old Kingdom to the Roman period and for the tomb of Rekhmire showing 75 episodes; it illustrates the rite with the painting of Ay opening the mouth of Tutankhamun (KV62) and the papyrus of Hunefer. It does not cite Otto. None of the scholarship it cites was read.",
+  },
+  {
+    key: "wikipedia-metjen",
+    title: "Metjen",
+    author: "Wikipedia contributors",
+    publisher: "Wikipedia",
+    reference: "https://en.wikipedia.org/wiki/Metjen, read for this import in December 2026 through the site's raw wikitext",
+    url: "https://en.wikipedia.org/wiki/Metjen",
+    sourceType: "encyclopedia",
+    notes:
+      "Cited, second-hand, for Metjen ('also read as Methen'), a high official at the transition from the 3rd to the 4th Dynasty who 'worked and lived under the kings Huni and Sneferu', whose tomb (mastaba L6 at Saqqara) Lepsius found in 1842. Used only to put a date on the tomb in which Budge says the expression 'Opening the Mouth' occurs twice.",
+  },
+  {
+    key: "wikipedia-huni",
+    title: "Huni",
+    author: "Wikipedia contributors",
+    publisher: "Wikipedia",
+    reference: "https://en.wikipedia.org/wiki/Huni, read for this import in December 2026 through the site's raw wikitext",
+    url: "https://en.wikipedia.org/wiki/Huni",
+    sourceType: "encyclopedia",
+    notes: "Cited, second-hand, for the reign of Huni, last king of the Third Dynasty, given as 2636–2613 BC.",
+  },
+  {
+    key: "wikipedia-sneferu",
+    title: "Sneferu",
+    author: "Wikipedia contributors",
+    publisher: "Wikipedia",
+    reference: "https://en.wikipedia.org/wiki/Sneferu, read for this import in December 2026 through the site's raw wikitext",
+    url: "https://en.wikipedia.org/wiki/Sneferu",
+    sourceType: "encyclopedia",
+    notes: "Cited, second-hand, for the reign of Sneferu, first king of the Fourth Dynasty, 'from around 2613 to 2589 BC' (citing the Oxford History of Ancient Egypt, not read).",
+  },
+  {
+    key: "otto-1960-mundoeffnungsritual",
+    title: "Das ägyptische Mundöffnungsritual",
+    author: "Eberhard Otto",
+    publishedYear: 1960,
+    reference: "Known by name only, from the brief for this import; not read, and its full particulars not checked",
+    sourceType: "academic_book",
+    notes: "The modern edition of the Opening of the Mouth, in copyright. Named so a reader can find it; nothing is taken from it, and its numbering of the scenes is not used.",
+  },
+  {
     key: "wikipedia-thutmose-iii",
     title: "Thutmose III",
     author: "Wikipedia contributors",
@@ -2912,6 +3008,103 @@ export const INVENTORY: InventoryWork[] = [
     prominence: 2,
   },
   {
+    // Brief item 10 listed the Opening of the Mouth ritual among the proposed
+    // members of egy.temple-ritual; it is imported here as its own work, in
+    // Budge's English of 1909 from the tomb of Seti I. The existing record
+    // "opening-of-the-mouth-and-the-serpent-blade" is about the serpent-headed
+    // instrument, not the text, so a new event anchors the work.
+    workKey: "egy.opening-of-the-mouth",
+    passagePrefix: "egy.mouth",
+    briefItem: 10,
+    title: "The Opening of the Mouth, in Budge's English (1909)",
+    alternativeTitles: [
+      "Opening of the Mouth ceremony",
+      "The Book of Opening the Mouth",
+      "The Making of the Opening of the Mouth of the Statue in the House of Gold",
+      "Mundöffnungsritual",
+    ],
+    corpusGroup: "egyptian",
+    traditionClass: "ancient_primary",
+    civilisation: "Ancient Egypt",
+    geographicalOrigin: "Egypt; the version imported is in the tomb of Seti I (KV17), Valley of the Kings, Thebes",
+    originalLanguage: "Egyptian, written in hieroglyphs",
+    attribution: "Anonymous Egyptian priestly ritual",
+    attributionNote:
+      "An anonymous ritual performed by priests (the Sem, the Kher heb or lector, the Smer and others) on a statue or a mummy. Budge (1909) says the expression 'Opening the Mouth' occurs twice in the tomb of the official Metjen, of the end of the Third or beginning of the Fourth Dynasty; Wikipedia says the rite is attested to the Roman period. Budge's further views of 1909 (a Neolithic origin, a Central African 'medicine man' behind the Kher heb) are his own interpretations, cited as such. What the ritual says of the gods, the statue and the dead king is a religious claim, not a fact.",
+    summary:
+      "The Egyptian ritual by which priests made a statue, or a mummy, able to breathe, eat, speak and see, with purifications, censings, the slaughter of a bull, offerings and the touching of the mouth and eyes with instruments, while the speeches say that Horus opens the mouth of his father as he opened the mouth of Osiris. In E. A. Wallis Budge's English (The Book of Opening the Mouth, vol. I, 1909), from the version in the tomb of Seti I, in his forty-seven scenes. What it says of the gods and the king is a religious claim, not a fact.",
+    referenceEdition:
+      "Budge, The Book of Opening the Mouth, vol. I (1909), pp. 148–195, the version in the tomb of Seti I, by his numbering: scenes I–XLVII, with his figures for 212 lines of the Egyptian text",
+    expectedUnits: 47,
+    unitLabel: "scenes",
+    unitDivisionKind: "scene",
+    inventoryBasis:
+      "The 47 numbered scenes (I–XLVII) of Budge's English of the version in the tomb of Seti I, read on the page images of the 1909 printing; all 47 imported, each with its pages, with his three footnotes. Listed, not imported: his preface, introduction and composite narrative (vol. I, pp. v–viii, 1–147), the 'Ritual of the Divine Cult' (vol. I, pp. 195 ff.), vol. II (the versions of the coffin of Butehai-Amen and the tomb of Peta-Amen-apt, and the lists of offerings) and The Liturgy of Funerary Offerings (1909). This is Budge's division of one version; Otto's edition (1960) numbers the scenes in its own way and was not read, so the count is not marked verified.",
+    inventoryConfidence: "high",
+    inventoryVerified: false,
+    copyrightSummary:
+      "Budge's English (1909) is public domain: he died in 1934. Otto (1960) is in copyright and named only. The pictures carry the licences their Commons file pages and the Met's records state.",
+    fullTextEditions: ["Budge, The Book of Opening the Mouth, vol. I (1909), pp. 148–195: the English of all 47 scenes, from the OCR of three copies, checked on the page images"],
+    referenceOnlyEditions: [
+      "E. Otto, Das ägyptische Mundöffnungsritual (1960), the modern edition; known by name only, not read",
+      "Budge, The Book of Opening the Mouth, vol. II (1909): the versions of the coffin of Butehai-Amen and the tomb of Peta-Amen-apt, and the lists of offerings; listed, not imported",
+      "Budge, The Liturgy of Funerary Offerings (1909), the companion volume; listed, not imported",
+    ],
+    imageCollections: [
+      "Wikimedia Commons: Ay opening the mouth of Tutankhamun (KV62) and an inscribed ostracon in LACMA (M.80.203.188), both UNVERIFIED",
+      "Metropolitan Museum of Art, Open Access: an Old Kingdom model set of the ritual's equipment (07.228.117a–h), a model meskhetyu implement from Hatshepsut's foundation deposit (30.8.8) and an 'Opening of the Mouth' vessel of Perneb (14.7.30), as related evidence",
+    ],
+    anchor: {
+      event: {
+        slug: "opening-of-the-mouth",
+        title: "The Opening of the Mouth: the Egyptian rite that made a statue or a mummy live",
+        summary:
+          "From the Old Kingdom to the Roman period, Egyptian priests performed the Opening of the Mouth on statues and mummies, touching the mouth and eyes with instruments so that the figure could breathe, eat, speak and see.",
+        description:
+          "The Opening of the Mouth is an Egyptian ritual in which priests purified a statue or a mummy with water, natron and incense, slaughtered a bull and presented its leg and heart, and touched the mouth and eyes with instruments, while the speeches say that Horus opens the mouth of his father as he opened the mouth of Osiris. Budge (1909) says the expression occurs in the tomb of the official Metjen, at the turn of the Third and Fourth Dynasties; Wikipedia says it is attested to the Roman period. The fullest versions are in New Kingdom tombs; E. A. Wallis Budge published the version in the tomb of Seti I (KV17) in English in 1909, in forty-seven scenes. A separate record, on the serpent-headed instrument, is 'opening-of-the-mouth-and-the-serpent-blade'. What the ritual says of the gods and the dead is a religious claim, not a fact.",
+        category: "religion",
+        eventType: "historical",
+        tags: ["ancient texts", "egypt", "ritual", "osiris", "horus", "afterlife", "funerary texts", "valley of the kings"],
+        civilisations: ["Ancient Egypt"],
+        people: ["Metjen", "Seti I", "E. A. Wallis Budge"],
+        locationName: "Egypt; the version imported is in the Valley of the Kings, Thebes",
+        claims: [
+          dated("earliest_evidence", {
+            qualifier: "the earliest mention any source read gives: the tomb of Metjen, as Budge reports it (second-hand)",
+            sourceKey: "budge-1909-opening-the-mouth",
+            startYear: bce(2636),
+            endYear: bce(2589),
+            datePrecision: "decade",
+            originalDateText:
+              "'the expression \"Opening the Mouth\" ... occurs twice in the tomb of Mathen, an official who flourished at the end of the IIIrd or beginning of the IVth Dynasty' (Budge 1909, vol. I, p. 2); Metjen 'worked and lived under the kings Huni and Sneferu' (Wikipedia, 'Metjen'); Huni 2636–2613 BC and Sneferu 'from around 2613 to 2589 BC' (Wikipedia)",
+            evidence:
+              "Budge's statement, citing Lepsius (not read); the span is that of Metjen's two kings as Wikipedia gives them, not a date for the tomb. It dates a mention of the rite, not the text imported.",
+          }),
+          dated("manuscript", {
+            qualifier: "the version in the tomb of Seti I (KV17), Budge's text (second-hand)",
+            sourceKey: "wikipedia-seti-i",
+            startYear: bce(1290),
+            endYear: bce(1279),
+            datePrecision: "decade",
+            originalDateText: "Seti I 'ruling 1290 BC to 1279 BC' (Wikipedia, 'Seti I', citing Hornung 2006); Budge: 'From the Tomb of Seti I., B.C. 1370'",
+            evidence: "Dated by the king's reign, second-hand; Budge's 1370 BC belongs to the chronology of 1909.",
+          }),
+          dated("translation_publication", {
+            qualifier: "Budge's English, the text imported",
+            sourceKey: "budge-1909-opening-the-mouth",
+            startYear: 1909,
+            datePrecision: "year",
+            isApproximate: false,
+            originalDateText: "Title page: 'London: Kegan Paul, Trench, Trübner & Co. Ltd. ... 1909'; the preface is signed 'British Museum, August 7th, 1909'",
+            datingMethod: "historical_record",
+            evidence: "Read on the title page and preface of the scanned copies.",
+          }),
+        ],
+      },
+    },
+    prominence: 2,
+  },
+  {
     workKey: "egy.temple-ritual",
     passagePrefix: "egy.temple",
     briefItem: 10,
@@ -2936,7 +3129,7 @@ export const INVENTORY: InventoryWork[] = [
     proposedMembers: [
       "Litany of Re (royal tombs, New Kingdom); the whole text, in Naville's English of 1876, imported as its own work, egy.litany-of-re",
       "Book of Nut / Fundamentals of the Course of the Stars (cenotaph of Seti I, Abydos)",
-      "Opening of the Mouth ritual",
+      "Opening of the Mouth ritual; the version in the tomb of Seti I, in Budge's English of 1909, imported as its own work, egy.opening-of-the-mouth",
       "Books of Breathing (Ptolemaic and Roman); the First Book of Breathing, in de Horrack's English of 1875, imported as its own work, egy.books-of-breathing",
       "Edfu and Dendera inscriptions on Thoth, Ma'at and the House of Life",
       "Hermopolitan cosmogony texts (Ogdoad)",
