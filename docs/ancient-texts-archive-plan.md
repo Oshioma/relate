@@ -3173,3 +3173,136 @@ There are 15 entries, one per section, and none for the work. Each begins "The t
 - The Second Book of Breathing and the other Books of Breathing are not imported.
 - The three Commons papyri are UNVERIFIED; their museums' records were not read, and a wider Commons search could not be run.
 - `inventoryVerified` stays false.
+
+## 37. Stage 31: The Litany of Re, in Naville's English (1876)
+
+Brief item 10 listed the Litany of Re among the proposed members of `egy.temple-ritual` ("Temple inscriptions and ritual papyri"). It is now imported as its own work, whole, from Édouard Naville's English, "The Litany of Ra", in *Records of the Past* vol. VIII (London: Bagster, [1876]), translated from the royal tombs at Thebes with the tomb of Seti I (KV17, "Belzoni's tomb") as his standard text. The proposed-member line now reads "Litany of Re (royal tombs, New Kingdom); the whole text, in Naville's English of 1876, imported as its own work, egy.litany-of-re".
+
+- **`egy.litany-of-re`** (prefix `egy.litany`), brief item 10. Tradition class `ancient_primary`, corpus group `egyptian`. No timeline record was about the Litany or the tomb of Seti I, so the work makes its **own marker**, **`litany-of-re`** (category `religion`, prominence 2), with three dated claims (below).
+
+**Volume and date, checked on the scans.** The Litany is in vol. VIII, pp. 103–128 (introduction pp. 103–104, text pp. 105–128), in all four copies found. The title pages carry no date; the volume's preface is dated "26th November, 1876" (in three copies), and one upload is titled "Vol 08 1876". Naville's dates (14 June 1844 – 17 October 1926) are from the Wikipedia article "Édouard Naville". The English is public domain: published in 1876, translator dead in 1926.
+
+**What it is.** A royal funerary text of the New Kingdom: seventy-five invocations of the sun god Ra, each "Homage to thee, Ra! Supreme power" and most naming a form he takes (Tum, Chepra, Shu, Tefnut, Seb, Nut, Isis, Nephthys, Horus, Nun, the beetle, the lion, and many beings named only here), then prayers in which the dead king ("the royal Osiris") is Ra and Osiris, is guided through the West and delivered from its dangers, and has every member made a god. Naville's introduction calls it "a kind of introduction to the long pictures" of the sun's night journey in the royal tombs, "very nearly connected with the Book of the Dead", and its doctrine "clearly pantheistic"; that last is his 1876 interpretation, and is reported as his.
+
+**Presented honestly.**
+- **Religious claims, not facts.** Every paragraph's notes say "What it says of Ra, the gods and the dead king is the text's religious claim, not a fact", and every plain-words entry ends "This is the text's religious claim, not a fact."
+- **Dates, only from what was read.** The earliest copies are from the reign of Thutmose III: "we first know of it from the burial chamber of Thutmose III and the tomb of his vizier Useramun" (Wikipedia, "Litany of Re", citing Hornung 1999, not read). From Seti I it stands "in the entrance of most tombs". The brief called the Thutmose III date debated; no source read discusses that, and the evidence says so. When the text was composed is not established here (Wikipedia: "developed in the Eighteenth Dynasty").
+- **Hornung's edition** (1975–76) is known **by name only**, from the brief, and was not read; its full title and particulars were not checked. **Piankoff 1964** is known **second-hand**, from a Commons file page. **Naville's French edition** (*La Litanie du Soleil*, Leipzig, 1875, with 49 plates) is known from his own introduction and was not read. Hornung and Piankoff are `copyrighted_reference` layers and reference-only editions.
+
+The inventory gained fourteen sources (and the work also cites the existing `hornung-netherworld`, Hornung 1999, which Wikipedia cites and which was not read):
+- `naville-1876-litany`: the English imported, read on the page images of the Trinity College, Toronto copy; also cited for what Naville's introduction says;
+- `records-of-the-past-viii-scans`: the four archive.org copies whose OCR served as witnesses;
+- `egyptian-literature-1901`: the 1901 reprint, used only to proofread;
+- `naville-1875-litanie-du-soleil`: his French edition, not read;
+- `wikipedia-litany-of-re`, `wikipedia-edouard-naville`, `wikipedia-tomb-of-seti-i`, `wikipedia-seti-i`, `wikipedia-thutmose-iii`, `wikipedia-kv34`, `wikipedia-kv11`, `wikipedia-tt131`: read through the raw wikitext, for the dates, the copies and Naville's dates;
+- `hornung-1975-76-anbetung-des-re`, `piankoff-1964-litany-of-re`: cited only.
+
+Files:
+- `corpus/litany-of-re.ts`;
+- the generated `corpus/litany-of-re-text.ts`, made by `scripts/texts/naville-litany.py`, which records the witnesses, the method, every decision on a flagged place and every correction by hand;
+- `corpus/litany-of-re-related-images.ts`;
+- plain words in `corpus/plain/litany-of-re.ts`.
+
+### Source and checking
+
+| Siglum | Witness |
+|---|---|
+| P | archive.org OCR of `recordsofpastbei08unse` (Princeton Theological Seminary Library). The copy text. |
+| R | `recordsofthepast08unknuoft` (Trinity College, Toronto); its page images were used for all the proofreading |
+| C | `recordsofpastbei08sociiala` (University of California Libraries) |
+| V | `RecordsOfThePastBeingEnglishTranslationsOfTheAssyrianAndEgyptianMonumentsVol081876` (no library or scanner stated) |
+
+All four are copies of the one printing, with the same pages and line breaks. A fifth file the search found (`cu31924027761893`) is a later volume that only lists vol. VIII's contents.
+
+- **Extraction.** From each OCR, pp. 105–128 were cut out, the running heads, page numbers and signature lines dropped, and the footnote lines at the foot of each page separated from the text by matching them against that page's footnotes (`FOOTNOTES`, read on the page images). The lines dropped are listed with `--dropped`; all are footnotes.
+- **Paragraphs.** A paragraph begins at a line that opens with its number (or the OCR's misreading of it, such as "io" for 10); the numbers must come out in Naville's order, chapter by chapter, or the script stops.
+- **The vote.** P's words were aligned with each of the other three. A place is flagged wherever two of the three agree on another reading. **`FIXES`** has 43 entries, each checked on R's page images: 14 places where the other copies read the print better than P (marked "vote"), and the rest footnote figures and marks read into the lines, the rows of dots that mark Naville's lacunae (their dots counted on the images), the ligatures æ and œ, and misreadings no vote flags, among them "Greatest" for "createst" (p. 113), which all four OCRs share. With the fixes applied, **15 places** are still flagged, and all are decided for the copy text in `DECISIONS` (the small capitals of "Seb" and the word "createst", which the other OCRs misread, footnote figures read as letters, a semicolon on p. 116, confirmed by zooming the image, and the rows of dots).
+- **One misprint is kept as printed**: "pnson" for "prison" (p. 108, invocation 33), listed in `MISPRINTS` and noted on the paragraph.
+- **A fifth check.** The reprint in *Egyptian Literature* (1901) is an edited resetting, so it is not a witness; its OCR was compared word by word with the result to catch errors all four 1876 OCRs might share. It showed that the extraction had dropped one line ("the roads.", invocation 48) as if it were a footnote; the matching was corrected and the line restored. After that, every difference is the reprint's own editing, its OCR's errors, or footnotes and headings.
+- Every page image, pp. 103–128, was looked at. The script stops if a flag has no decision, a decision is unused, a fix does not apply exactly once, a footnote is found in fewer than three OCRs, a footnote's anchor is not unique, or a stray mark survives.
+
+### Units
+
+- **`egy.litany.book`** (`part`) holds no text. It carries the Egyptian as a cited layer (`egy-hieroglyphic`, no content), Hornung and Piankoff as cited layers (`deu-hornung`, `eng-piankoff`), the dates, the themes and the work's pictures, and notes on what is imported and what is listed.
+- **Chapters and sections** hold no text: `egy.litany.1` to `egy.litany.4` (`chapter`), and chapter IV's `egy.litany.4.1` to `egy.litany.4.3` (`section`).
+- **131 `paragraph` units** in the numbering printed with Naville's English: `egy.litany.1.title`, `egy.litany.1.1` to `egy.litany.1.79` (1–75 the invocations, 76–79 the closing hymns and rubric), `egy.litany.2.1` to `egy.litany.2.17`, `egy.litany.3.1` to `egy.litany.3.15`, `egy.litany.4.1.1` to `egy.litany.4.1.8`, `egy.litany.4.2.1` to `egy.litany.4.2.9`, `egy.litany.4.3.1` and `egy.litany.4.3.2`. Each has the layer `eng-1876` (kind `translation`, licence `public_domain`), its pages, the tomb of Seti I as its witness, and notes giving the voice, the claim statement and its footnotes. The invocations are labelled by the form each names ("Chapter I, invocation 11: Ra in the form of Tum").
+
+That makes 131 units with text and 139 passages. `expectedUnits` is 131. `inventoryVerified` stays false: the division was not compared with the hieroglyphic text or with Hornung's edition.
+
+**Imported notes:** all 69 of Naville's footnotes (numbered page by page), each in its paragraph's notes as "Naville's note (p. N, n. M) to '...': '...'". All but one are glosses of a word or two (the earth, the solar disk, the moon, an unknown constellation, "Lacuna"); the longest, on p. 123, compares Book of the Dead 42.
+
+**Listed, not imported:** Naville's introduction (pp. 103–104), whose statements are cited on the source and the work.
+
+### Manuscripts
+
+`kv17` (Naville's standard text; dated by Seti I's reign, 1290–1279 BC, from Wikipedia citing Hornung 2006), `kv34` (Thutmose III's burial chamber, one of the earliest copies; 1479–1425 BC from Wikipedia), `tt131` (the vizier Useramun's tomb, named with KV34 as the earliest; Wikipedia's "TT131" itself does not mention the Litany, and the Commons page of the shroud names his other tomb, TT61, so which tomb is meant is left open) and `kv11` (Ramesses III, whose second corridor carries the Litany; not dated, as no source read gives the reign). The linen shroud of Thutmose III, which Wikipedia says carries the complete text, is mentioned in the notes but not made a manuscript record.
+
+### Dates
+
+On `egy.litany.book`, and as the claims of the new marker:
+
+- **Earliest evidence:** 1479–1425 BCE (`decade`, approximate), `wikipedia-litany-of-re`, the whole reign of Thutmose III as Wikipedia gives it. Second-hand from Hornung 1999.
+- **Manuscript, KV17:** 1290–1279 BCE (`decade`), `wikipedia-seti-i`. Seti I's reign, second-hand from Hornung 2006.
+- **Translation and publication:** 1876 (`year`), `naville-1876-litany`, from the preface's date.
+
+### Links
+
+All 23 are `proposed`, and every one begins "None shown." for transmission. None is a `direct_textual_parallel` or `documented_transmission`, and none says one text copied another.
+
+| From | To | Class | What it rests on |
+|---|---|---|---|
+| 1.2 | `egy.amd.12.opening` | `close_conceptual_parallel` | the sun born as the beetle Khepera |
+| 1.2 | `modern.hall.17.s1.p3` | `close_conceptual_parallel` | the beetle folding and unfolding its wings at sunset and sunrise |
+| 1.3 | `egy.amd.1.address` | `close_conceptual_parallel` | the gods made from the sun god's members |
+| 1.51 | `herm.ch.5.9` | `close_conceptual_parallel` | "those who are and those who are not" / "things that are and things that are not" |
+| 1.52 | `greek.plut.9` | `close_conceptual_parallel` | the hidden one, Ameni / Amoun means "concealed" |
+| 1.76 | `egy.cow.5.2` | `close_conceptual_parallel` | the gods as the soul or forms of Ra |
+| 1.76 | `greek.iamb.7.3` | `close_conceptual_parallel` | the one sun god who changes his form every hour |
+| 1.76 | `herm.ch.5.10` | `symbolic_similarity` | the one god with all names |
+| 1.76 | `modern.hall.8.s1.p3` | `broad_thematic_resemblance` | many gods joined to the sun |
+| 2.3 | `egy.amd.7.middle` | `close_conceptual_parallel` | Apep overcome in the world below |
+| 2.3 | `egy.gates.11.middle` | `broad_thematic_resemblance` | Apep fettered and slain |
+| 2.3 | `egy.bd.39` | `broad_thematic_resemblance` | repulsing the serpent (title only) |
+| 2.14 | `egy.bd.31` | `broad_thematic_resemblance` | the crocodile of the world below (title only) |
+| 2.15 | `egy.bd.27` | `close_conceptual_parallel` | the heart not taken away (title only) |
+| 4.1.1 | `greek.plut.52` | `close_conceptual_parallel` | Osiris "hidden in the arms of the Sun" |
+| 4.1.2 | `egy.cow.1.4` | `broad_thematic_resemblance` | the sun god on the cow of the sky; Naville glosses Mehur as water |
+| 4.1.8 | `egy.bd.42.1` | `close_conceptual_parallel` | every member of the dead a god; Naville's own note points to BD 42, which the link says is no evidence of transmission |
+| 4.1.8 | `egy.pt.213` | `close_conceptual_parallel` | the king's body likened, part by part, to Atum's |
+| 4.1.8 | `egy.breath.5` | `close_conceptual_parallel` | "Thy members are the members of the great god" |
+| 4.2.8 | `egy.bd.110` | `close_conceptual_parallel` | the fields of Aalu / Aaru |
+| 4.2.8 | `egy.bd.83` | `broad_thematic_resemblance` | the dead as the phoenix (title only) |
+| 4.3.1 | `egy.breath.3` | `broad_thematic_resemblance` | entering the West with the setting sun |
+| 1.title | `modern.hpb.isis.2.361` | `contradiction` | Blavatsky dates the Book of the Dead's hymns before Menes; the Litany is attested from Thutmose III |
+
+### Images
+
+Every picture was looked at before it was added, and its licence is as its file page or catalogue record states. None repeats a picture shown elsewhere in the archive. The Commons API refused requests (HTTP 429) for the whole stage, so the file pages were read through their raw wikitext (`action=raw`) and the category page, and the pictures fetched as thumbnails with long pauses.
+
+| Image | Placed on | Identification |
+|---|---|---|
+| A disk in relief with a scarab and a ram-headed god, scratched with travellers' names (one dated 1836), which the photographer calls the opening scene of the Litany in corridor B of KV17; Carole Raddato, 2020; CC BY-SA 2.0 | `egy.litany.1.title`; the marker's cover | `UNVERIFIED`: the corridor and the identification rest on the file page |
+| A pillar face in KV34 with four rows of mummiform figures with labels, from Bucher's publication (1932); public domain in the US, Canada and Egypt as the file page states | `egy.litany.1.76`; the marker's second picture | `UNVERIFIED`: from the file page and Wikipedia; Bucher not read, labels not read |
+| The same pillar face in colour, in place, December 2002 (Hajor); CC BY-SA 2.0 / GFDL | the manuscript record `kv34` | `UNVERIFIED`: the file page names only the tomb; that it is the same face is this archive's comparison |
+| Another KV34 pillar face, six figures above lines of cursive hieroglyphs, which the file page calls figures of the Litany above the Short Amduat (Bucher, 1932) | the manuscript record `kv34` | `UNVERIFIED` |
+| A papyrus with a row of mummiform deities, which the file page (citing Forman and Quirke 1996) says is the Litany in a papyrus of Nany, 11th century BC; PD-Art | `egy.litany.book` | `UNVERIFIED`: the file page alone; the Met holds a Nauny papyrus it calls an Amduat, and whether this is that papyrus is unknown |
+| The "Litany of Re papyrus of Tjanefer", 21st Dynasty, Bab el-Gasus (GEM 15148 / Cairo 33); PD-Art | `egy.litany.book` | `UNVERIFIED`: the file page alone, from a collector's website |
+| A shabti of Seti I from KV17 (Met 26.7.919); CC0 | the manuscript record `kv17` | `secure`, related evidence: from the tomb of the standard text; whether the title's "porcelain figures" are such figures is not established |
+| A seated ram-headed god, possibly Amun-Re, Dynasty 26 (Met 30.8.256); CC0 | `egy.litany.1.26` | `secure`, related evidence for "the ram, the greatest of the creatures"; far later and unconnected |
+| A painted stela with Re-Harakhty enthroned, Third Intermediate Period, Thebes (Met 14.1.418); CC0 | `egy.litany.4.1.1` | `secure`, related evidence; the stela does not carry the Litany |
+
+Two Commons files in the category ("Litany of Re Example 1" and "Example 2") were left out: their file pages name only a tour website as the source, and neither the tomb nor the papyrus.
+
+### Plain words
+
+There are 131 entries, one per numbered paragraph, and none for the work, chapters or sections. Each begins "The text says" (or "hails", "gives", "asks", "calls") and ends "This is the text's religious claim, not a fact." The invocations each begin "The text hails Ra, 'supreme power', as ..." and name the form as the text names it. Naville's glosses are used only where they say what a word means, and are marked as his.
+
+### Not done
+
+- The hieroglyphic text was not read, and nothing is marked verified; Naville's English is a careful copy of his printing, not checked against the Egyptian.
+- Hornung's edition (1975–76) is known by name only; Piankoff (1964) second-hand; Naville's French edition (1875) and Hornung 1999 were not read.
+- The dates are second-hand (Wikipedia), and the date of composition is not established.
+- Naville's numbering was not compared with any modern division of the text.
+- His introduction is listed, not imported.
+- The pictures of the copies are all UNVERIFIED; no museum record or publication of the tombs was read for them.
+- `inventoryVerified` stays false.

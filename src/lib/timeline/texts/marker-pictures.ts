@@ -1242,6 +1242,37 @@ export const MARKER_PICTURES: Record<string, SeedPicture[]> = {
       depictsActualRemains: false,
     },
   ],
+  "litany-of-re": [
+    {
+      url: "https://upload.wikimedia.org/wikipedia/commons/b/b5/KV17%2C_the_tomb_of_Pharaoh_Seti_I_of_the_Nineteenth_Dynasty%2C_Corridor_B%2C_solar_disk_descending_into_the_netherworld_inside_which_a_scarab_beetle_and_a_ram-headed_god_are_depicted%2C_Litany_of_Re%2C_Valley_of_the_Kings%2C_Egypt_%2849849611772%29.jpg",
+      kind: "image",
+      shows: "manuscript",
+      caption:
+        "UNVERIFIED — A large disk carved in relief on a tomb wall, holding a scarab beetle and a standing ram-headed god, scratched with travellers' names. The photographer's Commons file page calls it the opening scene of the Litany of Re in corridor B of the tomb of Seti I (KV17), Naville's standard text; the corridor and the identification rest on that description alone.",
+      credit: "Carole Raddato, CC BY-SA 2.0, via Wikimedia Commons",
+      licence: "CC BY-SA 2.0, as the file page states (attribution required)",
+      sourcePageUrl:
+        "https://commons.wikimedia.org/wiki/File:KV17,_the_tomb_of_Pharaoh_Seti_I_of_the_Nineteenth_Dynasty,_Corridor_B,_solar_disk_descending_into_the_netherworld_inside_which_a_scarab_beetle_and_a_ram-headed_god_are_depicted,_Litany_of_Re,_Valley_of_the_Kings,_Egypt_(49849611772).jpg",
+      institution: "In situ, tomb of Seti I (KV17), Valley of the Kings, as the file page states",
+      identificationStatus: "unverified",
+      verifiedIdentity: false,
+      depictsActualRemains: false,
+    },
+    {
+      url: "https://upload.wikimedia.org/wikipedia/commons/9/92/KV34_decoration_1932_Litany_of_Ra_Pillar_1B.jpg",
+      kind: "image",
+      shows: "manuscript",
+      caption:
+        "UNVERIFIED — A pillar face painted with four rows of standing mummiform figures with human and animal heads, each with a short label, in Paul Bucher's photograph of 1932. The Commons file page and Wikipedia's 'KV34' identify it as the Litany of Re in the burial chamber of Thutmose III, among the earliest known copies; Bucher's publication was not read and the labels were not read here.",
+      credit: "Paul Bucher (1932), via Wikimedia Commons",
+      licence: "Public domain in the United States, Canada and Egypt, as the file page states",
+      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:KV34_decoration_1932_Litany_of_Ra_Pillar_1B.jpg",
+      institution: "In situ, tomb of Thutmose III (KV34), Valley of the Kings, as the file page states",
+      identificationStatus: "unverified",
+      verifiedIdentity: false,
+      depictsActualRemains: false,
+    },
+  ],
   "story-of-atlantis-published": [
     {
       url: "https://upload.wikimedia.org/wikipedia/commons/d/d3/ELLIOT%281896%29_Atlantis%2C_Map4.jpg",
