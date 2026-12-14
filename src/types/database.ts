@@ -1662,10 +1662,44 @@ export type LiveSession = {
   // Stamped about once a minute while someone has the meeting open
   // (touch_live_session); a cron job ends sessions left unstamped.
   last_seen_at: string | null;
+  // The repeating event this date belongs to, or null for a one-off.
+  series_id: string | null;
+  // When to remind members, in minutes before the start (e.g. 7 days, 1 day,
+  // 20 minutes). Sent by the live-event-reminders Supabase cron job.
+  reminder_minutes: number[];
+  // Open the room by itself at the start time and tell everyone it's starting.
+  auto_start: boolean;
   started_at: string;
   ended_at: string | null;
   created_at: string;
 };
+
+// A repeating live event ("07:30 every Monday to Friday"). A Supabase cron job
+// turns it into dated live_sessions rows for the next 14 days.
+export type LiveSessionSeries = {
+  id: string;
+  space_id: string;
+  community_id: string;
+  created_by: string | null;
+  title: string;
+  description: string | null;
+  image_url: string | null;
+  // 0 = Sunday … 6 = Saturday.
+  weekdays: number[];
+  // "07:30:00", local time in `timezone`.
+  start_time: string;
+  duration_minutes: number | null;
+  timezone: string;
+  starts_on: string;
+  ends_on: string | null;
+  reminder_minutes: number[];
+  auto_start: boolean;
+  skipped_starts: string[];
+  active: boolean;
+  created_at: string;
+};
+
+export type LiveRsvpResponse = "going" | "declined";
 
 // A member's RSVP to a scheduled live session — presence = attending, mirroring
 // EventRsvp.
@@ -1674,6 +1708,8 @@ export type LiveSessionRsvp = {
   session_id: string;
   community_id: string;
   user_id: string;
+  // 'going' = attending; 'declined' = can't make it (no reminders for it).
+  response: LiveRsvpResponse;
   created_at: string;
 };
 
@@ -1889,7 +1925,7 @@ export type QuizAttempt = {
   created_at: string;
 };
 
-export type NotificationType = "comment" | "post" | "membership" | "claim" | "live_event" | "live_started" | "live_reminder" | "live_invite" | "member_message" | "contact" | "contact_reply" | "direct_message" | "meetup" | "meetup_join" | "journey_request" | "journey_request_response" | "journey_update" | "journey_completed" | "journey_report" | "journey_mentor_available";
+export type NotificationType = "comment" | "post" | "membership" | "claim" | "live_event" | "live_started" | "live_reminder" | "live_upcoming" | "live_invite" | "member_message" | "contact" | "contact_reply" | "direct_message" | "meetup" | "meetup_join" | "journey_request" | "journey_request_response" | "journey_update" | "journey_completed" | "journey_report" | "journey_mentor_available";
 
 export type Notification = {
   id: string;
@@ -3960,6 +3996,19 @@ export type Database = {
         Insert: Partial<LiveSession> & { space_id: string; community_id: string; title: string; room_name: string };
         Update: Partial<LiveSession>;
         Relationships: [FKey<"space_id", "spaces">, FKey<"started_by", "profiles">];
+      };
+      live_session_series: {
+        Row: LiveSessionSeries;
+        Insert: Partial<LiveSessionSeries> & {
+          space_id: string;
+          community_id: string;
+          title: string;
+          weekdays: number[];
+          start_time: string;
+          starts_on: string;
+        };
+        Update: Partial<LiveSessionSeries>;
+        Relationships: [FKey<"space_id", "spaces">, FKey<"created_by", "profiles">];
       };
       live_session_rsvps: {
         Row: LiveSessionRsvp;
