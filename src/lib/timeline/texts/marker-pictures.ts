@@ -1273,6 +1273,36 @@ export const MARKER_PICTURES: Record<string, SeedPicture[]> = {
       depictsActualRemains: false,
     },
   ],
+  "opening-of-the-mouth": [
+    {
+      url: "https://upload.wikimedia.org/wikipedia/commons/4/40/Opening_of_the_Mouth_-_Tutankhamun_and_Aja.jpg",
+      kind: "image",
+      shows: "artefact",
+      caption:
+        "UNVERIFIED — A wall painting: on the right a man in a leopard skin holds a long hooked instrument to the face of a mummiform king in the white crown on the left. The Commons file page identifies it as Ay performing the Opening of the Mouth for the dead Tutankhamun in the burial chamber of KV62; the tomb and the names rest on that page, and the cartouches were not read here. It is not the tomb of Seti I, whose version Budge translates.",
+      credit: "Wikimedia Commons (public domain)",
+      licence: "Public domain: a faithful photograph of a two-dimensional work more than 3,000 years old, as the file page states (PD-Art, PD-old-100)",
+      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Opening_of_the_Mouth_-_Tutankhamun_and_Aja.jpg",
+      institution: "In situ, burial chamber of the tomb of Tutankhamun (KV62), Valley of the Kings, as the file page states",
+      identificationStatus: "unverified",
+      verifiedIdentity: false,
+      depictsActualRemains: false,
+    },
+    {
+      url: "https://upload.wikimedia.org/wikipedia/commons/c/c8/Ostracon_Inscribed_with_the_Opening_of_the_Mouth_Ritual_LACMA_M.80.203.188.jpg",
+      kind: "image",
+      shows: "artefact",
+      caption:
+        "UNVERIFIED — A square limestone flake written over in black ink with about a dozen lines of cursive Egyptian script, with red dots among the lines. The Commons file page, from LACMA's record, titles it an ostracon inscribed with the Opening of the Mouth ritual, of the New Kingdom; the script was not read here.",
+      credit: "Los Angeles County Museum of Art, via Wikimedia Commons",
+      licence: "Public domain, as the Commons file page marks it (PD-LACMA)",
+      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Ostracon_Inscribed_with_the_Opening_of_the_Mouth_Ritual_LACMA_M.80.203.188.jpg",
+      institution: "Los Angeles County Museum of Art (M.80.203.188), as the file page states",
+      identificationStatus: "unverified",
+      verifiedIdentity: false,
+      depictsActualRemains: false,
+    },
+  ],
   "story-of-atlantis-published": [
     {
       url: "https://upload.wikimedia.org/wikipedia/commons/d/d3/ELLIOT%281896%29_Atlantis%2C_Map4.jpg",

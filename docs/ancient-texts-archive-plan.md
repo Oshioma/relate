@@ -3306,3 +3306,126 @@ There are 131 entries, one per numbered paragraph, and none for the work, chapte
 - His introduction is listed, not imported.
 - The pictures of the copies are all UNVERIFIED; no museum record or publication of the tombs was read for them.
 - `inventoryVerified` stays false.
+
+## 38. Stage 32: The Opening of the Mouth, in Budge's English (1909)
+
+Brief item 10 listed the "Opening of the Mouth ritual" among the proposed members of `egy.temple-ritual`. It is now imported as its own work: the whole of the version in the tomb of Seti I (KV17), in E. A. Wallis Budge's English, *The Book of Opening the Mouth: The Egyptian Texts with English Translations*, vol. I (Books on Egypt and Chaldaea, vol. XXVI; London: Kegan Paul, Trench, Trübner & Co., 1909), pp. 148–195, "The Making of the Opening of the Mouth of the Statue in the House of Gold. I. From the Tomb of Seti I." The proposed-member line now reads "Opening of the Mouth ritual; the version in the tomb of Seti I, in Budge's English of 1909, imported as its own work, egy.opening-of-the-mouth".
+
+- **`egy.opening-of-the-mouth`** (prefix `egy.mouth`), brief item 10. Tradition class `ancient_primary`, corpus group `egyptian`. The existing record `opening-of-the-mouth-and-the-serpent-blade` is about the serpent-headed instrument, not the text, so the work makes its **own marker**, **`opening-of-the-mouth`** (category `religion`, prominence 2), with three dated claims (below). Its description names the serpent-blade record.
+
+**Volume and date, checked on the scans.** The title page reads "London: Kegan Paul, Trench, Trübner & Co. Ltd. ... 1909"; the preface (pp. v–viii) is signed "British Museum, August 7th, 1909". Budge's dates (27 July 1857 – 23 November 1934) are from the Wikipedia article "E. A. Wallis Budge". The English is public domain: published in 1909 (before 1930, so public domain in the United States), and the author died in 1934 (life plus seventy years ran out at the end of 2004).
+
+**What it is.** The Egyptian ritual by which priests (the Sem, the Kher heb or lector, the Smer, the Am Khent and others) made a statue, or in the funerary rite the mummy, able to breathe, eat, speak and see. In Budge's forty-seven scenes the statue of Seti I is set on sand in the House of Gold, purified with water, natron and incense; the Sem sleeps and wakes; a bull is slaughtered and its leg and heart presented as the Eye of Horus; and the mouth and eyes are touched with instruments (the meskha of iron, the Ur-heka, the Seb-ur and Tun-anu), a finger and the leg, while the speeches say that Horus opens the mouth of his father as he opened the mouth of Osiris and of the gods. It ends with the clothing, anointing and censing of the statue.
+
+**Presented honestly.**
+- **Religious claims, not facts.** Every scene's notes say "What it says of the gods, the statue and the dead king is the ritual's religious claim, not a fact", and every plain-words entry begins "The text says" and ends "This is the ritual's religious claim, not a fact."
+- **Budge's 1909 views are marked as his.** His introduction (pp. 1–147, not imported) says the principal ceremonies were in use "among the Predynastic Egyptians of the later part of the Neolithic Period, a fact proved by the flint ... instrument in the British Museum", that the Kher heb "was the equivalent of the 'medicine man' and 'magic doctor' of modern Central African tribes", and that the Pyramid Texts contain "passages from it and allusions to it". These are quoted on the work passage and the source as his own interpretations of 1909, not findings of this archive. So are his descriptions of the tomb's pictures (the "Vignette" paragraphs) and his guesses at words at the ends of the Egyptian lines, which the notes call "his reading of 1909".
+- **Dates, only from what was read** (below). Budge's own date for the tomb, "B.C. 1370", is reported as his chronology of 1909.
+- **Otto's edition** (*Das ägyptische Mundöffnungsritual*, 1960) is known **by name only**, from the brief; it was not read, its particulars were not checked, and its numbering of the scenes is not used. It is a `copyrighted_reference` layer (`deu-otto`) and a reference-only edition.
+
+The inventory gained nine sources (and the work also cites the existing `wikipedia-tomb-of-seti-i` and `wikipedia-seti-i`):
+- `budge-1909-opening-the-mouth`: the English imported; also cited for what his preface and chapter I say;
+- `budge-1909-opening-the-mouth-scans`: the three archive.org copies whose OCR served as witnesses;
+- `budge-1909-liturgy-of-funerary-offerings`: the companion volume (vol. XXV of the series), listed only;
+- `wikipedia-e-a-wallis-budge`, `wikipedia-opening-of-the-mouth-ceremony`, `wikipedia-metjen`, `wikipedia-huni`, `wikipedia-sneferu`: read through the raw wikitext, for Budge's dates, the range of the rite, and the date of Metjen's tomb;
+- `otto-1960-mundoeffnungsritual`: named only.
+
+Files:
+- `corpus/opening-of-the-mouth.ts`;
+- the generated `corpus/opening-of-the-mouth-text.ts`, made by `scripts/texts/budge-opening-of-the-mouth.py`, which records the witnesses, the method and every correction by hand;
+- `corpus/opening-of-the-mouth-related-images.ts`;
+- plain words in `corpus/plain/opening-of-the-mouth.ts`.
+
+### Source and checking
+
+| Siglum | Witness |
+|---|---|
+| A | archive.org OCR of `in.gov.ignca.28193` (Indira Gandhi National Centre for the Arts) |
+| B | `in.ernet.dli.2015.105319` (Digital Library of India; Central Archaeological Library, New Delhi). The copy text; its page images were used for all the proofreading |
+| C | `in.ernet.dli.2015.282027` (a second Digital Library of India copy; its OCR of pp. 174 and 186 is empty) |
+
+All three are scans of vol. I of the one 1909 printing, with the same pages and line breaks. Vol. II is at `in.gov.ignca.28194` and `in.ernet.dli.2015.105320` (its contents read, not imported).
+
+- **Extraction.** Budge prints the hieroglyphic text of each scene above his English, and the OCR turns the hieroglyphs into strings of marks. Each page is read from the word-position OCR (`djvu.xml`); running heads, page numbers and signature lines are dropped; a line is kept as English when it holds words common across the three OCRs and (if long) matches a line of another witness. The filter's mistakes are put right by hand.
+- **Paragraphs** begin at indented lines, as Budge begins each scene, speech and utterance; where the OCR's margins mislead (all of p. 160, single lines elsewhere) the mark is set by hand. Budge's opening quotation mark repeated at the head of every line of a speech is dropped; words broken at line ends are joined (keeping Budge's hyphenated compounds such as "Men-Maat-Ra").
+- **The vote.** B's words are aligned with A's and C's; where A and C agree against B, theirs is taken, and every such change (96) is printed and was reviewed on the page images. `REJECT` lists 3 places where A and C misread the print alike; `INSERTS` 1 place where B's OCR lost a word.
+- **`FIXES`**: 195 page-scoped corrections, each read on B's page images: OCR misreadings the vote does not settle, lost lines, paragraph marks, the hieroglyphs Budge prints inside his English (given as "[hieroglyphs]"), labels of the Egyptian lines and strings of marks read into the English, and stray marks.
+- **Scenes** begin at a paragraph opening with Budge's roman numeral and "Vignette", "Text" or "[And"; they must come out I to XLVII in order, or the script stops. Every page image, pp. 148–195, was read.
+- Budge's figures for the 212 lines of the Egyptian text are kept where he prints them; small capitals are given as ordinary letters, italics are not marked, and his long-vowel marks and dots under letters are not reproduced (Ra, Maat, Kher heb). In scene XLII Budge's "[Text:" is never closed, and the words he prints in a brace beside lines 193–196 are given after them as a paragraph beginning "}".
+
+### Units
+
+- **`egy.mouth.book`** (`part`) holds no text. It carries the Egyptian as a cited layer (`egy-hieroglyphic`, no content), Otto as a cited layer (`deu-otto`), the dates, the themes (`death-and-rebirth`, `magic-and-sacred-words`, `the-soul`, `transformation`), three pictures, and notes on what is imported and what is listed.
+- **47 `scene` units**, `egy.mouth.1` to `egy.mouth.47`, Budge's scenes I–XLVII, each with the layer `eng-1909` (kind `translation`, licence `public_domain`), its pages (p. 148 to p. 195), the tomb of Seti I as its witness, a label naming what happens ("Scene XXIV: the meskha of iron, 'wherewith the mouth of the gods was opened'"), and notes giving the voice and the claim statement.
+
+That makes 47 units with text and 48 passages. `expectedUnits` is 47. `inventoryVerified` stays false: the division is Budge's of one version, not compared with the hieroglyphic text or with Otto's.
+
+**Imported notes:** Budge's three footnotes, on pp. 157 (scene X), 187 (against line 181 of the Egyptian, which he does not translate: the names and titles of Seti I and the statement that the ceremonies were done for him through his queen Sat-Ra; attached to scene XXXVIII) and 194 (scene XLVII).
+
+**Listed, not imported:** (1) Budge's preface, introduction and composite narrative of the ceremonies (vol. I, pp. v–viii, 1–147); (2) the "Ritual of the Divine Cult" (vol. I, pp. 195 ff., from Moret's French), a different text; (3) vol. II (vol. XXVII of the series): the versions of the coffin of Butehai-Amen (pp. 1–95) and the tomb of Peta-Amen-apt (pp. 130–210), and the Little and Great Lists of Offerings (pp. 96–129); (4) *The Liturgy of Funerary Offerings* (1909, vol. XXV of the series), the companion volume.
+
+### Manuscripts
+
+`kv17`, the tomb of Seti I, Budge's source, dated by Seti I's reign (1290–1279 BC, Wikipedia citing Hornung 2006). Wikipedia ("Tomb of Seti I") says "one of the back chambers is decorated with the Opening of the mouth ceremony"; which chamber, and whether Budge worked from the wall or from a publication, was not checked.
+
+### Dates
+
+On `egy.mouth.book`, and as the claims of the new marker:
+
+- **Earliest evidence:** 2636–2589 BCE (`decade`, approximate), `budge-1909-opening-the-mouth`. Budge (p. 2, citing Lepsius, not read) says the expression "Opening the Mouth" occurs twice in the tomb of "Mathen" (Metjen), "an official who flourished at the end of the IIIrd or beginning of the IVth Dynasty"; Wikipedia says Metjen worked under Huni (2636–2613 BC) and Sneferu (about 2613–2589 BC). The span is that of the two reigns, and it dates a mention of the rite, not the text imported.
+- **Manuscript, KV17:** 1290–1279 BCE (`decade`), `wikipedia-seti-i`, second-hand.
+- **Translation and publication:** 1909 (`year`), from the title page and the preface.
+
+### Links
+
+All 18 are `proposed`, and every one begins "None shown." for transmission. None is a `direct_textual_parallel` or `documented_transmission`, and none says one text took words from another.
+
+| From | To | Class | What it rests on |
+|---|---|---|---|
+| 22 | `egy.pt.20` | `close_conceptual_parallel` | nearly the same speech: "I am Horus. I have pressed for thee thy mouth. I am thy son" |
+| 13 | `egy.pt.20` | `close_conceptual_parallel` | the same words in the Sem's first embrace |
+| 24 | `egy.pt.21` | `close_conceptual_parallel` | the iron (or copper) instrument that opened the mouths of the gods |
+| 4 | `egy.pt.34` | `close_conceptual_parallel` | a substance (seman / natron) that opens the mouth, from Horus and Set |
+| 1 | `egy.pt.540` | `broad_thematic_resemblance` | the mouth opened in the "house of gold" |
+| 38 | `egy.pt.38` | `broad_thematic_resemblance` | a sacred metal instrument opens the mouth |
+| 21 | `egy.pt.47` | `close_conceptual_parallel` | an offering named "the Eye of Horus" |
+| 24 | `egy.ct.lacau-xxii` | `close_conceptual_parallel` | Horus opens the mouth of his dead father |
+| 24 | `egy.bd.23` | `close_conceptual_parallel` | iron that once opened the mouths of the gods |
+| 23 | `egy.bd.55` | `broad_thematic_resemblance` | the opened mouth and sight |
+| 38 | `egy.breath.5` | `broad_thematic_resemblance` | the dead given speech and eating |
+| 11 | `egy.memphite.57-61` | `broad_thematic_resemblance` | images made for the divine to enter |
+| 1 | `herm.ascl.24.1` | `broad_thematic_resemblance` | statues "ensouled with sense" |
+| 11 | `herm.ascl.37.2` | `broad_thematic_resemblance` | making images and giving them life |
+| 39 | `herm.ascl.38.2` | `broad_thematic_resemblance` | incense and rites bring the divine into images |
+| 1 | `greek.iamb.5.23` | `broad_thematic_resemblance` | prepared matter receiving the divine |
+| 24 | `greek.plut.71` | `contradiction` | Plutarch: images of gods are not gods |
+| 38 | `modern.hall.17.s1.p2` | `broad_thematic_resemblance` | Hall on "the opening of the mouth" for the dead |
+
+No passage of Blavatsky's was found that bears closely enough to link.
+
+### Images
+
+Every picture was looked at before it was added, and its licence is as its file page or catalogue record states. None repeats a picture shown elsewhere in the archive (the Hunefer papyrus, BM EA 9901, is already shown and is not repeated). The Commons API and most thumbnail requests were refused (HTTP 429, "robot policy") for the whole stage, so file pages were read through their raw wikitext (`action=raw`) and pictures fetched with long pauses. **No picture of the ritual's scenes in KV17 itself was found and checked.**
+
+| Image | Placed on | Identification |
+|---|---|---|
+| Ay, in the leopard skin, opening the mouth of the dead Tutankhamun, burial chamber of KV62; PD-Art | `egy.mouth.book`; the marker's cover | `UNVERIFIED`: tomb and names from the file page; context, not Budge's source |
+| A limestone ostracon in cursive ink, which LACMA titles "Ostracon Inscribed with the Opening of the Mouth Ritual" (M.80.203.188), New Kingdom; PD-LACMA | `egy.mouth.book`; the marker's second picture | `UNVERIFIED`: the text was not read; which scenes it holds is unknown |
+| Model set of "Opening of the Mouth" ritual equipment, Old Kingdom (Met 07.228.117a–h); CC0 | `egy.mouth.book` | `secure`, related evidence |
+| Model meskhetyu implement, foundation deposit of Hatshepsut's tomb (Met 30.8.8); CC0 | `egy.mouth.24` | `secure`, related evidence; whether Budge's "meskha" renders the same word is not checked |
+| "Opening of the Mouth" vessel of Perneb, Saqqara (Met 14.7.30); CC0 | `egy.mouth.2` | `secure`, related evidence |
+
+Left out: a Met amulet catalogued as a peseshkef (59.100.16), whose photograph does not clearly show the shape; a 1902 drawing of the Hunefer papyrus scene, a reproduction of a picture already shown; a statue photograph on Commons that could not be downloaded.
+
+### Plain words
+
+There are 47 entries, one per scene, and none for the work. Each begins "The text says" and ends "This is the ritual's religious claim, not a fact."
+
+### Not done
+
+- The hieroglyphic text was not read, and nothing is marked verified; the English is a careful transcription of Budge's printing, not checked against the Egyptian.
+- Otto's edition (1960) is known by name only; Budge's numbering was not compared with it.
+- The other two versions Budge gives (Butehai-Amen, Peta-Amen-apt), his narrative and *The Liturgy of Funerary Offerings* are listed, not imported.
+- The dates of Metjen and Seti I are second-hand (Wikipedia); Budge's Metjen statement was not checked against Lepsius.
+- No picture of the KV17 scenes; the two Commons pictures are UNVERIFIED.
+- `inventoryVerified` stays false.

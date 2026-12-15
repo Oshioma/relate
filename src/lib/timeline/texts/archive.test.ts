@@ -26,6 +26,7 @@ import { TETRABIBLOS_NOTES, TETRABIBLOS_NOTE_COUNT, TETRABIBLOS_TAKEN_COUNT, TET
 import { THAYER_TETRABIBLOS_PUBLIC_DOMAIN_STATEMENT } from "./corpus/ptolemy-tetrabiblos";
 import { BREATHING_NOTES, BREATHING_SECTIONS } from "./corpus/books-of-breathing-text";
 import { LITANY_NOTES, LITANY_PARAGRAPHS } from "./corpus/litany-of-re-text";
+import { MOUTH_NOTES, MOUTH_SCENES } from "./corpus/opening-of-the-mouth-text";
 import { SET_SUTEKH_EVENTS } from "../set-sutekh-seed";
 import { MARKER_PICTURES } from "./marker-pictures";
 import { COPYRIGHT_EXCERPT_MAX_CHARS, dateRoleFromWhatIsDated, whatIsDatedFor } from "./taxonomy";
@@ -4189,6 +4190,199 @@ test("the Litany of Re's pictures: the Commons copies are UNVERIFIED; the Met's 
   // The new marker: the opening scene in KV17, then the KV34 pillar, both UNVERIFIED.
   const marker = MARKER_PICTURES["litany-of-re"];
   assert.deepEqual(marker.map((m) => m.url), [seen.get("litany-kv17-corridor-b-sun-disk")!.url, seen.get("litany-kv34-pillar-1b-bucher-1932")!.url]);
+  for (const m of marker) assert.match(m.caption ?? "", /^UNVERIFIED — /);
+});
+
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI", "XXVII", "XXVIII", "XXIX", "XXX", "XXXI", "XXXII", "XXXIII", "XXXIV", "XXXV", "XXXVI", "XXXVII", "XXXVIII", "XXXIX", "XL", "XLI", "XLII", "XLIII", "XLIV", "XLV", "XLVI", "XLVII"];
+
+test("the Opening of the Mouth is imported whole from Budge 1909 (public domain), in his 47 numbered scenes from the tomb of Seti I", () => {
+  const file = corpusFor("egy.opening-of-the-mouth")!;
+  const work = INVENTORY.find((w) => w.workKey === "egy.opening-of-the-mouth")!;
+  assert.equal(work.passagePrefix, "egy.mouth");
+  assert.equal(work.briefItem, 10);
+  assert.equal(work.corpusGroup, "egyptian");
+  assert.equal(work.unitDivisionKind, "scene");
+  assert.equal(work.expectedUnits, 47);
+  assert.equal(work.inventoryVerified, false, "the hieroglyphic text and Otto's edition were not compared");
+  assert.match(work.copyrightSummary, /public domain: he died in 1934/);
+  assert.match(work.attributionNote!, /his own interpretations, cited as such/);
+  assert.match(work.attributionNote!, /a religious claim, not a fact\.$/);
+  // Otto by name only; vol. II and the Liturgy of Funerary Offerings listed, not imported.
+  assert.ok(work.referenceOnlyEditions!.some((e) => e.startsWith("E. Otto") && /known by name only, not read/.test(e)));
+  assert.ok(work.referenceOnlyEditions!.some((e) => e.startsWith("Budge, The Book of Opening the Mouth, vol. II") && /listed, not imported/.test(e)));
+  assert.ok(work.referenceOnlyEditions!.some((e) => e.startsWith("Budge, The Liturgy of Funerary Offerings") && /listed, not imported/.test(e)));
+  // Item 10 of the brief points here.
+  const ritual = INVENTORY.find((w) => w.workKey === "egy.temple-ritual")!;
+  assert.ok(ritual.proposedMembers!.some((m) => m.startsWith("Opening of the Mouth ritual;") && m.endsWith("imported as its own work, egy.opening-of-the-mouth")));
+  for (const key of [
+    "budge-1909-opening-the-mouth",
+    "budge-1909-opening-the-mouth-scans",
+    "budge-1909-liturgy-of-funerary-offerings",
+    "wikipedia-e-a-wallis-budge",
+    "wikipedia-opening-of-the-mouth-ceremony",
+    "wikipedia-metjen",
+    "wikipedia-huni",
+    "wikipedia-sneferu",
+    "wikipedia-tomb-of-seti-i",
+    "wikipedia-seti-i",
+    "otto-1960-mundoeffnungsritual",
+  ]) {
+    assert.ok(INVENTORY_SOURCES.some((s) => s.key === key), key);
+    assert.ok(file.sources.some((s) => s.key === key), key);
+  }
+  const budge = INVENTORY_SOURCES.find((s) => s.key === "budge-1909-opening-the-mouth")!;
+  assert.match(budge.notes!, /Budge died on 23 November 1934/);
+  assert.match(budge.notes!, /his own views of 1909, cited as such, not findings of this archive/);
+  assert.match(INVENTORY_SOURCES.find((s) => s.key === "wikipedia-e-a-wallis-budge")!.notes!, /27 July 1857 – 23 November 1934/);
+  assert.match(INVENTORY_SOURCES.find((s) => s.key === "otto-1960-mundoeffnungsritual")!.reference!, /Known by name only/);
+  // The work passage cites the Egyptian and Otto's edition, and quotes neither.
+  const book = file.passages[0];
+  assert.equal(book.key, "egy.mouth.book");
+  assert.equal(book.layers.filter((l) => l.content && l.key !== PLAIN_LAYER_KEY).length, 0);
+  assert.match(book.layers.find((l) => l.key === "egy-hieroglyphic")!.contentAbsentReason!, /Das ägyptische Mundöffnungsritual \(1960\), is known here by name only/);
+  assert.equal(book.layers.find((l) => l.key === "deu-otto")!.licence, "copyrighted_reference");
+  assert.match(book.summary!, /forty-seven scenes/);
+  assert.match(book.summary!, /a religious claim, not a fact\.$/);
+  assert.match(book.notes!, /not that of Otto's edition \(1960\), which was not read/);
+  assert.match(book.notes!, /Not imported, and listed here: \(1\) Budge's preface/);
+  assert.match(book.notes!, /his own views of 1909, not findings of this archive/);
+  assert.match(book.notes!, /The Liturgy of Funerary Offerings \(vol\. XXV of the series, 1909\)/);
+  // Forty-seven scenes in Budge's order, each with its pages.
+  const scenes = file.passages.filter((p) => p.divisionKind === "scene");
+  assert.deepEqual(scenes.map((p) => p.key), Array.from({ length: 47 }, (_, i) => `egy.mouth.${i + 1}`));
+  assert.equal(scenes.length, work.expectedUnits);
+  assert.equal(file.passages.length, 1 + 47);
+  assert.equal(MOUTH_SCENES.length, 47);
+  assert.deepEqual(MOUTH_SCENES.map((s) => s.roman), ROMAN);
+  assert.deepEqual([MOUTH_SCENES[0].firstPage, MOUTH_SCENES[46].lastPage], [148, 195]);
+  assert.notEqual(deriveCompleteness(work, { importedUnits: 47, verifiedUnits: 0 }), "verified_against_edition");
+  scenes.forEach((unit, i) => {
+    assert.equal(unit.parentKey, "egy.mouth.book", unit.key);
+    assert.equal(unit.verificationStatus, "unverified", unit.key);
+    assert.match(unit.label, new RegExp(`^Scene ${ROMAN[i]}: `), unit.key);
+    assert.match(unit.reference, new RegExp(`^Opening of the Mouth \\(tomb of Seti I\\), scene ${ROMAN[i]} \\(Budge's numbering\\); Budge, The Book of Opening the Mouth, vol\\. I \\(1909\\), (p\\. \\d+|pp\\. \\d+–\\d+)$`), unit.key);
+    const layer = unit.layers.find((l) => l.key === "eng-1909")!;
+    assert.equal(layer.licence, "public_domain", unit.key);
+    assert.equal(layer.layer, "translation", unit.key);
+    assert.equal(layer.sourceKey, "budge-1909-opening-the-mouth", unit.key);
+    assert.match(layer.evidence, /scripts\/texts\/budge-opening-of-the-mouth\.py/, unit.key);
+    assert.ok(unit.layers.some((l) => l.key === PLAIN_LAYER_KEY), `${unit.key} has no plain words`);
+    // Each scene starts with its number; clean text, paragraphs split by blank lines only.
+    assert.ok(layer.content!.startsWith(`${ROMAN[i]}. `), unit.key);
+    const content = unit.key === "egy.mouth.42" ? layer.content!.replace("\n\n} in his thehen garment", "\n\nin his thehen garment") : layer.content!;
+    assert.doesNotMatch(content, /™|_|�|\{|\}|\||  |"|\w- [a-z]|[^\n]\n[^\n]|\n\n\n/, unit.key);
+    assert.deepEqual(unit.witnesses!.map((w) => w.manuscriptKey), ["kv17"], unit.key);
+    assert.match(unit.notes!, /the ritual's religious claim, not a fact/, unit.key);
+  });
+  const text = (n: number) => file.passages.find((p) => p.key === `egy.mouth.${n}`)!.layers.find((l) => l.key === "eng-1909")!.content!;
+  assert.match(text(1), /^I\. Vignette: The statue of the king placed upon an oval, \[hieroglyphs\], which represents a mound of sand\./);
+  assert.match(text(1), /“Thou art pure, thou art pure, Osiris, king Men-Maat-Ra, son of Ra, Seti-mer-en-Ptah, triumphant\.”$/);
+  assert.match(text(10), /“I have seen the father in his every form\.”/);
+  assert.match(text(38), /I have unclosed for thee thy mouth with the instrument of Anubis, the Meskha of iron, wherewith was opened the mouth of the gods\./);
+  assert.match(text(42), /\n\n\} in his thehen garment, and hath trodden the earth like a prince\./);
+  assert.match(text(47), /^XLVII\. Vignette: A priest presenting a vessel of burning incense to an uraeus/);
+  // Budge's three footnotes, in the notes of their scenes.
+  assert.deepEqual(MOUTH_NOTES.map((n) => [n.page, n.scene]), [[157, 10], [187, 38], [194, 47]]);
+  const notes = file.passages.map((p) => p.notes ?? "").join(" ");
+  assert.equal((notes.match(/Budge's note \(p\. \d+, n\. \d\)/g) ?? []).length, 3);
+  assert.match(file.passages.find((p) => p.key === "egy.mouth.47")!.notes!, /Budge's note \(p\. 194, n\. 1\) to 'are the purifications of the Mas;': 'The Mas and the Khabu are parts of a crown\.'/);
+});
+
+test("the Opening of the Mouth is dated from Budge's Metjen, Seti I's reign (second-hand) and the 1909 title page, on a new marker", () => {
+  const file = corpusFor("egy.opening-of-the-mouth")!;
+  const book = file.passages[0];
+  assert.deepEqual(
+    book.dates!.map((d) => [d.role, d.startYear, d.endYear, d.datePrecision, d.isApproximate, d.sourceKey]),
+    [
+      ["earliest_evidence", -2635, -2588, "decade", true, "budge-1909-opening-the-mouth"],
+      ["manuscript", -1289, -1278, "decade", true, "wikipedia-seti-i"],
+      ["translation_publication", 1909, 1909, "year", false, "budge-1909-opening-the-mouth"],
+    ]
+  );
+  assert.match(book.dates![0].originalDateText, /occurs twice in the tomb of Mathen/);
+  assert.match(book.dates![0].evidence, /It dates a mention of the rite, not the text imported/);
+  assert.match(book.dates![1].originalDateText, /B\.C\. 1370/);
+  assert.match(book.dates![2].originalDateText, /August 7th, 1909/);
+  assert.deepEqual(file.manuscripts!.map((m) => m.key), ["kv17"]);
+  // The existing record is about the serpent blade, so the work makes its own marker.
+  const work = INVENTORY.find((w) => w.workKey === "egy.opening-of-the-mouth")!;
+  assert.ok(work.anchor && "event" in work.anchor);
+  assert.equal(work.anchor.event.slug, "opening-of-the-mouth");
+  assert.match(work.anchor.event.description, /opening-of-the-mouth-and-the-serpent-blade/);
+  assert.match(work.anchor.event.description, /What the ritual says of the gods and the dead is a religious claim, not a fact\.$/);
+  assert.deepEqual(
+    work.anchor.event.claims.map((c) => [dateRoleFromWhatIsDated(c.whatIsDated!), c.startYear, c.endYear, c.sourceKey]),
+    [
+      ["earliest_evidence", -2635, -2588, "budge-1909-opening-the-mouth"],
+      ["manuscript", -1289, -1278, "wikipedia-seti-i"],
+      ["translation_publication", 1909, undefined, "budge-1909-opening-the-mouth"],
+    ]
+  );
+});
+
+test("the Opening of the Mouth's links are proposed resemblances, none claiming that one text knew another", () => {
+  const file = corpusFor("egy.opening-of-the-mouth")!;
+  const links = file.links ?? [];
+  const keys = new Set(ALL_CORPORA.flatMap((f) => f.passages.map((p) => p.key)));
+  assert.equal(new Set(links.map((l) => l.key)).size, links.length, "duplicate link key");
+  assert.equal(links.length, 18);
+  for (const link of links) {
+    assert.ok(keys.has(link.from) && keys.has(link.to), link.key);
+    assert.equal(link.reviewStatus, "proposed", link.key);
+    assert.match(link.from, /^egy\.mouth\.\d+$/, link.key);
+    assert.match(link.transmissionEvidence, /^None shown\./, link.key);
+    assert.doesNotMatch(`${link.similarities} ${link.differences} ${link.transmissionEvidence}`, /\bcop(ied|y)\b/, link.key);
+    assert.notEqual(link.connectionClass, "direct_textual_parallel", link.key);
+    assert.notEqual(link.connectionClass, "documented_transmission", link.key);
+  }
+  const plutarch = links.find((l) => l.key === "mouth-24-plut-71-statues-are-not-gods")!;
+  assert.equal(plutarch.connectionClass, "contradiction");
+  assert.ok(plutarch.contradictionNote);
+  // The links reach the Pyramid Texts, the Coffin Texts, the Book of the Dead, the Books of Breathing,
+  // the Memphite Theology, the Asclepius, Iamblichus, Plutarch and Hall.
+  for (const prefix of ["egy.pt.", "egy.ct.", "egy.bd.", "egy.breath.", "egy.memphite.", "herm.ascl.", "greek.iamb.", "greek.plut.", "modern.hall."]) {
+    assert.ok(links.some((l) => l.to.startsWith(prefix)), prefix);
+  }
+});
+
+test("the Opening of the Mouth's pictures: the Commons pictures are UNVERIFIED; the Met's objects are related evidence that says so", () => {
+  const file = corpusFor("egy.opening-of-the-mouth")!;
+  const placed = file.passages.flatMap((p) => (p.images ?? []).map((i) => [p.key, i] as const));
+  const images = [...(file.images ?? []), ...placed.map(([, i]) => i)];
+  const seen = new Map(images.map((i) => [i.key, i]));
+  assert.equal(seen.size, images.length, "duplicate image key");
+  assert.equal(seen.size, 5);
+  const elsewhere = new Set(ALL_CORPORA.filter((f) => f.workKey !== "egy.opening-of-the-mouth").flatMap((f) => [...(f.images ?? []), ...f.passages.flatMap((p) => p.images ?? [])].map((i) => i.url)));
+  for (const image of seen.values()) {
+    assert.match(image.url, /^https:\/\/(upload\.wikimedia\.org\/wikipedia\/commons|images\.metmuseum\.org\/CRDImages)\//, image.key);
+    assert.match(image.sourcePageUrl, /^https:\/\/(commons\.wikimedia\.org\/wiki\/File:|www\.metmuseum\.org\/art\/collection\/search\/\d+$)/, image.key);
+    assert.ok(image.licence, image.key);
+    assert.equal(image.licenceStatus, "open", image.key);
+    assert.ok(!elsewhere.has(image.url), `${image.key} repeats a picture shown elsewhere`);
+    if (image.identificationStatus === "unverified") {
+      assert.match(image.caption, /^UNVERIFIED — /, image.key);
+      assert.ok(image.whatIsUnverified, image.key);
+    } else {
+      assert.doesNotMatch(image.caption, /UNVERIFIED/, image.key);
+    }
+    if (image.url.includes("metmuseum")) assert.match(image.caption, /Related evidence/, image.key);
+    else assert.equal(image.identificationStatus, "unverified", image.key);
+  }
+  assert.deepEqual(
+    placed.map(([key, i]) => [key, i.key]),
+    [
+      ["egy.mouth.book", "mouth-kv62-ay-opens-tutankhamun"],
+      ["egy.mouth.book", "mouth-met-model-ritual-equipment"],
+      ["egy.mouth.book", "mouth-lacma-ostracon"],
+      ["egy.mouth.2", "mouth-met-vessel-of-perneb"],
+      ["egy.mouth.24", "mouth-met-model-meskhetyu"],
+    ]
+  );
+  assert.match(seen.get("mouth-kv62-ay-opens-tutankhamun")!.caption, /Context, not Budge's source: it is not the tomb of Seti I/);
+  assert.match(seen.get("mouth-lacma-ostracon")!.licence!, /PD-LACMA/);
+  // The new marker: KV62 and the LACMA ostracon, both UNVERIFIED.
+  const marker = MARKER_PICTURES["opening-of-the-mouth"];
+  assert.deepEqual(marker.map((m) => m.url), [seen.get("mouth-kv62-ay-opens-tutankhamun")!.url, seen.get("mouth-lacma-ostracon")!.url]);
   for (const m of marker) assert.match(m.caption ?? "", /^UNVERIFIED — /);
 });
 

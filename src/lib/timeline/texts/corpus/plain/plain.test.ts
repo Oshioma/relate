@@ -32,6 +32,7 @@ import { PLAIN_BOOK_OF_GATES } from "./book-of-gates";
 import { PLAIN_HEAVENLY_COW } from "./heavenly-cow";
 import { PLAIN_BOOKS_OF_BREATHING } from "./books-of-breathing";
 import { PLAIN_LITANY_OF_RE } from "./litany-of-re";
+import { PLAIN_OPENING_OF_THE_MOUTH } from "./opening-of-the-mouth";
 import { PLAIN_PTAHHOTEP } from "./ptahhotep";
 import { PLAIN_PYRAMID_TEXTS } from "./pyramid-texts";
 import { PLAIN_SECRETUM } from "./secretum";
@@ -57,6 +58,7 @@ const PLAIN: Record<string, Record<string, string>> = {
   "egy.heavenly-cow": PLAIN_HEAVENLY_COW,
   "egy.books-of-breathing": PLAIN_BOOKS_OF_BREATHING,
   "egy.litany-of-re": PLAIN_LITANY_OF_RE,
+  "egy.opening-of-the-mouth": PLAIN_OPENING_OF_THE_MOUTH,
   "greek.timaeus": PLAIN_TIMAEUS,
   "greek.critias": PLAIN_CRITIAS,
   "herm.corpus-hermeticum": PLAIN_HERMETICA,
@@ -351,6 +353,17 @@ test("every numbered paragraph of Naville's Litany of Re has plain words that sa
   assert.match(PLAIN_LITANY_OF_RE["egy.litany.1.33"], /the misprint 'pnson'/);
   assert.match(PLAIN_LITANY_OF_RE["egy.litany.1.51"], /'those who are and those who are not'/);
   assert.match(PLAIN_LITANY_OF_RE["egy.litany.4.1.8"], /Book of the Dead, chapter 42/);
+});
+
+test("every scene of Budge's Opening of the Mouth has plain words that say they report the ritual's religious claim, and only those", () => {
+  const mouth = ALL_CORPORA.find((c) => c.workKey === "egy.opening-of-the-mouth")!;
+  const withText = mouth.passages.filter((p) => p.layers.some((l) => l.key === "eng-1909")).map((p) => p.key);
+  assert.deepEqual(Object.keys(PLAIN_OPENING_OF_THE_MOUTH).sort(), [...withText].sort());
+  assert.equal(withText.length, 47);
+  for (const [key, words] of Object.entries(PLAIN_OPENING_OF_THE_MOUTH)) {
+    assert.match(words, /^The text says/, key);
+    assert.match(words, /This is the ritual's religious claim, not a fact\.$/, key);
+  }
 });
 
 test("every chapter of Robbins's Ptolemy, Tetrabiblos, has plain words that name Ptolemy and call his doctrine a claim, and only those", () => {
