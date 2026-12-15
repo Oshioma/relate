@@ -11,7 +11,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { cn, formatDateTime, formatRelativeTime } from "@/lib/utils";
 import { useFormDraft, clearFormDraft } from "@/lib/use-form-draft";
 import { createClient } from "@/lib/supabase/client";
-import { LIVE_HEARTBEAT_MS, LIVE_STALE_AFTER_MINUTES } from "@/lib/live-heartbeat";
+import { LIVE_HEARTBEAT_MS, LIVE_STALE_AFTER_MINUTES, sendLiveHeartbeat } from "@/lib/live-heartbeat";
 import {
   startLiveSession,
   scheduleLiveSession,
@@ -117,7 +117,7 @@ export function LiveEventsView({
   useEffect(() => {
     if (!heartbeatSessionId) return;
     const supabase = createClient();
-    const beat = () => void supabase.rpc("touch_live_session", { p_session_id: heartbeatSessionId });
+    const beat = () => void sendLiveHeartbeat(supabase, heartbeatSessionId);
     beat();
     const timer = setInterval(beat, LIVE_HEARTBEAT_MS);
     return () => clearInterval(timer);
