@@ -33,6 +33,7 @@ import { PLAIN_HEAVENLY_COW } from "./heavenly-cow";
 import { PLAIN_BOOKS_OF_BREATHING } from "./books-of-breathing";
 import { PLAIN_LITANY_OF_RE } from "./litany-of-re";
 import { PLAIN_OPENING_OF_THE_MOUTH } from "./opening-of-the-mouth";
+import { PLAIN_HYMNS_TO_THOTH } from "./hymns-to-thoth";
 import { PLAIN_PTAHHOTEP } from "./ptahhotep";
 import { PLAIN_PYRAMID_TEXTS } from "./pyramid-texts";
 import { PLAIN_SECRETUM } from "./secretum";
@@ -59,6 +60,7 @@ const PLAIN: Record<string, Record<string, string>> = {
   "egy.books-of-breathing": PLAIN_BOOKS_OF_BREATHING,
   "egy.litany-of-re": PLAIN_LITANY_OF_RE,
   "egy.opening-of-the-mouth": PLAIN_OPENING_OF_THE_MOUTH,
+  "egy.hymns-to-thoth": PLAIN_HYMNS_TO_THOTH,
   "greek.timaeus": PLAIN_TIMAEUS,
   "greek.critias": PLAIN_CRITIAS,
   "herm.corpus-hermeticum": PLAIN_HERMETICA,
@@ -364,6 +366,20 @@ test("every scene of Budge's Opening of the Mouth has plain words that say they 
     assert.match(words, /^The text says/, key);
     assert.match(words, /This is the ritual's religious claim, not a fact\.$/, key);
   }
+});
+
+test("every hymn and prayer to Thoth in Erman's book has plain words that say they report the hymn's religious claim, and only those", () => {
+  const thoth = ALL_CORPORA.find((c) => c.workKey === "egy.hymns-to-thoth")!;
+  const withText = thoth.passages.filter((p) => p.layers.some((l) => l.key === "eng-1927")).map((p) => p.key);
+  assert.deepEqual(Object.keys(PLAIN_HYMNS_TO_THOTH).sort(), [...withText].sort());
+  assert.equal(withText.length, 4);
+  for (const [key, words] of Object.entries(PLAIN_HYMNS_TO_THOTH)) {
+    assert.match(words, /^The text says/, key);
+    assert.match(words, /This is the hymn's religious claim, not a fact\.$/, key);
+  }
+  // Erman's own summary and introduction are said to be his.
+  assert.match(PLAIN_HYMNS_TO_THOTH["egy.thoth-hymns.1"], /Erman then sums up the rest in his own words/);
+  assert.match(PLAIN_HYMNS_TO_THOTH["egy.thoth-hymns.4"], /as Erman introduces it/);
 });
 
 test("every chapter of Robbins's Ptolemy, Tetrabiblos, has plain words that name Ptolemy and call his doctrine a claim, and only those", () => {

@@ -3429,3 +3429,132 @@ There are 47 entries, one per scene, and none for the work. Each begins "The tex
 - The dates of Metjen and Seti I are second-hand (Wikipedia); Budge's Metjen statement was not checked against Lepsius.
 - No picture of the KV17 scenes; the two Commons pictures are UNVERIFIED.
 - `inventoryVerified` stays false.
+
+## 39. Stage 33: Hymns and prayers to Thoth, in Erman's book, Blackman's English (1927)
+
+Brief item 10 listed "Hymns to Thoth (e.g. Papyrus Sallier I, ostraca)" among the proposed members of `egy.temple-ritual`. They are now imported as their own work: the four pieces addressed to Thoth in Adolf Erman, *The Literature of the Ancient Egyptians: Poems, Narratives, and Manuals of Instruction, from the Third and Second Millennia B.C.*, translated into English by Aylward M. Blackman (London: Methuen, 1927; also issued by E. P. Dutton, New York). The proposed-member line now ends "imported as its own work, egy.hymns-to-thoth".
+
+- **`egy.hymns-to-thoth`** (prefix `egy.thoth-hymns`), brief item 10. Tradition class `ancient_primary`, corpus group `egyptian`. The existing record `book-of-thoth-demotic` is about a different text, so the work makes its **own marker**, **`hymns-to-thoth`** (category `religion`, prominence 2), with four dated claims (below). Its description names the Book of Thoth record.
+
+**Why this one.** Of the four remaining proposed Egyptian members, only the hymns to Thoth were found in an honest public-domain English: Erman's anthology in Blackman's English of 1927. For the **Book of Nut**, the edition known (Lange and Neugebauer, 1940) is German, and the only archive.org English found was a modern upload, not used. For the **Edfu and Dendera inscriptions** and the **Hermopolitan cosmogony (Ogdoad)**, Budge's *The Gods of the Egyptians* (1904) discusses Thoth and the Eight of Hermopolis in its own words but gives no translation of a hymn or inscription that could be imported, and no pre-1929 English of the Edfu or Dendera Thoth inscriptions was found. Patrick Boylan's *Thoth, the Hermes of Egypt* (1922) quotes epithets and short passages inside its discussion, not whole hymns; it is listed, not imported. *Records of the Past* was not searched exhaustively.
+
+**Volume, date and licence, checked on the scans.** The title page reads "Methuen & Co. Ltd. ... London", its verso "First Published in 1927"; Blackman's preface is signed "Oxford, 1927"; Erman's preface is signed "Pforta, January 1, 1923". Published in 1927, the English is **public domain in the United States** (US copyright in works of 1927 ran out at the end of 2022). Blackman died on 9 March 1956 (Wikipedia), so where copyright lasts the author's life plus seventy years his English is protected **to the end of 2026**; the layers carry `public_domain_us`. Erman died on 26 June 1937 (Wikipedia).
+
+**What it is.** Thoth was the Egyptian god of writing, wisdom and the Moon, shown as an ibis or a baboon, worshipped above all at Hermopolis, and identified by the Greeks with Hermes (Wikipedia, "Thoth"). The four pieces: a "daily adoration" calling the gods to behold Thoth crowned in Hermopolis to govern mankind; a scribe's prayer for skill in Thoth's calling ("Letter-writer of the Nine Gods"); a prayer to be placed in Hermopolis and to have Thoth "behind me to-morrow" before the Lords of Truth; and a scribe's greeting to a stone image of Thoth as an ape in his house.
+
+**Presented honestly.**
+- **Religious claims, not facts.** Every hymn's notes say "What it says of Thoth is the hymn's religious claim, not a fact", and every plain-words entry begins "The text says" and ends "This is the hymn's religious claim, not a fact."
+- **Erman's reading is his, Blackman's English is Blackman's.** Blackman says his renderings were made "directly from the Egyptian, though strictly in accordance with Professor Erman's interpretation, as set forth in his own German translations". Erman's dates, headnotes and footnotes are given as his views of 1923; one footnote ends in a remark of Blackman's, marked "[Translator]" (the image protects its owner "from the evil eye"), given as his of 1927.
+- **Erman's italics.** His preface: "In my translations I have indicated free renderings of passages and other interpolations by italics; brackets denote restorations." The italic words were read on the page images and are listed in each hymn's notes; the last paragraph of hymn 1 (his summary of the rest of the board) and the first paragraph of hymn 4 (his introduction) are said to be his own words, not translation.
+- **Dates, only from what was read** (below); all are Erman's, second-hand, with years from Wikipedia.
+- **Gardiner's *Late-Egyptian Miscellanies*** (1937) is named as the modern edition of the papyri from general knowledge only; not read. Erman's German (1923), his *Die ägyptischen Schülerhandschriften* (1925) and Turaev's article on the writing-board are cited, not read.
+
+The inventory gained thirteen sources: `erman-blackman-1927-literature` (the English imported), `erman-blackman-1927-literature-scans` (the six copies), `erman-1923-literatur-der-aegypter`, `erman-1925-schuelerhandschriften`, `gardiner-1937-late-egyptian-miscellanies`, `boylan-1922-thoth`, and `wikipedia-adolf-erman`, `wikipedia-aylward-m-blackman`, `wikipedia-thoth`, `wikipedia-hermopolis`, `wikipedia-eighteenth-dynasty`, `wikipedia-nineteenth-dynasty`, `wikipedia-merneptah` (read through the raw wikitext). The taxonomy gained the division kind `hymn`.
+
+Files:
+- `corpus/hymns-to-thoth.ts`;
+- the generated `corpus/hymns-to-thoth-text.ts`, made by `scripts/texts/erman-hymns-to-thoth.py`, which records the witnesses, the method and every correction by hand;
+- `corpus/hymns-to-thoth-related-images.ts`;
+- plain words in `corpus/plain/hymns-to-thoth.ts`.
+
+### Source and checking
+
+| Siglum | Witness |
+|---|---|
+| A | `literatureofanci0000adol` (Methuen issue; Canterbury Cathedral Library copy). The copy text; its page images were used for all the proofreading |
+| B | `literatureofanci0000unse_q0r2` (Methuen issue) |
+| C | `literatureofanci0000adol_d8q3` (Methuen issue) |
+| D | `bwb_KV-235-674` (Methuen issue) |
+| E | `literatureofanci0000adol_p1f5` (Dutton issue) |
+| F | `literatureofanci0000adol_j0d7` (Dutton issue) |
+
+All six are scans of the one 1927 printing, with the same pages and line breaks on every page used. A Digital Library of India copy (`in.ernet.dli.2015.532519`) lacks these pages and was not used.
+
+- **Regions.** The script cuts p. 140 (from "In the form of a schoolboy" to the next heading), its footnotes, pp. 305–306 and the footnotes of pp. 305, 306 and 307 out of each OCR, each searched after the one before.
+- **The vote.** A's words are aligned with each other witness; a reading given by more witnesses than give A's is taken. Every change (17) and every place where A has a word the others lack (1) is printed and was reviewed on the page images.
+- **`FIXES`**: 41 region-scoped corrections, each occurring exactly once and each read on A's page images: footnote figures removed, the long-vowel marks the OCR lost (Thōth, Kēb, Sēth, dôm), the quotation mark the vote dropped before "Great", the vote's "Anastast" put back to "Anastasi", the ". . ." in "no . . . Fate", headings, and note starts.
+- **Paragraphs** begin where Erman's do; words broken at line ends are joined (aspira-tions, col-league, wilder-ness); the space the printer set before "!", "?", ";" and ":" is closed up. Italics are listed in the notes, not marked in the text.
+
+### Units
+
+- **`egy.thoth-hymns.set`** (`part`) holds no text. It carries the Egyptian as a cited layer (`egy-hieratic`, no content), Gardiner as a cited layer (`eng-gardiner`, `copyrighted_reference`), the dates, the themes (`thoth-and-hermes`, `divine-knowledge`, `sun-and-moon`, `underworld`), one picture, and notes on what is imported and what is listed, with Erman's headnote to "6. Shorter Hymns and Prayers".
+- **4 `hymn` units**, `egy.thoth-hymns.1` to `.4`, in Erman's order, each with the layer `eng-1927` (`translation`, `public_domain_us`), its pages, its manuscript as witness, and notes with the claim statement, the italics and Erman's footnotes:
+  1. "3. To Thōth", p. 140 (writing-board, Brit. Mus. 5656), 3 notes;
+  2. "[Prayer to Thōth.]", p. 305 (Pap. Anastasi V 9.2 ff.), 6 notes;
+  3. "[Prayer to Thōth.]", pp. 305–306 (Pap. Sallier I 8.2 ff.), 6 notes;
+  4. "[To an image of Thōth.]", p. 306 (Pap. Anastasi III 4.12 ff.), 5 notes, the last running over to p. 307.
+
+That makes 4 units with text, 5 passages and 20 footnotes. `expectedUnits` is 4. `inventoryVerified` stays false: the set is every piece addressed to Thoth in one book, not all Egyptian hymns to Thoth.
+
+**Listed, not imported:** the other hymns in Erman's book (not addressed to Thoth); hymns to Thoth not in this book; Boylan (1922).
+
+### Manuscripts
+
+- `bm-5656-board` (`tablet`): "Brit. Mus., 5656", Erman p. 140, n. 1. On p. 309, n. 6, Erman cites "Brit. Mus. Ostracon, 5656" for a hymn to Amun; whether one object bears both, or one number is a slip, is left open.
+- `pap-anastasi-v`, `pap-sallier-i` (British Museum, Erman p. 165), `pap-anastasi-iii` (all `papyrus`).
+
+### Dates
+
+On `egy.thoth-hymns.set`, and as the claims of the new marker, all `erman-blackman-1927-literature`:
+
+- **Manuscript, the writing-board:** 1550–1292 BCE (`century`, approximate). Erman: "a writing-board of the Eighteenth Dynasty, but probably of earlier date"; the years are the dynasty's (Wikipedia).
+- **Manuscript, Pap. Sallier I:** 1213–1203 BCE (`decade`). Erman (p. 165): "The papyrus was written under King Merneptah (circa 1230 B.C.)"; the years are Merneptah's reign (Wikipedia).
+- **Manuscript, Pap. Anastasi III and V:** 1292–1189 BCE (`century`). Only Erman's general note (p. 188, n. 2) that the school compositions are "Preserved separately in the different schoolboy manuscripts of the Nineteenth Dynasty"; the years are the dynasty's (Wikipedia).
+- **Translation and publication:** 1927 (`year`), from the title page and Blackman's preface.
+
+### Links
+
+All 22 are `proposed`, and every one begins "None shown." for transmission. None is a `direct_textual_parallel` or `documented_transmission`; the links to Greek, Latin, Arabic and modern texts say that Greek writers identified Thoth with Hermes, and that nothing shows the later author knew these hymns.
+
+| From | To | Class | What it rests on |
+|---|---|---|---|
+| 1 | `egy.memphite.57-61` | `broad_thematic_resemblance` | "He is Thoth, the wise, greater is his strength than (that of) the gods" |
+| 1 | `egy.cow.4` | `broad_thematic_resemblance` | Thoth governs on Ra's behalf: "Thou shalt be in my place" |
+| 1 | `herm.ch.1.31` | `broad_thematic_resemblance` | the form of praise only ("Holy art Thou") |
+| 1 | `modern.doreal.01` | `contradiction` | Thoth as god vs "I, Thoth, the Atlantean ... mighty king" |
+| 2 | `greek.iamb.1.1` | `broad_thematic_resemblance` | "Hermes, the God who presides over language" |
+| 2 | `herm.sh.ex25.25` | `close_conceptual_parallel` | "Letter-writer of the Nine Gods" / "O Hermes, Writer of the Records of the Gods" |
+| 2 | `modern.kyb.1908.intro` | `broad_thematic_resemblance` | Hermes the "scribe of the gods" |
+| 2 | `arab.tab.newton.17` | `broad_thematic_resemblance` | Hermes Trismegist and his learning |
+| 2 | `modern.hall.5.s3` | `broad_thematic_resemblance` | the Book of Thoth |
+| 2 | `modern.hpb.isis.1.3` | `broad_thematic_resemblance` | forty-two books "attributed to Hermes (Thuti)" |
+| 2 | `egy.litany.4.2.8` | `broad_thematic_resemblance` | "he is wise like Thoth" |
+| 3 | `egy.bd.judgement` | `close_conceptual_parallel` | Thoth at the judgement of the dead |
+| 3 | `egy.bd.18` | `close_conceptual_parallel` | "Hail Thoth, who madest Osiris victorious" |
+| 3 | `egy.ct.lacau-xxix` | `close_conceptual_parallel` | "Justification before Thoth" |
+| 3 | `egy.breath.5` | `broad_thematic_resemblance` | "Thoth ... cometh to thee" |
+| 3 | `herm.ascl.37.4` | `broad_thematic_resemblance` | Hermes' home "in a place called after him" |
+| 4 | `herm.ascl.24.1` | `broad_thematic_resemblance` | statues "ensouled with sense" |
+| 4 | `egy.memphite.57-61` | `broad_thematic_resemblance` | the gods entered bodies of stone |
+| 4 | `egy.mouth.24` | `broad_thematic_resemblance` | a statue's mouth opened to life |
+| 4 | `egy.cow.4` | `broad_thematic_resemblance` | Thoth's ape and moon |
+| 4 | `greek.plut.41` | `broad_thematic_resemblance` | "Hermes and the moon" (the moon in the hymn is Erman's reading) |
+| 4 | `greek.plut.73` | `broad_thematic_resemblance` | the ibis and the cynocephalus honoured |
+
+### Images
+
+Every picture was looked at before it was added, and its licence is as its file page or catalogue record states. None repeats a picture shown elsewhere in the archive. **No picture of the writing-board or of the three papyri was found and checked.**
+
+| Image | Placed on | Identification |
+|---|---|---|
+| Colossal statue of Thoth as a baboon at Hermopolis (el-Ashmunein), time of Amenhotep III per the file page; photo Einsamer Schütze, GFDL / CC BY-SA 3.0 | `egy.thoth-hymns.set`; the marker's cover | `UNVERIFIED`: identification, place and date from the file page |
+| Scribal palette with reed pens, ca. 1580–1458 BCE (Met 16.10.298); CC0 | `egy.thoth-hymns.1` | `secure`, related evidence |
+| Statue of a scribe with a baboon, Ramesside (Met 29.2.16); CC0 | `egy.thoth-hymns.2` | `secure`, related evidence |
+| Inlay of Thoth as an ibis with a Maat feather, Dynasty 30 (Met 26.7.992); CC0 | `egy.thoth-hymns.2` | `secure`, related evidence |
+| Red jasper baboon amulet, Ramesside (Met 10.130.1933); CC0 | `egy.thoth-hymns.4` | `secure`, related evidence |
+| Marble figure of a baboon, Dynasty 26 (Met 89.2.223); CC0 | `egy.thoth-hymns.4` | `secure`, related evidence |
+
+Left out: a Walters Art Museum bronze baboon on Commons (54.2143), whose licence template could not be read.
+
+### Plain words
+
+There are 4 entries, one per hymn, and none for the work. Each begins "The text says" and ends "This is the hymn's religious claim, not a fact." Erman's summary (hymn 1) and introduction (hymn 4) are said to be his.
+
+### Not done
+
+- The hieratic was not read, and nothing is marked verified; the English is a careful transcription of Blackman's printing.
+- Erman's dates are second-hand and not checked against the objects or modern catalogues; the Anastasi date is only his general note on the school manuscripts.
+- The British Museum number 5656 (board or ostracon) is left open.
+- Gardiner (1937), Erman's German (1923), his *Schülerhandschriften* (1925) and Turaev's article were not read.
+- *Records of the Past* was not searched exhaustively for other public-domain hymns to Thoth.
+- Blackman's English is public domain only in the United States until the end of 2026; where copyright lasts the author's life plus seventy years it becomes public domain on 1 January 2027. The layers stay `public_domain_us` until someone changes them.

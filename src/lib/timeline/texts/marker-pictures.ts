@@ -1303,6 +1303,22 @@ export const MARKER_PICTURES: Record<string, SeedPicture[]> = {
       depictsActualRemains: false,
     },
   ],
+  "hymns-to-thoth": [
+    {
+      url: "https://upload.wikimedia.org/wikipedia/commons/d/d2/Thot_Hermopolis.JPG",
+      kind: "image",
+      shows: "artefact",
+      caption:
+        "UNVERIFIED — A colossal stone statue of a seated baboon, its face broken away, a heavy mane over its shoulders and a broad collar on its chest, standing in the open air with other blocks behind. The Commons file page calls it a colossal statue of Thoth from Hermopolis of the time of Amenhotep III; the identification, the place and the date rest on that page, and its inscriptions were not read here. It is not the writing-board or the papyri that preserve the hymns.",
+      credit: "Einsamer Schütze, CC BY-SA 3.0, via Wikimedia Commons",
+      licence: "GFDL or CC BY-SA 3.0, 2.5, 2.0 or 1.0, at the user's choice, as the file page states (the photographer's own work)",
+      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Thot_Hermopolis.JPG",
+      institution: "Open-air museum at el-Ashmunein (Hermopolis), as the file page's categories state",
+      identificationStatus: "unverified",
+      verifiedIdentity: false,
+      depictsActualRemains: false,
+    },
+  ],
   "story-of-atlantis-published": [
     {
       url: "https://upload.wikimedia.org/wikipedia/commons/d/d3/ELLIOT%281896%29_Atlantis%2C_Map4.jpg",

@@ -23,6 +23,7 @@ import { HEAVENLY_COW_CORPUS } from "./heavenly-cow";
 import { BOOKS_OF_BREATHING_CORPUS } from "./books-of-breathing";
 import { LITANY_OF_RE_CORPUS } from "./litany-of-re";
 import { OPENING_OF_THE_MOUTH_CORPUS } from "./opening-of-the-mouth";
+import { HYMNS_TO_THOTH_CORPUS } from "./hymns-to-thoth";
 import { HORTULANUS_CORPUS } from "./hortulanus";
 import { TURBA_CORPUS } from "./turba-philosophorum";
 import { CRITIAS_CORPUS, TIMAEUS_CORPUS } from "./plato";
@@ -65,6 +66,7 @@ import { PLAIN_HEAVENLY_COW } from "./plain/heavenly-cow";
 import { PLAIN_BOOKS_OF_BREATHING } from "./plain/books-of-breathing";
 import { PLAIN_LITANY_OF_RE } from "./plain/litany-of-re";
 import { PLAIN_OPENING_OF_THE_MOUTH } from "./plain/opening-of-the-mouth";
+import { PLAIN_HYMNS_TO_THOTH } from "./plain/hymns-to-thoth";
 import { PLAIN_HORTULANUS } from "./plain/hortulanus";
 import { PLAIN_TURBA } from "./plain/turba-philosophorum";
 import { PLAIN_PISTIS_SOPHIA } from "./plain/pistis-sophia";
@@ -101,6 +103,7 @@ export const ALL_CORPORA: TextCorpusFile[] = [
   withPlainWords(HEAVENLY_COW_CORPUS, PLAIN_HEAVENLY_COW),
   withPlainWords(LITANY_OF_RE_CORPUS, PLAIN_LITANY_OF_RE),
   withPlainWords(OPENING_OF_THE_MOUTH_CORPUS, PLAIN_OPENING_OF_THE_MOUTH),
+  withPlainWords(HYMNS_TO_THOTH_CORPUS, PLAIN_HYMNS_TO_THOTH),
   withPlainWords(BOOKS_OF_BREATHING_CORPUS, PLAIN_BOOKS_OF_BREATHING),
   withPlainWords(TIMAEUS_CORPUS, PLAIN_TIMAEUS),
   withPlainWords(CRITIAS_CORPUS, PLAIN_CRITIAS),
