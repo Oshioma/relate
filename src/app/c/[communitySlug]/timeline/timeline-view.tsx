@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import {
   BookOpenText,
   ChevronDown,
+  Footprints,
   Globe2,
   Hash,
   Layers,
@@ -84,6 +85,7 @@ import {
   seedSacredTreesDataset,
   seedOkomiloDataset,
   seedMoorsOriginsDataset,
+  seedHumanOriginsDataset,
   seedSerpentCivilizationsDataset,
   seedBeninDeepPastDataset,
   seedBeninDahomeyDataset,
@@ -333,6 +335,7 @@ export function TimelineView({
   hasSacredTrees,
   hasOkomilo,
   hasMoorsOrigins,
+  hasHumanOrigins,
   hasSerpentCivilizations,
   hasBeninDeepPast,
   hasBeninDahomey,
@@ -414,6 +417,7 @@ export function TimelineView({
   hasSacredTrees: boolean;
   hasOkomilo: boolean;
   hasMoorsOrigins: boolean;
+  hasHumanOrigins: boolean;
   hasSerpentCivilizations: boolean;
   hasBeninDeepPast: boolean;
   hasBeninDahomey: boolean;
@@ -1774,6 +1778,17 @@ export function TimelineView({
           <MapPin className="h-4 w-4" />
           Where these are
         </Link>
+
+        {/* HUMAN ORIGINS: who lived when, side by side, and how they are
+            related. The strip shows each species as a record; the explorer
+            draws their durations together, which a strip of markers cannot. */}
+        <Link
+          href={`/c/${communitySlug}/timeline/human-origins`}
+          className="inline-flex items-center gap-1.5 rounded-full bg-muted/60 px-3.5 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+        >
+          <Footprints className="h-4 w-4" />
+          Human origins
+        </Link>
       </div>
 
       {/* ---- The event you clicked -----------------------------------------
@@ -2402,6 +2417,25 @@ export function TimelineView({
           })}
         >
           The deep human history of North Africa, from the Jebel Irhoud fossils of about 315,000 years ago through Taforalt, the Green Sahara, the Libyans of the Egyptian records, Carthage and the Etruscans, Numidia and Mauretania, the Garamantes and Roman Africa, to Tariq ibn Ziyad&apos;s crossing into Iberia in 711. Nobody before the Latin name Mauri existed is called a Moor; disputed theories sit in their own lane with the case for, the case against and the current scholarly view.
+        </DatasetOffer>
+      )}
+
+      {isStaff && !hasHumanOrigins && (
+        <DatasetOffer
+          title="Add Human Origins & Evolution, and Human Migration?"
+          busyLabel="Adding the records…"
+          label="Add Human Origins & Evolution"
+          onAdd={() => new Promise<void>((resolve) => {
+            startSeed(async () => {
+              const result = await seedHumanOriginsDataset(communitySlug);
+              if (result && "error" in result) setSeedError(result.error);
+              setReloadToken((token) => token + 1);
+              router.refresh();
+              resolve();
+            });
+          })}
+        >
+          Twenty-seven human species from Sahelanthropus, 7 million years ago, to Homo sapiens, each with its known time span, where it lived, its brain size and body, and why scientists date it as they do; twenty-two famous fossil finds, each shown twice (how old it is, and when it was found); twenty early achievements from walking upright to farming; disputed and discredited claims, labelled; and a second track for how humans spread across the world and interbred. Then press &ldquo;Bring hotlinked pictures in&rdquo; for the pictures.
         </DatasetOffer>
       )}
 

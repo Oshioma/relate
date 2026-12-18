@@ -55,6 +55,7 @@ import { BRUTUS_ALBION_ANCHOR_SLUG } from "@/lib/timeline/brutus-albion-seed";
 import { SACRED_TREES_ANCHOR_SLUG } from "@/lib/timeline/sacred-trees-seed";
 import { OKOMILO_ANCHOR_SLUG } from "@/lib/timeline/okomilo-avhianwu-benin-seed";
 import { MOORS_ANCHOR_SLUG } from "@/lib/timeline/moors-origins-seed";
+import { HUMAN_MIGRATION_ANCHOR_SLUG, HUMAN_ORIGINS_ANCHOR_SLUG } from "@/lib/timeline/human-origins/shared";
 import { SERPENT_CIVILIZATIONS_ANCHOR_SLUG } from "@/lib/timeline/serpent-civilizations-seed";
 import { BENIN_DEEP_PAST_ANCHOR_SLUG } from "@/lib/timeline/benin-deep-past-seed";
 import { BENIN_DAHOMEY_ANCHOR_SLUG } from "@/lib/timeline/benin-dahomey-seed";
@@ -167,6 +168,7 @@ export default async function TimelinePage({
     hasSacredTrees,
     hasOkomilo,
     hasMoorsOrigins,
+    hasHumanOrigins,
     hasSerpentCivilizations,
     hasBeninDeepPast,
     hasBeninDahomey,
@@ -236,6 +238,12 @@ export default async function TimelinePage({
     isStaff ? hasTimelineEvent(supabase, community.id, SACRED_TREES_ANCHOR_SLUG) : Promise.resolve(true),
     isStaff ? hasTimelineEvent(supabase, community.id, OKOMILO_ANCHOR_SLUG) : Promise.resolve(true),
     isStaff ? hasTimelineEvent(supabase, community.id, MOORS_ANCHOR_SLUG) : Promise.resolve(true),
+    isStaff
+      ? Promise.all([
+          hasTimelineEvent(supabase, community.id, HUMAN_ORIGINS_ANCHOR_SLUG),
+          hasTimelineEvent(supabase, community.id, HUMAN_MIGRATION_ANCHOR_SLUG),
+        ]).then(([origins, migration]) => origins && migration)
+      : Promise.resolve(true),
     isStaff ? hasTimelineEvent(supabase, community.id, SERPENT_CIVILIZATIONS_ANCHOR_SLUG) : Promise.resolve(true),
     isStaff ? hasTimelineEvent(supabase, community.id, BENIN_DEEP_PAST_ANCHOR_SLUG) : Promise.resolve(true),
     isStaff ? hasTimelineEvent(supabase, community.id, BENIN_DAHOMEY_ANCHOR_SLUG) : Promise.resolve(true),
@@ -335,6 +343,7 @@ export default async function TimelinePage({
         hasSacredTrees={hasSacredTrees}
         hasOkomilo={hasOkomilo}
         hasMoorsOrigins={hasMoorsOrigins}
+        hasHumanOrigins={hasHumanOrigins}
         hasSerpentCivilizations={hasSerpentCivilizations}
         hasBeninDeepPast={hasBeninDeepPast}
         hasBeninDahomey={hasBeninDahomey}

@@ -17,6 +17,8 @@ import {
   type IntervalKind,
 } from "@/lib/timeline/time";
 import {
+  evidenceKind,
+  evidenceStrength,
   chronologyLabel,
   datingMethodHint,
   isAlternativeViewpoint,
@@ -252,6 +254,26 @@ export function DateClaimCard({
               <p className="mt-1 text-sm">
                 <span className="text-muted-foreground">Dates: </span>
                 <span className="font-medium text-foreground">{claim.what_is_dated}</span>
+              </p>
+            )}
+            {/* WHERE SCIENTIFIC OPINION STANDS, AND WHAT THE CLAIM RESTS ON.
+                Labels a researcher chose from fixed lists, never computed.
+                Only claims that carry them show them. */}
+            {(claim.evidence_strength || claim.evidence_kind) && (
+              <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
+                {evidenceStrength(claim.evidence_strength) && (
+                  <span
+                    title={evidenceStrength(claim.evidence_strength)!.hint}
+                    className={cn("rounded-full px-2 py-0.5 font-medium", evidenceStrength(claim.evidence_strength)!.chipClass)}
+                  >
+                    {evidenceStrength(claim.evidence_strength)!.label}
+                  </span>
+                )}
+                {evidenceKind(claim.evidence_kind) && (
+                  <span title={evidenceKind(claim.evidence_kind)!.hint} className="rounded-full border px-2 py-0.5 text-muted-foreground">
+                    {evidenceKind(claim.evidence_kind)!.label}
+                  </span>
+                )}
               </p>
             )}
             {positionless && (
