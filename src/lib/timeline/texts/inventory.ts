@@ -1218,6 +1218,43 @@ export const INVENTORY_SOURCES: SeedSource[] = [
       "Cited only for two reports, neither checked at its source: that 'Dates ranging from the 1st century BCE to the 10th century CE have been proposed', and that 'In 2009, four fragments in Coptic from Chapters 36–42 were identified', following the short recension (its own source for this is a blog post). Nothing in the import rests on it.",
   },
   {
+    key: "charles-1917-enoch",
+    title: "The Book of Enoch (1 Enoch), translated by R. H. Charles, with an introduction by the Rev. W. O. E. Oesterley (Translations of Early Documents, Series I: Palestinian Jewish Texts (Pre-Rabbinic))",
+    author: "R. H. Charles (trans.); W. O. E. Oesterley (introduction)",
+    publisher: "Society for Promoting Christian Knowledge, London",
+    publishedYear: 1917,
+    reference:
+      "The Book of the Watchers, chapters i–xxxvi, pp. 31–55, cited by Charles's chapter and verse; the key to his signs (p. xxx) and Oesterley's Introduction (pp. vii–xxix) for the composition, the dates of the sections and the versions. Read in the tenth impression of 1962 ('First published in 1917 / Tenth impression, 1962'), the Claremont School of Theology copy on archive.org (bookofenoch0000unse), whose page images were read for every page imported",
+    url: "https://archive.org/details/bookofenoch0000unse",
+    sourceType: "primary",
+    notes:
+      "The English imported. The editors' note facing the preface thanks 'Canon Charles and the Delegates of the Oxford University Press for their permission to reprint here the translation given in their second edition of The Book of Enoch (1912)': the translation is Charles's of 1912, reprinted. Charles translated from the Ethiopic (his critical text of 1906, as Wikipedia reports; not read), comparing the Greek of the Akhmim (Gizeh) papyrus and of Syncellus, and marked his judgements with signs (p. xxx): ⌜ ⌝ for words found in the Akhmim Greek and not in the Ethiopic, ⌜⌜ ⌝⌝ for words found in the Ethiopic and not in the Greek, ⟨ ⟩ for restorations, [ ] for interpolations, ( ) for words supplied, thick type for emendations, † † for corruptions and . . . for words lost. Those are Charles's editorial judgements of 1912, not facts about the ancient text. Oesterley's Introduction reports Charles's dating of the sections (p. xiv) and the views of others (pp. xiv–xv). Public domain: R. H. Charles died in 1931 (the archive.org catalogue records of his 1912 Book of Enoch, cu31924067146773 and bookofenochor1en00char, give 'Charles, R. H. (Robert Henry), 1855-1931'), so his translation is out of copyright everywhere that the term is the author's life plus seventy years or less, and a book first published in 1917 is public domain in the United States. Oesterley's Introduction is cited and briefly quoted, not reproduced.",
+  },
+  {
+    key: "charles-1917-enoch-scans",
+    title: "The Book of Enoch (SPCK, 1917): archive.org scans and OCR",
+    author: "R. H. Charles (trans.)",
+    publisher: "Internet Archive",
+    publishedYear: 1917,
+    reference:
+      "archive.org items bookofenoch0000unse (the 1962 impression; copy text, with page images), bookofenoch0000rhch_s7m3 (an SPCK printing whose catalogue date is 1925; St Deiniol's Library, Hawarden) and bwb_T5-CVM-300 (SPCK and Macmillan, 'First Published 1917', 'Printed in Great Britain 1929'; General Theological Seminary); and, as a check only, book-of-enoch_1917, the OCR of a 2013 Global Grey e-book of the same translation; read in December 2026",
+    url: "https://archive.org/details/bookofenoch0000unse",
+    sourceType: "primary",
+    notes:
+      "Three scanned copies of the SPCK book, whose pages 31–55 carry the same text. Their OCR texts were compared word by word by scripts/texts/charles-1-enoch.py, where two agreed against the copy text the two were taken, and every page was then read against the page images of bookofenoch0000unse, which decided every remaining place; each hand correction is listed in the script. The Global Grey e-book (a transcription, not a scan of the print) was compared afterwards word by word as an independent check, and every difference was settled on the page images. Another copy (bwb_S0-ASY-742, 1935) is lent only and was not used; the Wikisource and sacred-texts transcriptions of the translation could not be reached (HTTP 429 and 403) and were not used.",
+  },
+  {
+    key: "wikipedia-book-of-enoch",
+    title: "Book of Enoch",
+    author: "Wikipedia contributors",
+    publisher: "Wikipedia",
+    reference: "https://en.wikipedia.org/wiki/Book_of_Enoch, read on 2026-12-18",
+    url: "https://en.wikipedia.org/wiki/Book_of_Enoch",
+    sourceType: "website",
+    notes:
+      "Cited only for what Charles's book of 1917 could not report, none of it checked at its sources: that 'Eleven Aramaic-language fragments of the Book of Enoch were found in cave 4 of Qumran in 1948', with 4Q201 holding parts of chapters 2–9; that 'Paleographic analysis of the Enochic fragments found in the Qumran caves dates the oldest fragments of the Book of the Watchers to 200–150 BC'; that 'The older sections of 1 Enoch are estimated to date to c. 300–200 BC'; that the book 'survives in its entirety only in the Geʽez translation' and is regarded as scripture by the Ethiopian Orthodox Tewahedo Church and the Eritrean Orthodox Tewahedo Church, and is canonical for the Beta Israel; its list, after Charles's edition of 1906, of the Geʽez manuscripts, the oldest of the fifteenth century (Lake Tana 9) and sixteenth (among them British Library Orient. 485); that 'The first English translation of the Bodleian / Ethiopic manuscript was published in 1821 by Richard Laurence'; and that the official edition of the Aramaic fragments by J. T. Milik appeared in 1976, Michael Knibb's edition of the Geʽez text in 1978 and the first volume of George W. E. Nickelsburg's commentary in 2001. Milik, Knibb and Nickelsburg are known only from it and were not read.",
+  },
+  {
     key: "westcott-1895-chaldaean-oracles",
     title: "The Chaldaean Oracles of Zoroaster, edited and revised by Sapere Aude, with an introduction by L. O. (Collectanea Hermetica, vol. VI)",
     author: "Sapere Aude [W. Wynn Westcott] (ed.); introduction by L. O.",
@@ -4629,6 +4666,100 @@ export const INVENTORY: InventoryWork[] = [
     prominence: 2,
   },
   {
+    // 1 Enoch is a Jewish apocalypse, not a Gnostic text; like 2 Enoch and the
+    // Ascension of Isaiah it is shelved in the group that holds item 23
+    // ("Other ancient texts on planetary rulers, archons and ascent"), for its
+    // fallen Watchers and Enoch's journeys through heaven and the ends of the
+    // earth, and given its own work. Its marker is the existing record of the
+    // Watchers (giants-hebrew-seed.ts), which is about the same book; making a
+    // second one would split its claims and links in two. That record's own
+    // dates are left as they are; the claims below are added beside them.
+    workKey: "gnostic.book-of-enoch",
+    passagePrefix: "gnostic.1en",
+    briefItem: 23,
+    title: "The Book of Enoch (1 Enoch), in R. H. Charles's English (1917): chapters I–XXXVI, the Book of the Watchers",
+    alternativeTitles: ["1 Enoch", "The Ethiopic Enoch", "Maṣḥafa Hēnok (Geʽez)", "The Book of the Watchers (chapters i–xxxvi)"],
+    corpusGroup: "gnostic",
+    traditionClass: "ancient_late_transmission",
+    civilisation: "Hellenistic Judaea",
+    geographicalOrigin: "Palestine; the earliest portions, Oesterley reports after Burkitt, from the land of Dan, south-west of Hermon",
+    originalLanguage: "Aramaic or Hebrew (lost, save the Aramaic fragments from Qumran); through Greek (in part extant) into Geʽez (Ethiopic), in which alone it survives complete",
+    attribution: "Pseudepigraphal: told in the name of the patriarch Enoch; several unknown Jewish authors",
+    attributionNote:
+      "A composite book by several hands. Oesterley's Introduction (1917) gives Charles's dates for its parts, which Charles held 'approximately correct, without committing himself to the certainty of this in each case' (p. xiv): xii–xxxvi with xciii and xci. 12–17 'The oldest pre-Maccabean portions'; vi–xi (with liv. 7–lv. 2, lx, lxv–lxix. 25, cvi–cvii), 'Fragments of \"The Book of Noah\"', 'Pre-Maccabean at the latest'; lxxxiii–xc, the Dream-Visions, 165–161 B.C.; lxxii–lxxxii, the Heavenly Luminaries, before 110 B.C.; xxxvii–lxxi, the Parables, and xci. 1–11, 18, 19–civ, circa 105–64 B.C.; i–v 'The latest portion, but pre-Christian'. He reports that Schürer, Beer, Dalman and Burkitt disagree (pp. xiv–xv). A modern summary (Wikipedia, 'Book of Enoch') puts the older sections at c. 300–200 BC and the Parables at probably c. 100 BC, and reports that Aramaic fragments from Qumran Cave 4 date the oldest copies of the Book of the Watchers to 200–150 BC by their handwriting. The ascription to Enoch, 'the seventh from Adam', is pseudepigraphic: the book is not by the patriarch of Genesis v. It is quoted by name in the Epistle of Jude (14–15; Oesterley names i. 9, v. 4 and xxvii. 2). It survives complete only in Geʽez, from Greek, and is canonical in the Ethiopian Orthodox Tewahedo Church (and, Wikipedia adds, the Eritrean church and the Beta Israel), not in the Jewish or most Christian canons. The English is Charles's (1912, reprinted 1917), from the Ethiopic with the Greek compared.",
+    summary:
+      "A Jewish apocalypse in five books told in Enoch's name. Its first book, the Book of the Watchers (chapters i–xxxvi), imported here, opens with Enoch's parable of the coming judgement; tells how two hundred Watchers, angels of heaven, swore an oath on Mount Hermon, took human wives, taught forbidden arts and fathered giants who ravaged the earth, and how God sent his archangels to bind them and to warn Noah of the flood; then Enoch, sent to the Watchers, is taken up in a vision to God's fiery house and throne, and is led by angels through the ends of the earth, the prisons of the fallen stars and angels, the hollows where the dead await judgement, the mountain of God's throne with the tree of life, Jerusalem, and the garden with the tree of wisdom. In R. H. Charles's English (SPCK, 1917), with his signs.",
+    referenceEdition: "R. H. Charles, The Book of Enoch (London: SPCK, 1917; the translation of his second edition, Oxford, 1912), chapters i–cviii, by Charles's chapter and verse, with the pages of the 1917 book",
+    expectedUnits: null,
+    unitLabel: "verses (chapters i–xxxvi imported: 248 units, iii, iv and xxxv one verse each, v. 6–7 one)",
+    unitDivisionKind: "verse",
+    inventoryBasis:
+      "Not yet counted for the whole book: only the first of its five books is imported. The Book of the Watchers, chapters i–xxxvi, pp. 31–55 of the 1917 book, was read on the page images of the 1962 impression: 36 chapters and 248 units, every verse of Charles's printed text, with iii, iv and xxxv (printed without verse numbers) one verse each, and v. 6–7, whose lines Charles rearranges and letters 6a–7c, one unit. Remaining, listed and not imported: the Parables (xxxvii–lxxi, pp. 56–100), the Book of the Heavenly Luminaries (lxxii–lxxxii), the Dream-Visions (lxxxiii–xc), the Epistle of Enoch and its appendices (xci–cv), the Birth of Noah (cvi–cvii) and the last chapter (cviii), pp. 56–154. Listed, not imported: Oesterley's Introduction (pp. vii–xxix, cited for the dates), Charles's key to his signs (p. xxx, summarised on every verse that uses them), and the short notes in the book. The count is Charles's own numbering; other editions (Knibb's, Nickelsburg's) divide differently and were not read, so nothing is marked verified.",
+    inventoryConfidence: "high",
+    inventoryVerified: false,
+    copyrightSummary:
+      "Public domain: Charles's translation was first published in 1912 and reprinted in 1917, and he died in 1931; Oesterley's Introduction is cited, not reproduced. The pictures carry the licences their Commons file pages state.",
+    fullTextEditions: ["R. H. Charles, The Book of Enoch (London: SPCK, 1917): the English of chapters i–xxxvi imported; the rest of the book remains"],
+    referenceOnlyEditions: [
+      "R. H. Charles, The Book of Enoch, second edition (Oxford: Clarendon Press, 1912), the edition the 1917 English reprints; its catalogue record was read, the book was not compared",
+      "R. H. Charles, The Ethiopic Version of the Book of Enoch (Oxford, 1906), the Geʽez text Charles translated; known from Wikipedia, not read",
+      "Richard Laurence, The Book of Enoch the Prophet (Oxford, 1821), the first English translation, of a Bodleian manuscript; known from Wikipedia, not read",
+      "J. T. Milik (with Matthew Black), The Books of Enoch: Aramaic Fragments of Qumrân Cave 4 (Oxford: Clarendon Press, 1976); known second-hand from Wikipedia, not read",
+      "Michael A. Knibb, The Ethiopic Book of Enoch, 2 vols. (Oxford: Clarendon Press, 1978); known second-hand from Wikipedia, not read",
+      "George W. E. Nickelsburg, 1 Enoch 1: A Commentary (Minneapolis: Fortress, 2001); known second-hand from Wikipedia, not read",
+    ],
+    imageCollections: [
+      "Wikimedia Commons: the opening of 1 Enoch in British Library Or. 485 (sixteenth century, Geʽez), the end of the Epistle of Enoch in the Greek Chester Beatty papyrus XII (fourth century), and an eighteenth-century Ethiopic manuscript said to be of Enoch",
+    ],
+    anchor: {
+      existingSlug: "watchers-book-of-enoch",
+      extraClaims: [
+        dated("composition", {
+          qualifier: "the earliest portions of the Book of Enoch, as Oesterley (1917) put them",
+          sourceKey: "charles-1917-enoch",
+          startYear: -199,
+          endYear: -149,
+          datePrecision: "decade",
+          originalDateText:
+            "'The Apocalyptic Literature ... began to come into existence about the period 200-150 B.C.; at any rate, the earliest extant example of this Literature—the earliest portions of the Book of Enoch—belongs to this period' (Oesterley, Introduction, p. xiii); xii–xxxvi 'The oldest pre-Maccabean portions' (Charles's table, p. xiv)",
+          evidence:
+            "An editor's dating of 1917, from the book imported: Oesterley's Introduction, reporting Charles's table of the parts of the book, which Charles held approximately correct. Approximate; it is later than the third century BCE that the record's own composition claim gives, which was written from later scholarship and is left as it is. Stored in astronomical year numbering: 200 BCE is −199.",
+        }),
+        dated("manuscript", {
+          qualifier: "the oldest Geʽez manuscripts of the whole book",
+          sourceKey: "wikipedia-book-of-enoch",
+          startYear: 1400,
+          endYear: 1500,
+          datePrecision: "century",
+          originalDateText: "'aa = Kebrān Gabre'ēl, Lake Tana MS. 9, 15th century' (Wikipedia, 'Book of Enoch', listing the Geʽez manuscripts after Charles's edition of 1906)",
+          evidence:
+            "Reported second-hand: the oldest manuscript of the complete book in Wikipedia's list is of the fifteenth century; the others it lists, among them British Library Orient. 485 (sixteenth century), are later. No manuscript was seen, save the photograph of Or. 485 among the pictures. The Aramaic fragments from Qumran, which the record already dates, are far older but hold only parts of the book.",
+        }),
+        dated("translation_publication", {
+          qualifier: "the first English translation, Richard Laurence's",
+          sourceKey: "wikipedia-book-of-enoch",
+          startYear: 1821,
+          datePrecision: "year",
+          isApproximate: false,
+          originalDateText: "'The first English translation of the Bodleian / Ethiopic manuscript was published in 1821 by Richard Laurence' (Wikipedia, 'Book of Enoch')",
+          datingMethod: "historical_record",
+          evidence: "Reported second-hand; Laurence's book was not seen. It translated one of the manuscripts James Bruce brought from Abyssinia in 1773, as Wikipedia reports.",
+        }),
+        dated("translation_publication", {
+          qualifier: "R. H. Charles's English, the text imported",
+          sourceKey: "charles-1917-enoch",
+          startYear: 1917,
+          datePrecision: "year",
+          isApproximate: false,
+          originalDateText: "'First published in 1917' (the 1962 impression); the editors thank Charles and the Oxford University Press for leave 'to reprint here the translation given in their second edition of The Book of Enoch (1912)'",
+          datingMethod: "historical_record",
+          evidence: "Read on the reverse of the title page and the facing note of the 1962 impression scanned on archive.org. The translation itself is of 1912.",
+        }),
+      ],
+    },
+    prominence: 2,
+  },
+  {
     workKey: "gnostic.pistis-sophia",
     passagePrefix: "gnostic.ps",
     briefItem: 20,
@@ -4924,7 +5055,7 @@ export const INVENTORY: InventoryWork[] = [
     inventoryConfidence: "medium",
     inventoryVerified: false,
     copyrightSummary: "Ante-Nicene Fathers (1885) and Charles's translations public domain.",
-    fullTextEditions: ["ANF (Irenaeus, Origen)", "Charles 1900 (Ascension of Isaiah)", "Morfill & Charles 1896 (2 Enoch)"],
+    fullTextEditions: ["ANF (Irenaeus, Origen)", "Charles 1900 (Ascension of Isaiah)", "Morfill & Charles 1896 (2 Enoch)", "Charles 1917 (1 Enoch)"],
     referenceOnlyEditions: [],
     imageCollections: [],
     anchor: null,
@@ -4933,6 +5064,7 @@ export const INVENTORY: InventoryWork[] = [
       "Origen, Contra Celsum VI.22–38 — the Ophite diagram and the seven archons; imported as its own work, gnostic.origen-contra-celsum",
       "Ascension of Isaiah 6–11 — ascent through seven heavens; imported as its own work, gnostic.ascension-of-isaiah",
       "2 Enoch — the seven heavens; imported as its own work, gnostic.secrets-of-enoch",
+      "1 Enoch — the fallen Watchers and Enoch's journeys; imported as its own work, gnostic.book-of-enoch (the Book of the Watchers, i–xxxvi, so far)",
     ],
   },
 

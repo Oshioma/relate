@@ -17,6 +17,7 @@ import { IRENAEUS_NOTES, IRENAEUS_UNITS } from "./corpus/irenaeus-text";
 import { ORIGEN_NOTES, ORIGEN_UNITS } from "./corpus/origen-contra-celsum-text";
 import { ASCENSION_UNITS } from "./corpus/ascension-of-isaiah-text";
 import { SECRETS_OF_ENOCH_UNITS } from "./corpus/secrets-of-enoch-text";
+import { BOOK_OF_ENOCH_UNITS } from "./corpus/book-of-enoch-text";
 import { TURBA_UNITS } from "./corpus/turba-philosophorum-text";
 import { CHALDEAN_ORACLE_SECTIONS, CHALDEAN_ORACLE_UNITS } from "./corpus/chaldean-oracles-text";
 import { IAMBLICHUS_CHAPTERS, IAMBLICHUS_UNITS } from "./corpus/iamblichus-mysteries-text";
@@ -29,6 +30,7 @@ import { LITANY_NOTES, LITANY_PARAGRAPHS } from "./corpus/litany-of-re-text";
 import { MOUTH_NOTES, MOUTH_SCENES } from "./corpus/opening-of-the-mouth-text";
 import { THOTH_HYMNS } from "./corpus/hymns-to-thoth-text";
 import { SET_SUTEKH_EVENTS } from "../set-sutekh-seed";
+import { GIANTS_HEBREW_EVENTS } from "../giants-hebrew-seed";
 import { MARKER_PICTURES } from "./marker-pictures";
 import { COPYRIGHT_EXCERPT_MAX_CHARS, dateRoleFromWhatIsDated, whatIsDatedFor } from "./taxonomy";
 import { formatProblems, validateCorpus, validateInventory } from "./validate";
@@ -2777,6 +2779,199 @@ test("2 Enoch's pictures: pages of the 1896 edition are secure; the Merilo leaf 
   assert.equal(marker[1].url, seen.get("2en-sanok-icon-elijah-and-enoch")!.url);
   assert.equal(marker[1].identificationStatus, "unverified");
   assert.match(marker[1].caption ?? "", /^UNVERIFIED — /);
+});
+
+test("1 Enoch is imported as its own work: the Book of the Watchers, i–xxxvi, verse by verse, from Charles's SPCK book of 1917, and the rest is listed", () => {
+  const file = corpusFor("gnostic.book-of-enoch")!;
+  const work = INVENTORY.find((w) => w.workKey === "gnostic.book-of-enoch")!;
+  assert.equal(work.passagePrefix, "gnostic.1en");
+  assert.equal(work.briefItem, 23);
+  assert.equal(work.corpusGroup, "gnostic");
+  assert.equal(work.traditionClass, "ancient_late_transmission");
+  assert.equal(work.unitDivisionKind, "verse");
+  assert.equal(work.expectedUnits, null, "the whole book's count is not established; only i–xxxvi is imported");
+  assert.equal(work.inventoryVerified, false);
+  assert.match(work.inventoryBasis, /Remaining, listed and not imported: the Parables \(xxxvii–lxxi/);
+  assert.match(work.attributionNote!, /composite book by several hands/);
+  assert.match(work.attributionNote!, /pseudepigraphic/);
+  assert.match(work.attributionNote!, /Epistle of Jude/);
+  assert.match(work.attributionNote!, /survives complete only in Geʽez/);
+  assert.match(work.attributionNote!, /Ethiopian Orthodox Tewahedo Church/);
+  assert.match(work.attributionNote!, /Qumran/);
+  for (const name of ["Milik", "Knibb", "Nickelsburg"]) {
+    assert.ok(work.referenceOnlyEditions.some((e) => e.includes(name) && /second-hand/.test(e)), name);
+  }
+  const related = INVENTORY.find((w) => w.workKey === "gnostic.related")!;
+  assert.ok(related.proposedMembers!.some((m) => m.startsWith("1 Enoch") && m.includes("gnostic.book-of-enoch")));
+  for (const key of ["charles-1917-enoch", "charles-1917-enoch-scans", "wikipedia-book-of-enoch"]) {
+    assert.ok(INVENTORY_SOURCES.some((s) => s.key === key), key);
+  }
+  assert.match(INVENTORY_SOURCES.find((s) => s.key === "charles-1917-enoch")!.notes!, /1855-1931/);
+  // The book (citing the Geʽez only), the Book of the Watchers, Charles's four parts, 36 chapters and 248 verses.
+  const book = file.passages[0];
+  assert.equal(book.key, "gnostic.1en.book");
+  assert.ok(book.layers.some((l) => l.key === "gez" && l.content == null && l.language === "Geʽez"));
+  assert.match(book.summary!, /composite Jewish apocalypse/);
+  assert.match(book.summary!, /It is not a Gnostic text\.$/);
+  assert.match(book.notes!, /Remaining, listed and not imported: the Parables \(xxxvii–lxxi\)/);
+  const parts = file.passages.filter((p) => p.parentKey === "gnostic.1en.watchers");
+  assert.deepEqual(parts.map((p) => p.key), ["gnostic.1en.watchers.1-5", "gnostic.1en.watchers.6-11", "gnostic.1en.watchers.12-16", "gnostic.1en.watchers.17-36"]);
+  const chapters = file.passages.filter((p) => p.divisionKind === "chapter");
+  assert.deepEqual(chapters.map((c) => c.key), Array.from({ length: 36 }, (_, i) => `gnostic.1en.${i + 1}`));
+  const verses = file.passages.filter((p) => p.divisionKind === "verse");
+  assert.equal(verses.length, 248);
+  assert.equal(BOOK_OF_ENOCH_UNITS.length, 248);
+  assert.equal(file.passages.length, 2 + 4 + 36 + 248);
+  const counts = chapters.map((c) => verses.filter((v) => v.parentKey === c.key).length);
+  assert.deepEqual(counts, [9, 3, 1, 1, 8, 8, 6, 4, 11, 22, 2, 6, 10, 25, 12, 4, 8, 16, 3, 8, 10, 14, 4, 6, 7, 6, 5, 3, 2, 3, 3, 6, 4, 3, 1, 4]);
+  assert.deepEqual(verses.filter((v) => v.parentKey === "gnostic.1en.5").map((v) => v.label), ["v. 1", "v. 2", "v. 3", "v. 4", "v. 5", "v. 6–7", "v. 8", "v. 9"]);
+  assert.notEqual(deriveCompleteness(work, { importedUnits: 248, verifiedUnits: 0 }), "verified_against_edition");
+  const text = (key: string) => file.passages.find((p) => p.key === `gnostic.1en.${key}`)!.layers.find((l) => l.key === "eng-1917")!.content!;
+  for (const verse of verses) {
+    assert.equal(verse.verificationStatus, "unverified", verse.key);
+    const layer = verse.layers.find((l) => l.key === "eng-1917")!;
+    assert.equal(layer.licence, "public_domain", verse.key);
+    assert.equal(layer.sourceKey, "charles-1917-enoch", verse.key);
+    assert.match(layer.evidence, /scripts\/texts\/charles-1-enoch\.py/, verse.key);
+    assert.match(layer.evidence, /editorial judgements of 1912/, verse.key);
+    assert.match(verse.reference, /^1 Enoch [ivxl]+\. [\d–]+ \(Charles's chapter and verse\); Charles, The Book of Enoch \(London: SPCK, 1917\), (p\. \d+|pp\. \d+–\d+)$/, verse.key);
+    assert.ok(verse.layers.some((l) => l.key === PLAIN_LAYER_KEY), `${verse.key} has no plain words`);
+    // No OCR debris: no straight quotes, no stray marks, no doubled spaces, no hyphen breaks, no thick-type braces, no leftover verse numbers.
+    assert.doesNotMatch(layer.content!, /"|™|_|�|\{|\}|\||  |\w- |[a-z]\. \d+\. [A-Z]/, verse.key);
+  }
+  // Charles's signs are kept, and pair up (iii. 1 opens ⌜⌜ without closing it, as printed).
+  for (const unit of BOOK_OF_ENOCH_UNITS) {
+    const id = `${unit.chapter}.${unit.verse}`;
+    assert.equal((unit.text.match(/\(/g) ?? []).length, (unit.text.match(/\)/g) ?? []).length, id);
+    assert.equal((unit.text.match(/⟨/g) ?? []).length, (unit.text.match(/⟩/g) ?? []).length, id);
+    assert.equal((unit.text.match(/†/g) ?? []).length % 2, 0, id);
+    if (id !== "3.1") assert.equal((unit.text.match(/⌜/g) ?? []).length, (unit.text.match(/⌝/g) ?? []).length, id);
+  }
+  assert.equal(BOOK_OF_ENOCH_UNITS.filter((u) => u.parallel).length, 14);
+  assert.match(text("1.9"), /And behold! He cometh with ten thousands of ⌜His⌝ holy ones\nTo execute judgement upon all,/);
+  assert.match(text("6.6"), /who descended ⌜in the days⌝ of Jared on the summit of Mount Hermon/);
+  assert.match(text("6.7"), /Sêmîazâz, their leader, Arâkîba, Râmêêl, .* Jômjâêl, Sariêl\.$/);
+  assert.match(text("8.1"), /made known to them the metals ⟨of the earth⟩ and the art of working them/);
+  assert.match(text("9.2"), /†without inhabitant, cries the voice of their crying†/);
+  assert.match(text("15.10"), /^\[As for the spirits of heaven, in heaven shall be their dwelling, .* on the earth shall be their dwelling\.\]$/);
+  assert.match(text("17.1"), /^XVII–XXXVII\. Enoch’s Journeys through the Earth and Sheol\.\nXVII–XIX\. The First Journey\.\n\nAnd they took ⌜and⌝ brought me/);
+  assert.match(text("22.2"), /^E: And there was in it †four† hollow places[^]*\n\nGᵍ: And there were †four† hollow places in it, deep and very smooth: †three† of them were dark and one bright/);
+  assert.match(text("5.6-7"), /^6a\. In those days ye shall make your names an eternal execration [^]*\n7a\. But for the elect there shall be light and grace and peace,\nb\. And they shall inherit the earth\.$/);
+  assert.deepEqual(BOOK_OF_ENOCH_UNITS.find((u) => u.chapter === "6" && u.verse === "6")!.emended, ["Jared"]);
+  // The notes give Charles's judgements as his, and the print's oddities as printed.
+  const notes = (key: string) => file.passages.find((p) => p.key === `gnostic.1en.${key}`)!.notes ?? "";
+  assert.match(notes("3.1"), /not closed in the print/);
+  assert.match(notes("1.9"), /Epistle of Jude/);
+  assert.match(notes("6.6"), /thick type, as his emendation: 'Jared'/);
+  assert.match(notes("22.2"), /side by side/);
+});
+
+test("1 Enoch hangs off the existing Watchers record, whose dates are left as they are, and is dated from Charles's book and from what Wikipedia reports", () => {
+  const work = INVENTORY.find((w) => w.workKey === "gnostic.book-of-enoch")!;
+  assert.ok(work.anchor && "existingSlug" in work.anchor);
+  assert.equal(work.anchor.existingSlug, "watchers-book-of-enoch");
+  const record = GIANTS_HEBREW_EVENTS.find((e) => e.slug === "watchers-book-of-enoch")!;
+  assert.deepEqual(
+    record.claims.map((c) => [c.startYear, c.endYear, c.sourceKey]),
+    [
+      [-299, -199, "1enoch_watchers"],
+      [-199, -149, "qumran_enoch_mss"],
+    ]
+  );
+  assert.deepEqual(
+    (work.anchor.extraClaims ?? []).map((c) => [dateRoleFromWhatIsDated(c.whatIsDated!), c.startYear, c.endYear, c.sourceKey]),
+    [
+      ["composition", -199, -149, "charles-1917-enoch"],
+      ["manuscript", 1400, 1500, "wikipedia-book-of-enoch"],
+      ["translation_publication", 1821, undefined, "wikipedia-book-of-enoch"],
+      ["translation_publication", 1917, undefined, "charles-1917-enoch"],
+    ]
+  );
+  const file = corpusFor("gnostic.book-of-enoch")!;
+  assert.deepEqual(
+    file.passages[0].dates!.map((d) => [d.role, d.startYear, d.endYear, d.sourceKey]),
+    [
+      ["composition", -299, -199, "wikipedia-book-of-enoch"],
+      ["composition", -199, -149, "charles-1917-enoch"],
+      ["earliest_evidence", -199, -149, "wikipedia-book-of-enoch"],
+      ["manuscript", undefined, undefined, "charles-1917-enoch"],
+      ["manuscript", 1400, 1500, "wikipedia-book-of-enoch"],
+      ["translation_publication", 1821, 1821, "wikipedia-book-of-enoch"],
+      ["translation_publication", 1912, 1912, "charles-1917-enoch"],
+      ["translation_publication", 1917, 1917, "charles-1917-enoch"],
+    ]
+  );
+  // Charles's dates for the parts are his, from Oesterley's table, and say so.
+  const partDates = file.passages.filter((p) => p.parentKey === "gnostic.1en.watchers").flatMap((p) => p.dates ?? []);
+  assert.equal(partDates.length, 3);
+  for (const date of partDates) {
+    assert.equal(date.sourceKey, "charles-1917-enoch");
+    assert.match(date.evidence, /^Charles's table of the parts of the book/);
+  }
+  assert.match(partDates[0].originalDateText, /The latest portion, but pre-Christian/);
+  assert.match(partDates[1].originalDateText, /Book of Noah/);
+  assert.match(partDates[2].originalDateText, /The oldest pre-Maccabean portions/);
+});
+
+test("1 Enoch's links are proposed resemblances, and none claims one text knew another", () => {
+  const file = corpusFor("gnostic.book-of-enoch")!;
+  const links = file.links ?? [];
+  const keys = new Set(ALL_CORPORA.flatMap((f) => f.passages.map((p) => p.key)));
+  assert.equal(new Set(links.map((l) => l.key)).size, links.length, "duplicate link key");
+  for (const link of links) {
+    assert.ok(keys.has(link.from) && keys.has(link.to), link.key);
+    assert.equal(link.reviewStatus, "proposed", link.key);
+    assert.match(link.from, /^gnostic\.1en\.\d+\.\d+$/, link.key);
+    assert.ok(["close_conceptual_parallel", "symbolic_similarity", "broad_thematic_resemblance", "speculative_connection"].includes(link.connectionClass), link.key);
+    assert.match(link.transmissionEvidence, /^None shown\./, link.key);
+    assert.doesNotMatch(`${link.similarities} ${link.differences} ${link.transmissionEvidence}`, /\bcop(ied|y)\b/, link.key);
+  }
+  assert.deepEqual(
+    links.map((l) => [l.from, l.to, l.connectionClass]),
+    [
+      ["gnostic.1en.6.6", "gnostic.2en.18.4", "close_conceptual_parallel"],
+      ["gnostic.1en.14.21", "gnostic.ascisa.9.37", "close_conceptual_parallel"],
+      ["gnostic.1en.8.3", "gnostic.ps.20", "close_conceptual_parallel"],
+      ["gnostic.1en.10.2", "gnostic.iren.1.30.10", "broad_thematic_resemblance"],
+      ["gnostic.1en.20.1", "gnostic.origen.6.30", "symbolic_similarity"],
+      ["gnostic.1en.10.2", "greek.tim.22c", "broad_thematic_resemblance"],
+      ["gnostic.1en.12.4", "modern.hall.5.s1", "speculative_connection"],
+      ["gnostic.1en.8.1", "modern.hpb.isis.1.589", "speculative_connection"],
+      ["gnostic.1en.10.2", "modern.donnelly.1882.2.1", "speculative_connection"],
+      ["gnostic.1en.7.2", "modern.scott.1896.11", "speculative_connection"],
+      ["gnostic.1en.2.1", "modern.kyb.1908.11", "broad_thematic_resemblance"],
+      ["gnostic.1en.7.6", "modern.vow.1885.kore.1", "symbolic_similarity"],
+    ]
+  );
+  // Blavatsky's own distinction from the Watchers is reported, not overridden.
+  assert.match(links[7].differences, /not those who saw the daughters of men/);
+});
+
+test("1 Enoch's pictures: the Geʽez and Greek leaves and the two title pages are secure; the showcase manuscript is UNVERIFIED; the Watchers record gets them too", () => {
+  const file = corpusFor("gnostic.book-of-enoch")!;
+  const images = [...(file.images ?? []), ...file.passages.flatMap((p) => p.images ?? [])];
+  const seen = new Map(images.map((i) => [i.key, i]));
+  assert.equal(seen.size, images.length, "duplicate image key");
+  assert.equal(seen.size, 5);
+  for (const image of seen.values()) {
+    assert.match(image.url, /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//, image.key);
+    assert.match(image.sourcePageUrl, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, image.key);
+    assert.equal(image.caption.startsWith("UNVERIFIED —"), image.identificationStatus === "unverified", image.key);
+    if (image.identificationStatus === "unverified") assert.ok(image.whatIsUnverified?.trim(), image.key);
+  }
+  assert.deepEqual(
+    [...seen.values()].filter((i) => i.identificationStatus === "unverified").map((i) => i.key),
+    ["1en-ethiopic-manuscript-showcase"]
+  );
+  assert.match(seen.get("1en-chester-beatty-xii-f13v")!.caption, /not the Book of the Watchers/);
+  assert.match(seen.get("1en-laurence-1838-title-page")!.caption, /this is the 1838 edition, not the first/);
+  const marker = MARKER_PICTURES["watchers-book-of-enoch"];
+  assert.equal(marker.length, 5);
+  assert.equal(marker[0].url, seen.get("1en-bl-or-485-f102r")!.url);
+  assert.deepEqual(
+    marker.filter((p) => p.identificationStatus === "unverified").map((p) => p.url),
+    [seen.get("1en-ethiopic-manuscript-showcase")!.url]
+  );
 });
 
 test("the Turba is imported as its own work from Waite 1896: the Epistle, Dicta 1–72 by his numbering and the Conclusion", () => {

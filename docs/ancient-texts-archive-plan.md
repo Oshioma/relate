@@ -3558,3 +3558,95 @@ There are 4 entries, one per hymn, and none for the work. Each begins "The text 
 - Gardiner (1937), Erman's German (1923), his *Schülerhandschriften* (1925) and Turaev's article were not read.
 - *Records of the Past* was not searched exhaustively for other public-domain hymns to Thoth.
 - Blackman's English is public domain only in the United States until the end of 2026; where copyright lasts the author's life plus seventy years it becomes public domain on 1 January 2027. The layers stay `public_domain_us` until someone changes them.
+
+## 40. Stage 34: The Book of Enoch (1 Enoch), i–xxxvi, the Book of the Watchers, in Charles's English (1917)
+
+A new work, **`gnostic.book-of-enoch`** (prefix `gnostic.1en`), brief item 23, corpus group `gnostic`, tradition class `ancient_late_transmission`, following 2 Enoch (§30, Stage 24) and the Ascension of Isaiah. It is not a Gnostic text, and the book's summary says so. Its marker is the **existing** record `watchers-book-of-enoch` (`giants-hebrew-seed.ts`), as Stage 28 hung Plutarch off an existing record; that record's dates and tests are unchanged, and four claims are added beside them through `extraClaims`.
+
+**Edition, date and licence, checked on the scans.** R. H. Charles, *The Book of Enoch*, with an introduction by W. O. E. Oesterley (London: SPCK; Translations of Early Documents, Series I). The copy read is the tenth impression: "First published in 1917 / Tenth impression, 1962". The editors' note thanks Charles and the Oxford University Press for leave "to reprint here the translation given in their second edition of *The Book of Enoch* (1912)". Charles lived 1855–1931 (the archive.org catalogue records `cu31924067146773` and `bookofenochor1en00char`), so the English is **public domain**; the layers carry `public_domain`. Oesterley's Introduction is cited and briefly quoted, not reproduced.
+
+**What is imported, and what remains.** Only the first of the book's five books: **the Book of the Watchers, chapters i–xxxvi (pp. 31–55), every verse, 248 units.** Remaining, listed in the inventory and the book's notes and not imported: the Parables (xxxvii–lxxi), the Heavenly Luminaries (lxxii–lxxxii), the Dream-Visions (lxxxiii–xc), the Epistle (xci–cv), the Birth of Noah (cvi–cvii) and cviii, pp. 56–154; Oesterley's Introduction; Charles's key to his signs (summarised on each verse). `expectedUnits` is `null` (the whole book's count on Charles's numbering is not established) and `inventoryVerified` is false.
+
+**Presented honestly.**
+- **Composite and pseudepigraphic.** The attribution note gives Charles's dates for the parts (Oesterley's table, p. xiv: xii–xxxvi "The oldest pre-Maccabean portions"; vi–xi "Fragments of 'The Book of Noah'", "Pre-Maccabean at the latest"; i–v "The latest portion, but pre-Christian"; the Dream-Visions 165–161 B.C.; the Luminaries before 110 B.C.; the Parables and xci–civ circa 105–64 B.C.), the disagreements Oesterley reports (Schürer, Beer, Dalman, Burkitt), and the modern summary Wikipedia gives (older sections c. 300–200 BC). The ascription to Enoch is called pseudepigraphic.
+- **Qumran, Geʽez, the Ethiopian canon, Jude.** From Wikipedia ("Book of Enoch", read 2026-12-18), nothing checked at its sources: eleven Aramaic fragments from Qumran Cave 4 (4Q201 and others), the oldest copies of the Watchers dated to 200–150 BC by their handwriting; the book complete only in Geʽez, canonical in the Ethiopian (and Eritrean) Orthodox Tewahedo Church. From Oesterley: the Ethiopic made from the Greek, the Akhmim Greek of i–xxxii. 6, Syncellus, and "i. 9, v. 4, xxvii. 2 are quoted in the Epistle of St. Jude 14, 15".
+- **Charles's signs** (p. xxx) are kept as printed — ⌜ ⌝ (in Gᵍ, not E), ⌜⌜ ⌝⌝ (in E, not Gᵍ), ⟨ ⟩ restored, [ ] interpolations, ( ) supplied, † † corrupt, . . . lost, and his thick-type emendations listed per verse — and every verse's notes call them **his editorial judgements of 1912**.
+- **Milik 1976, Knibb 1978, Nickelsburg 2001** are reference-only editions, each marked known second-hand from Wikipedia, not read.
+
+The inventory gained three sources: `charles-1917-enoch` (the English), `charles-1917-enoch-scans` (the copies), `wikipedia-book-of-enoch`.
+
+Files:
+- `corpus/book-of-enoch.ts`;
+- the generated `corpus/book-of-enoch-text.ts`, made by `scripts/texts/charles-1-enoch.py`, which records the witnesses, the method and every correction by hand;
+- `corpus/book-of-enoch-related-images.ts`;
+- plain words in `corpus/plain/book-of-enoch.ts`;
+- marker pictures for `watchers-book-of-enoch` in `marker-pictures.ts`.
+
+### Source and checking
+
+| Siglum | Witness |
+|---|---|
+| A | `bookofenoch0000unse` (SPCK, tenth impression 1962; Claremont). The copy text; its page images were read for every page |
+| C | `bookofenoch0000rhch_s7m3` (SPCK, catalogued 1925; Hawarden) |
+| D | `bwb_T5-CVM-300` (SPCK/Macmillan, printed 1929) |
+| B | `book-of-enoch_1917` (Global Grey e-book, 2013): a transcription, compared afterwards as a check, not voted |
+
+- **The vote.** A's words aligned with C and D; where both agree against A they are taken (14 words; two wrong ones put back in `FIXES`). Verse numbers are never voted.
+- **`FIXES`**: 176 line-level corrections, each read on A's page images: sign 112, ocr 40, heading 14, column 7, layout 3. The OCR cannot read the half brackets, angle brackets, daggers or thick type.
+- **The check against B**: about 130 differences in some 7,800 words, all looked at; none changed the text.
+- Not reachable: Wikisource (HTTP 429) and sacred-texts (HTTP 403). `bwb_S0-ASY-742` (1935) is lent only.
+
+### Units
+
+- `gnostic.1en.book` (`book`): the Geʽez cited as an absent layer (`gez`), the dates, the pictures, and notes on what is imported and what remains.
+- `gnostic.1en.watchers` (`part`), with Charles's four parts as `section`s: `.1-5`, `.6-11`, `.12-16`, `.17-36`, each carrying Charles's date for it where his table gives one.
+- 36 `chapter`s, `gnostic.1en.1` to `.36`, with summaries and themes.
+- **248 `verse`s**, `gnostic.1en.<chapter>.<verse>`, each with `eng-1917` (`translation`, `public_domain`) and its pages. iii, iv and xxxv (no verse numbers) are one verse each; v. 6–7 (lines rearranged and lettered by Charles) is one unit, key `gnostic.1en.5.6-7`. The 14 verses Charles prints in two columns are given "E: … / Gᵍ: …". Charles's headings stand at the head of the verse that follows them.
+
+### Dates
+
+On the book: composition c. 300–200 BC (Wikipedia, `century`); the earliest portions 200–150 B.C. (Oesterley p. xiii, `decade`); earliest evidence, the Qumran fragments, 200–150 BC (Wikipedia); the Akhmim Greek (found 1886–1887, no year stored); the oldest Geʽez manuscripts, fifteenth century (Wikipedia, after Charles 1906); Laurence's English 1821 (Wikipedia); Charles's translation 1912; the SPCK book 1917. On the parts: Charles's table (i–v before the Christian era; vi–xi and xii–xxxvi pre-Maccabean, stored as ending in 167 BCE, this archive's reading). **The existing record** keeps its own claims (composition −299 to −199; 4Q201 −199 to −149); `extraClaims` add Oesterley's 200–150 B.C., the fifteenth-century Geʽez manuscripts, Laurence 1821 and Charles 1917.
+
+### Links
+
+All 12 are `proposed`, and every one begins "None shown." for transmission.
+
+| From | To | Class |
+|---|---|---|
+| vi. 6 | `gnostic.2en.18.4` (the Grigori at Ermon) | `close_conceptual_parallel` |
+| xiv. 21 | `gnostic.ascisa.9.37` (the glory no angel can see) | `close_conceptual_parallel` |
+| viii. 3 | `gnostic.ps.20` (magic taught by "the angels who transgressed") | `close_conceptual_parallel` |
+| x. 2 | `gnostic.iren.1.30.10` (Sophia saves Noah) | `broad_thematic_resemblance` |
+| xx. 1 | `gnostic.origen.6.30` (seven named powers) | `symbolic_similarity` |
+| x. 2 | `greek.tim.22c` (destructions by water) | `broad_thematic_resemblance` |
+| xii. 4 | `modern.hall.5.s1` (Hermes known as Enoch) | `speculative_connection` |
+| viii. 1 | `modern.hpb.isis.1.589` (Sons of God "not those who saw the daughters of men") | `speculative_connection` |
+| x. 2 | `modern.donnelly.1882.2.1` (deluge legends as Atlantis) | `speculative_connection` |
+| vii. 2 | `modern.scott.1896.11` (the race of giants) | `speculative_connection` |
+| ii. 1 | `modern.kyb.1908.11` (Rhythm) | `broad_thematic_resemblance` |
+| vii. 6 | `modern.vow.1885.kore.1` (the elements complain to God) | `symbolic_similarity` |
+
+### Images
+
+All from Commons file pages (read through their raw wikitext), each looked at before it was added:
+
+| Image | Identification |
+|---|---|
+| British Library Or. 485, f. 102r, the opening of 1 Enoch in Geʽez (16th century), PD-Art; the cover of the marker pictures | `secure` |
+| Chester Beatty Library BP XII, f. 13v, Greek papyrus, 4th century, end of the Epistle of Enoch (cvi), PD | `secure`, related evidence (not the Watchers) |
+| Laurence, *The Book of Enoch the Prophet*, third edition (1838), title page, PD | `secure` (said to be the 1838 edition, not the first of 1821) |
+| Charles, *The Book of Enoch* (SPCK), 1962 impression, title page, PD-scan | `secure` |
+| An open Ethiopic manuscript in a showcase, called in its file name an 18th-century Book of Enoch of the BnF; photo Sailko, CC BY-SA 4.0 | `UNVERIFIED` |
+
+No photograph of the Qumran Enoch fragments was found in the Commons category; the existing record already carries a Cave 4 fragment labelled as not Enoch.
+
+### Plain words
+
+248 entries, one per verse. Each begins "The narrator …" (i. 1–2, vi–xi, xii. 1–2, xiii. 1–2) or "Enoch …" (the rest), reports others' words as reported ("The narrator reports God's words", "Enoch reports Uriel's words"), and ends "This is the text's religious claim, not a fact."
+
+### Not done
+
+- Chapters xxxvii–cviii, as listed above.
+- The Geʽez, Greek and Aramaic were not read, and nothing is marked verified.
+- The modern dates and the facts about Qumran, the Geʽez manuscripts and Laurence are Wikipedia's, not checked at their sources.
+- The existing record dates the Watchers' composition to the third century BCE; Charles (1917) put xii–xxxvi in the pre-Maccabean period and i–v later, so a single third-century date for i–xxxvi simplifies a composite text. The record was left as it is.

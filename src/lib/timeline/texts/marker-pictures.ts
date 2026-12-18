@@ -1378,4 +1378,84 @@ export const MARKER_PICTURES: Record<string, SeedPicture[]> = {
       depictsActualRemains: false,
     },
   ],
+  // Not a marker this library creates: the existing record of the Watchers
+  // (giants-hebrew-seed.ts) that the Book of Enoch hangs off. Install the
+  // library adds those of these it lacks; its own cover (a Qumran Cave 4
+  // fragment, labelled as not Enoch) stays.
+  "watchers-book-of-enoch": [
+    {
+      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/BL_Or_485_f._102r.png/960px-BL_Or_485_f._102r.png",
+      kind: "image",
+      shows: "manuscript",
+      caption:
+        "The opening of the Ethiopic Book of Enoch in a sixteenth-century Geʽez manuscript, British Library Or. 485, folio 102 recto (as the file page says): two columns of black and red script, the folio number 102 in the corner, and a red first line that includes the words 'of Enoch' and 'he blessed', as chapter i. 1 begins. The book survives complete only in Geʽez.",
+      credit: "British Library, Public domain, via Wikimedia Commons",
+      licence: "Public domain (PD-Art), as the file page states",
+      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:BL_Or_485_f._102r.png",
+      institution: "British Library, London",
+      accessionNumber: "Or. 485, f. 102r",
+      identificationStatus: "secure",
+      verifiedIdentity: true,
+      depictsActualRemains: false,
+    },
+    {
+      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Enoch_106.8-18%3B_Melito%27s_Homily_1-4_%28CBL_BP_XII%2C_f.13v%29.jpg/960px-Enoch_106.8-18%3B_Melito%27s_Homily_1-4_%28CBL_BP_XII%2C_f.13v%29.jpg",
+      kind: "image",
+      shows: "manuscript",
+      caption:
+        "A fourth-century Greek papyrus leaf from Egypt (Chester Beatty Library BP XII, f. 13v, as the file page says), with the end of the Epistle of Enoch (1 Enoch cvi), its title ΕΠΙΣΤΟΛΗ ΕΝΩΧ between two flourishes, and the start of Melito's homily. The same book, but its last part, not the Book of the Watchers.",
+      credit: "Chester Beatty Library, Public domain, via Wikimedia Commons",
+      licence: "Public domain (PD-old-100-1923), as the file page states",
+      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Enoch_106.8-18;_Melito's_Homily_1-4_(CBL_BP_XII,_f.13v).jpg",
+      institution: "Chester Beatty Library, Dublin",
+      accessionNumber: "BP XII, f. 13v",
+      identificationStatus: "secure",
+      verifiedIdentity: true,
+      depictsActualRemains: false,
+    },
+    {
+      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/The_book_of_Enoch_the_prophet-_an_apocryphal_production%2C_supposed_for_ages_to_have_been_lost%2C_but_discovered_at_the_close_of_the_last_century_in_Abyssinia_%28IA_b28747859%29.pdf/page5-960px-The_book_of_Enoch_the_prophet-_an_apocryphal_production%2C_supposed_for_ages_to_have_been_lost%2C_but_discovered_at_the_close_of_the_last_century_in_Abyssinia_%28IA_b28747859%29.pdf.jpg",
+      kind: "image",
+      shows: "historical_document",
+      caption:
+        "The title page of Richard Laurence's The Book of Enoch the Prophet, 'now first translated from an Ethiopic MS. in the Bodleian Library', third edition, Oxford, 1838: the first English translation, first published in 1821 (as Wikipedia reports). This is the 1838 edition, from the Wellcome Library's copy.",
+      credit: "Wellcome Library, scanned by the Internet Archive (b28747859), Public domain, via Wikimedia Commons",
+      licence: "Public domain (PD-old-100-expired) and Public Domain Mark, as the file page states",
+      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:The_book_of_Enoch_the_prophet-_an_apocryphal_production,_supposed_for_ages_to_have_been_lost,_but_discovered_at_the_close_of_the_last_century_in_Abyssinia_(IA_b28747859).pdf?page=5",
+      institution: "Wellcome Library (the scanned copy)",
+      accessionNumber: "Internet Archive b28747859",
+      identificationStatus: "secure",
+      verifiedIdentity: true,
+      depictsActualRemains: false,
+    },
+    {
+      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/The_book_of_Enoch._Robert_Charles._1917_%28IA_bookofenoch0000unse%29.pdf/page5-960px-The_book_of_Enoch._Robert_Charles._1917_%28IA_bookofenoch0000unse%29.pdf.jpg",
+      kind: "image",
+      shows: "historical_document",
+      caption:
+        "The title page of R. H. Charles's The Book of Enoch, with Oesterley's introduction (London: SPCK), in its impression of 1962 of the 1917 book: the copy whose page images the archive's text of chapters i–xxxvi was proofread against.",
+      credit: "Claremont School of Theology Library, scanned by the Internet Archive (bookofenoch0000unse), via Wikimedia Commons",
+      licence: "PD-scan, as the file page states",
+      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:The_book_of_Enoch._Robert_Charles._1917_(IA_bookofenoch0000unse).pdf?page=5",
+      institution: "Claremont School of Theology Library (the scanned copy)",
+      accessionNumber: "Internet Archive bookofenoch0000unse",
+      identificationStatus: "secure",
+      verifiedIdentity: true,
+      depictsActualRemains: false,
+    },
+    {
+      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Etiopia%2C_libro_di_enoch_%28in_ge%27ez%29%2C_xviii_secolo_%28bnf%29.jpg/960px-Etiopia%2C_libro_di_enoch_%28in_ge%27ez%29%2C_xviii_secolo_%28bnf%29.jpg",
+      kind: "image",
+      shows: "manuscript",
+      caption:
+        "UNVERIFIED — An open Ethiopic manuscript in a showcase, two columns of Geʽez in black and red. The file name calls it an eighteenth-century Book of Enoch in the Bibliothèque nationale de France; its description says 'Collections of the Louvre Abu Dhabi'. The page was not read and no shelfmark is given, so neither the text nor the holder is verified.",
+      credit: "Sailko (Francesco Bini), CC BY-SA 4.0, via Wikimedia Commons",
+      licence: "CC BY-SA 4.0",
+      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Etiopia,_libro_di_enoch_(in_ge'ez),_xviii_secolo_(bnf).jpg",
+      institution: "Bibliothèque nationale de France, as the file name says (not checked)",
+      identificationStatus: "unverified",
+      verifiedIdentity: false,
+      depictsActualRemains: false,
+    },
+  ],
 };

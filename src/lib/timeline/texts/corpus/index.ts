@@ -45,6 +45,7 @@ import { IRENAEUS_CORPUS } from "./irenaeus";
 import { ORIGEN_CONTRA_CELSUM_CORPUS } from "./origen-contra-celsum";
 import { ASCENSION_OF_ISAIAH_CORPUS } from "./ascension-of-isaiah";
 import { SECRETS_OF_ENOCH_CORPUS } from "./secrets-of-enoch";
+import { BOOK_OF_ENOCH_CORPUS } from "./book-of-enoch";
 import { STOBAEUS_CORPUS } from "./stobaeus";
 import { withPlainWords } from "./plain";
 import { PLAIN_AMENEMOPE } from "./plain/amenemope";
@@ -87,6 +88,7 @@ import { PLAIN_IRENAEUS } from "./plain/irenaeus";
 import { PLAIN_ORIGEN_CONTRA_CELSUM } from "./plain/origen-contra-celsum";
 import { PLAIN_ASCENSION_OF_ISAIAH } from "./plain/ascension-of-isaiah";
 import { PLAIN_SECRETS_OF_ENOCH } from "./plain/secrets-of-enoch";
+import { PLAIN_BOOK_OF_ENOCH } from "./plain/book-of-enoch";
 import { PLAIN_STOBAEUS } from "./plain/stobaeus";
 import { PLAIN_TIMAEUS } from "./plain/timaeus";
 
@@ -133,6 +135,7 @@ export const ALL_CORPORA: TextCorpusFile[] = [
   withPlainWords(ORIGEN_CONTRA_CELSUM_CORPUS, PLAIN_ORIGEN_CONTRA_CELSUM),
   withPlainWords(ASCENSION_OF_ISAIAH_CORPUS, PLAIN_ASCENSION_OF_ISAIAH),
   withPlainWords(SECRETS_OF_ENOCH_CORPUS, PLAIN_SECRETS_OF_ENOCH),
+  withPlainWords(BOOK_OF_ENOCH_CORPUS, PLAIN_BOOK_OF_ENOCH),
 ];
 
 export function corpusFor(workKey: string): TextCorpusFile | undefined {
