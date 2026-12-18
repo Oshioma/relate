@@ -1,6 +1,6 @@
 // THE BOOK OF ENOCH (1 ENOCH, THE ETHIOPIC ENOCH), IN THE ENGLISH OF R. H.
-// CHARLES (LONDON: SPCK, 1917; HIS TRANSLATION OF 1912), CHAPTERS I–XXXVI:
-// THE BOOK OF THE WATCHERS, pp. 31–55.
+// CHARLES (LONDON: SPCK, 1917; HIS TRANSLATION OF 1912), CHAPTERS I–LXXI:
+// THE BOOK OF THE WATCHERS, pp. 31–55, AND THE PARABLES, pp. 56–95.
 //
 // WHAT THIS IS. A Jewish apocalypse in five books, told in the name of the
 // patriarch Enoch, 'the seventh from Adam'; the ascription is pseudepigraphic.
@@ -13,7 +13,13 @@
 // throne (xii–xvi); and his two journeys with the angels through the ends of
 // the earth, the places of punishment, the hollows of the dead, the mountain
 // of God's throne and the tree of life, Jerusalem, and the garden with the
-// tree of wisdom (xvii–xxxvi). It is not a Gnostic text; it stands with 2
+// tree of wisdom (xvii–xxxvi). Its second book, the Parables or
+// Similitudes (xxxvii–lxxi, stage 35), is imported whole too: an opening
+// (xxxvii) and three parables as Charles's headings divide them (xxxviii–xliv,
+// xlv–lvii, lviii–lxxi), on the judgement of the kings and the mighty by the
+// Elect One, the Son of Man, who sits on the throne of glory, with the
+// passages Charles took for fragments of a Book of Noah (liv. 7–lv. 2, lx,
+// lxv–lxix. 25), and Enoch's translation (lxx–lxxi). It is not a Gnostic text; it stands with 2
 // Enoch and the Ascension of Isaiah under the inventory's item 23.
 //
 // HOW IT SURVIVES. Oesterley (Introduction, 1917, p. xviii): 'The Book of
@@ -35,6 +41,10 @@
 // Charles's signs are kept as printed, and are his editorial judgements of
 // 1912, not facts about the ancient text.
 //
+// The Parables are not among the Qumran fragments: Wikipedia reports this
+// (not checked at its sources), and it is said so on the part, as a reported
+// fact, not as a date.
+//
 // DATES. Charles's dates for the parts (as Oesterley reports them, p. xiv) are
 // given on each part, with the modern dates Wikipedia reports beside them;
 // none is endorsed. The existing timeline record of the Watchers is the
@@ -52,6 +62,7 @@ import { BOOK_OF_ENOCH_UNITS, type BookOfEnochUnit } from "./book-of-enoch-text"
 const PREFIX = "gnostic.1en";
 const BOOK = `${PREFIX}.book`;
 const WATCHERS = `${PREFIX}.watchers`;
+const PARABLES = `${PREFIX}.parables`;
 
 const SOURCES = INVENTORY_SOURCES.filter((s) =>
   ["charles-1917-enoch", "charles-1917-enoch-scans", "wikipedia-book-of-enoch"].includes(s.key)
@@ -79,7 +90,7 @@ function roman(n: number): string {
 }
 
 export const CHARLES_1917_EVIDENCE =
-  "R. H. Charles (trans.), The Book of Enoch, with an introduction by W. O. E. Oesterley (London: SPCK, 1917; Translations of Early Documents), the English of chapters i–xxxvi, pp. 31–55; the translation is that of Charles's second edition (Oxford, 1912), reprinted by permission; public domain (Charles died in 1931). Taken from the archive.org OCR of three scans of the SPCK book (bookofenoch0000unse, the tenth impression of 1962; bookofenoch0000rhch_s7m3; bwb_T5-CVM-300, printed 1929), voted word by word; every page was then read against the page images of bookofenoch0000unse, and every correction made by hand (176, of which 112 restore Charles's signs, which the OCR reads as quotation marks or drops) is listed in scripts/texts/charles-1-enoch.py; a transcription of the same translation (Global Grey, 2013) was compared afterwards word by word, and each difference settled on the page images. Charles's signs (key on p. xxx) are kept as printed: ⌜ ⌝ words found in the Akhmim Greek (Gᵍ) but not in the Ethiopic (E); ⌜⌜ ⌝⌝ words found in E but not in Gᵍ (or Syncellus's Greek, Gˢ); ⟨ ⟩ restorations; [ ] interpolations; ( ) words supplied; † † corruptions; . . . words lost. The words he sets in thick type, his emendations, are named in the notes. These are Charles's editorial judgements of 1912. His key and Oesterley's Introduction are not imported.";
+  "R. H. Charles (trans.), The Book of Enoch, with an introduction by W. O. E. Oesterley (London: SPCK, 1917; Translations of Early Documents), the English of chapters i–lxxi, pp. 31–95 (the Book of the Watchers, i–xxxvi, and the Parables, xxxvii–lxxi); the translation is that of Charles's second edition (Oxford, 1912), reprinted by permission; public domain (Charles died in 1931). Taken from the archive.org OCR of three scans of the SPCK book (bookofenoch0000unse, the tenth impression of 1962; bookofenoch0000rhch_s7m3; bwb_T5-CVM-300, printed 1929), voted word by word; every page was then read against the page images of bookofenoch0000unse, and every correction made by hand (176 in i–xxxvi, of which 112 restore Charles's signs, which the OCR reads as quotation marks or drops; 229 in xxxvii–lxxi, of which 49 restore signs and 123 mend OCR errors, among them whole lines the OCR lost) is listed in scripts/texts/charles-1-enoch.py; for i–xxxvi a transcription of the same translation (Global Grey, 2013) was compared afterwards word by word, and each difference settled on the page images. Charles's signs (key on p. xxx) are kept as printed: ⌜ ⌝ words found in the Akhmim Greek (Gᵍ) but not in the Ethiopic (E); ⌜⌜ ⌝⌝ words found in E but not in Gᵍ (or Syncellus's Greek, Gˢ); ⟨ ⟩ restorations; [ ] interpolations; ( ) words supplied; † † corruptions; . . . words lost. The words he sets in thick type, his emendations, are named in the notes. These are Charles's editorial judgements of 1912. His key and Oesterley's Introduction are not imported.";
 
 function pages(first: string, last: string): string {
   return first === last ? `p. ${first}` : `pp. ${first}–${last}`;
@@ -227,6 +238,32 @@ const CHARLES_1917: CorpusPassageDate = {
   sourceKey: "charles-1917-enoch",
 };
 
+const PARABLES_CHARLES: CorpusPassageDate = {
+  key: "composition-parables-charles",
+  role: "composition",
+  startYear: -104,
+  endYear: -63,
+  datePrecision: "decade",
+  isApproximate: true,
+  originalDateText: "xxxvii.–lxxi. 'The Parables,' or 'Similitudes.' circa 105-64 B.C. (Charles's table, as Oesterley prints it, Introduction, 1917, p. xiv)",
+  evidence:
+    "Charles's date, which he held 'approximately correct'; stored as 105–64 BCE (years −104 to −63), approximate. Oesterley reports dissent at once (pp. xiv–xv): Schürer assigned the Parables 'to a time not earlier than Herod the Great'; Dalman 'maintains that it cannot be proved' that they are 'the product of the pre-Christian period', though he recognised their Jewish character; Burkitt regarded the writer as 'almost contemporary' with Posidonius (135-51 B.C.). A claim about the date of writing, not a fact; the date of the Parables is disputed.",
+  sourceKey: "charles-1917-enoch",
+};
+
+const PARABLES_MODERN: CorpusPassageDate = {
+  key: "composition-parables-modern",
+  role: "composition",
+  startYear: -99,
+  endYear: -99,
+  datePrecision: "century",
+  isApproximate: true,
+  originalDateText: "'the latest part (Book of Parables) is probably from c. 100 BC' (Wikipedia, 'Book of Enoch')",
+  evidence:
+    "A modern summary, reported second-hand; its sources were not read, and 'probably' is its own word. Stored as about 100 BCE (year −99), approximate to the century. Neither this nor Charles's date is endorsed.",
+  sourceKey: "wikipedia-book-of-enoch",
+};
+
 function charlesPart(key: string, text: string, evidence: string, endYear?: number): CorpusPassageDate {
   return {
     key,
@@ -245,6 +282,16 @@ function charlesPart(key: string, text: string, evidence: string, endYear?: numb
 // ---------------------------------------------------------------------------
 
 type Part = { key: string; label: string; chapters: [number, number]; summary: string; notes?: string; dates: CorpusPassageDate[] };
+
+/** A passage Charles marks as a fragment of a Book of Noah: a section with no verses under it (its verses stand under their chapters), placed before the chapter it begins in. */
+type NoahFragment = { key: string; parentKey: string; label: string; startChapter: number; range: string; summary: string; notes: string; dates: CorpusPassageDate[] };
+
+const NOAH_DATE: CorpusPassageDate = charlesPart(
+  "composition-noah-charles",
+  "vi.–xi., liv. 7–lv. 2, lx., lxv.–lxix. 25, cvi.–cvii.: 'Fragments of \"The Book of Noah.\"', 'Pre-Maccabean at the latest' (Charles's table, p. xiv)",
+  "Charles held these passages fragments of an older Book of Noah; the end is stored at 167 BCE (year −166), the start of the Maccabean revolt, this archive's reading of 'pre-Maccabean', not Charles's figure. That they come from a Book of Noah is his source analysis, a claim.",
+  -166
+);
 
 const PARTS: Part[] = [
   {
@@ -305,6 +352,77 @@ const PARTS: Part[] = [
     notes:
       "Charles's heading is printed 'XVII–XXXVII. Enoch's Journeys through the Earth and Sheol', although the Book of the Watchers ends at xxxvi and xxxvii opens the Parables; it is kept as printed on xvii. 1. His sub-headings stand before the chapters they head.",
     dates: [],
+  },
+];
+
+const PARABLE_PARTS: Part[] = [
+  {
+    key: `${PARABLES}.37`,
+    label: "xxxvii. The opening of the Parables",
+    chapters: [37, 37],
+    summary: "The title of the second vision, the vision of wisdom, with Enoch's descent from Adam, and Enoch's announcement of three parables.",
+    notes: "Charles prints no heading of his own for xxxvii: it stands under the book's heading 'THE PARABLES. XXXVII–LXXI.' and before the heading of the first parable.",
+    dates: [],
+  },
+  {
+    key: `${PARABLES}.38-44`,
+    label: "xxxviii–xliv. The First Parable",
+    chapters: [38, 44],
+    summary:
+      "The coming judgement of the sinners and of the kings and the mighty; Enoch carried to the end of the heavens, to the dwellings of the righteous and the Elect One; the four presences, Michael, Raphael, Gabriel and Phanuel; the secrets of the heavens, the luminaries and the lightnings; and a poem on Wisdom.",
+    notes: "Charles's heading, as printed. Oesterley (Introduction, pp. xxi–xxii) notes that here 'occurs the first mention of the \"Elect One\"', that 'Lord of Spirits' is 'the usual title given to God in this book', and that the fragment on Wisdom (xlii) 'is clearly out of place'.",
+    dates: [],
+  },
+  {
+    key: `${PARABLES}.45-57`,
+    label: "xlv–lvii. The Second Parable",
+    chapters: [45, 57],
+    summary:
+      "The lot of those who deny the Lord of Spirits: the Elect One on the throne of glory; the Head of Days and the Son of Man; the prayer of the righteous; the fountain of righteousness; the resurrection; the metal mountains and the valleys of judgement; a Noachic fragment on the flood; the last struggle of the heathen powers and the return from the dispersion.",
+    notes: "Charles's heading, as printed. Oesterley (p. xxii) singles out the Elect One's sitting as judge (xlv. 3) and the title 'Son of Man' (xlvi. 2), and holds that lvi. 5–8 and lvii 'do not appear to be in their original place'.",
+    dates: [],
+  },
+  {
+    key: `${PARABLES}.58-71`,
+    label: "lviii–lxxi. The Third Parable",
+    chapters: [58, 71],
+    summary:
+      "The blessedness of the saints; the lights and the thunder; a Book of Noah fragment (lx); the measuring of Paradise and the judgement by the Elect One; the judgement of the kings and the mighty before the Son of Man; Noah's vision of the flood and the fallen angels' punishment (lxv–lxix. 25); the close of the third parable; and Enoch's translation and his two earlier visions (lxx–lxxi).",
+    notes: "Charles's heading, as printed; he heads lxix. 26–29 'Close of the Third Parable.', and lxx–lxxi follow under their own headings. Oesterley (p. xxii) says this parable 'has clearly suffered largely from the intrusion of alien matter, and is probably incomplete'.",
+    dates: [],
+  },
+];
+
+const NOAH_FRAGMENTS: NoahFragment[] = [
+  {
+    key: `${PARABLES}.noah-54-7`,
+    parentKey: `${PARABLES}.45-57`,
+    label: "liv. 7–lv. 2. Noachic Fragment on the first World Judgement",
+    startChapter: 54,
+    range: "liv. 7–lv. 2",
+    summary: "The punishment of the flood: the waters above the heavens (masculine) and beneath the earth (feminine) join to destroy all who dwell on the earth; the Head of Days repents and swears to set a sign in the heaven.",
+    notes: "Charles's heading, printed before liv. 7, inside chapter liv. The verses stand under chapters liv and lv; this entry only marks the fragment as Charles divides it. That it comes from a Book of Noah is Charles's source analysis.",
+    dates: [NOAH_DATE],
+  },
+  {
+    key: `${PARABLES}.noah-60`,
+    parentKey: `${PARABLES}.58-71`,
+    label: "lx. Book of Noah—a Fragment",
+    startChapter: 60,
+    range: "lx",
+    summary: "A vision dated in the five hundredth year: the quaking of heaven, Michael's words on the day of judgement, Leviathan and Behemoth, and the spirits of the elements.",
+    notes: "Charles's heading, printed before lx. 1, with the sub-heading 'Quaking of the Heaven: Behemoth and Leviathan: the Elements.' The verses stand under chapter lx. In lx. 1 Charles sets daggers round 'Enoch' (the vision is dated 'in the life of †Enoch†'), and in lx. 8 the speaker calls the one taken up, 'the seventh from Adam', 'my grandfather'. That the chapter comes from a Book of Noah is Charles's source analysis.",
+    dates: [NOAH_DATE],
+  },
+  {
+    key: `${PARABLES}.noah-65-69`,
+    parentKey: `${PARABLES}.58-71`,
+    label: "lxv–lxix. 25. Fragments of 'The Book of Noah' (Charles's table; no heading in the text)",
+    startChapter: 65,
+    range: "lxv–lxix. 25",
+    summary: "Noah cries to Enoch as the earth sinks, and is told of the doom of those who learned the angels' secrets and of his own preservation; God's promise of the ark; the angels' burning valley; Michael and Raphael on the judgement; the names of the fallen angels and the secret oath.",
+    notes: "Charles prints no heading marking these chapters as a Noah fragment; his table of the parts (Oesterley, p. xiv) lists 'lxv.–lxix. 25' among the 'Fragments of \"The Book of Noah.\"'. In the text Noah speaks in the first person from lxv. 3 to lxviii. The verses stand under chapters lxv–lxix.",
+    dates: [NOAH_DATE],
   },
 ];
 
@@ -374,6 +492,59 @@ const CHAPTER_META: Record<string, ChapterMeta> = {
   "34": { summary: "In the north, three portals of heaven from which the north winds blow, one for good and two with violence." },
   "35": { summary: "In the west, three portals like those in the east." },
   "36": { summary: "In the south, three portals for dew, rain and wind; in the east, three portals with small portals above for the stars; Enoch blesses the Lord of Glory for his works." },
+  "37": { summary: "The opening of the Parables: the second vision, the vision of wisdom, of Enoch son of Jared, whose descent is traced to Adam; he declares words of the Holy One such as were never given before, and says three parables were imparted to him." },
+  "38": { summary: "The first parable begins: when the congregation of the righteous and the Righteous One appear and sinners are judged, those who possess the earth will lose their power and the kings and the mighty will perish." },
+  "39": {
+    summary: "A bracketed passage on holy children descending from heaven and on Enoch's books of zeal and wrath; then a whirlwind carries Enoch to the end of the heavens, where he sees the dwellings of the righteous with the angels, the Elect One under the wings of the Lord of Spirits, and those who sleep not singing 'Holy, holy, holy'.",
+    themes: [["ascension", "A whirlwind carries Enoch to the end of the heavens."]],
+  },
+  "40": { summary: "Countless thousands before the Lord of Spirits, and four presences on his four sides, whose voices bless, intercede and drive off the Satans; the angel of peace names them Michael, Raphael, Gabriel and Phanuel.", themes: [["seven-cosmic-rulers", "Four named archangels, each with his charge."]] },
+  "41": {
+    summary: "The secrets of the heavens: the weighing of men's actions, the mansions of the elect, and (under a heading of Charles's) the chambers of the winds, hail and mist, and the courses of the sun and moon, which keep faith with each other by an oath.",
+    themes: [["sun-and-moon", "The chambers and courses of the sun and moon, bound by an oath."], ["cosmic-law", "The luminaries never leave their appointed orbits."]],
+  },
+  "42": { summary: "A short poem on Wisdom, who found no dwelling among men and returned to heaven, and on Unrighteousness, who found a welcome among them.", themes: [["divine-knowledge", "Wisdom finds no place among men and returns to heaven."]] },
+  "43": { summary: "Lightnings and stars called by name and weighed in a righteous balance; the angel explains that they stand for the names of the holy who dwell on the earth.", themes: [["sun-and-moon", "The stars weighed by their light and called by name."]] },
+  "44": { summary: "Some stars rise, become lightnings, and cannot part with their new form." },
+  "45": { summary: "The second parable, on those who deny the Lord of Spirits: God's Elect One will sit on the throne of glory, and God will transform heaven and earth for the elect and destroy the sinners.", themes: [["transformation", "God will transform the heaven and the earth."]] },
+  "46": { summary: "Enoch sees one with a head of days, white like wool, and with him one whose face is like a man's; the angel explains that this is the Son of Man, chosen by the Lord of Spirits, who will put down the kings and the mighty." },
+  "47": { summary: "The prayer and blood of the righteous rise before the Lord of Spirits; the holy ones intercede; the Head of Days sits on his throne and the books of the living are opened." },
+  "48": { summary: "The inexhaustible fountain of righteousness and the fountains of wisdom; the Son of Man named before the sun and stars were made, hidden before the creation, a staff to the righteous and light of the Gentiles; the kings will burn like straw before the elect.", themes: [["time-and-eternity", "The Son of Man named before the sun and stars were created."]] },
+  "49": { summary: "Wisdom is poured out like water before the Elect One, in whom dwell the spirits of wisdom, insight, understanding and might; he will judge secret things." },
+  "50": { summary: "A change for the holy and elect on the day of affliction; the others will see it and may repent and be saved by his name, but the unrepentant will perish." },
+  "51": { summary: "The earth, Sheol and hell give back what they hold; the Elect One arises, chooses the righteous and sits on God's throne, and the mountains leap and the earth rejoices.", themes: [["death-and-rebirth", "The earth and Sheol give back the dead."]] },
+  "52": { summary: "Carried west in a whirlwind, Enoch sees six mountains of iron, copper, silver, gold, soft metal and lead, which will melt like wax before the Elect One; no metal will avail in that day." },
+  "53": { summary: "A deep valley with open mouths, to which all bring gifts; the angels of punishment prepare the instruments of Satan for the kings and the mighty; the house of the Righteous and Elect One's congregation will appear." },
+  "54": {
+    summary: "A valley of burning fire into which the kings are cast, and chains prepared for the hosts of Azâzêl, whom the four archangels will cast into the furnace; then (a passage Charles heads a Noachic fragment) the waters above and below will join and destroy all who dwell on the earth.",
+    themes: [["underworld", "The burning valley and the abyss of condemnation."]],
+  },
+  "55": { summary: "The Head of Days repents of the flood and swears to set a sign in the heaven as a pledge; then God's words on the judgement of Azâzêl and his hosts by the Elect One." },
+  "56": { summary: "The angels of punishment go with scourges and chains; then (under a heading of Charles's) the angels stir up the Parthians and Medes against the land of the elect, who fall upon each other, and Sheol swallows the sinners." },
+  "57": { summary: "A host of wagons comes on the winds from east and west, shaking the pillars of the earth; all fall down and worship. The end of the second parable." },
+  "58": { summary: "The third parable begins: the blessedness of the righteous and elect in the light of the sun and of eternal life, a light that never ends." },
+  "59": { summary: "A chapter Charles brackets as an interpolation: the secrets of the lightnings and the thunder, which strike for a blessing or a curse." },
+  "60": {
+    summary: "Charles's 'Book of Noah—a Fragment': dated in the five hundredth year, a quaking of heaven, the speaker's fear, Michael's words on the day of judgement; the monsters Leviathan and Behemoth parted on one day; the spirits and angels of the thunder, sea, frost, hail, snow, mist, dew and rain.",
+    themes: [["cosmic-law", "Each wind, frost, mist and rain has its chamber, its spirit and its angel."]],
+  },
+  "61": { summary: "Angels go with cords to measure the places of the righteous; the Lord of Spirits sets the Elect One on the throne of glory to judge the holy in heaven, and all the hosts, Cherubin, Seraphin and Ophannin, bless him with one voice." },
+  "62": { summary: "The kings and the mighty see the Son of Man, hidden from the beginning, on the throne of his glory; pain seizes them like a woman in travail; they beg for mercy and are handed to the angels of punishment, while the righteous eat with the Son of Man for ever, clothed in garments of glory." },
+  "63": { summary: "The kings and the mighty beg for respite to confess, praise the Lord of kings, and lament that they trusted in their kingdom and find no rest; they are driven from the Son of Man's presence." },
+  "64": { summary: "Enoch sees the angels who descended to the earth and revealed what was hidden, in their place of punishment." },
+  "65": { summary: "Noah sees the earth sinking and cries three times to his grandfather Enoch, who tells him that the dwellers on earth are doomed for learning the angels' secrets and sorceries, but that Noah is pure and his seed will be a fountain of the righteous.", themes: [["magic-and-sacred-words", "Sorcery and witchcraft among the secrets that doom the earth."]] },
+  "66": { summary: "The angels of the waters beneath the earth are commanded to hold them in check." },
+  "67": { summary: "God promises Noah that the ark, a wooden building made by angels, will preserve the seed of life; the fallen angels are imprisoned in a burning valley in the west whose waters will heal the kings' bodies and punish their spirits, and then turn to fire." },
+  "68": { summary: "Enoch gives Noah the secrets of the book and of the Parables; Michael and Raphael tremble at the severity of the judgement on the angels." },
+  "69": {
+    summary: "The names of the fallen angels and their chiefs (in part bracketed by Charles), and what each taught: weapons, the bitter and sweet, writing with ink and paper, the smitings of demons; the secret oath Akâe in Michael's hand, by which heaven, earth, sea, sun, moon and stars keep their course; then the close of the third parable, with the Son of Man on the throne of his glory.",
+    themes: [["magic-and-sacred-words", "The hidden name and the oath by which creation holds firm."], ["divine-knowledge", "Forbidden knowledge taught by named angels, writing among it."]],
+  },
+  "70": { summary: "Enoch's name is raised aloft in his lifetime on the chariots of the spirit; he is set between the north and the west and sees the first fathers and the righteous.", themes: [["ascension", "Enoch is raised aloft on the chariots of the spirit."]] },
+  "71": {
+    summary: "Enoch's spirit ascends to the heavens and the heaven of heavens, a house of crystals and living fire guarded by Seraphin, Cherubin and Ophannin; before the Head of Days his spirit is transfigured; after a passage Charles holds lost, the angel tells him of the Son of Man born unto righteousness.",
+    themes: [["ascension", "Enoch's spirit is carried up into the heaven of heavens."], ["transformation", "'My spirit was transfigured' before the Head of Days."]],
+  },
 };
 
 /** What Charles's signs mean, said once for each verse that has them. */
@@ -385,7 +556,7 @@ function signNotes(unit: BookOfEnochUnit): string | undefined {
   if (/⟨/.test(text)) notes.push("⟨ ⟩ enclose words Charles restores");
   if (/\[/.test(text)) notes.push("[ ] enclose words Charles holds to be an interpolation");
   if (/\(/.test(text)) notes.push("( ) enclose words supplied in translation");
-  if (/†/.test(text)) notes.push("† † enclose words Charles holds corrupt");
+  if (/†/.test(text)) notes.push((text.match(/†/g) ?? []).length % 2 ? "† marks the word after it as corrupt in Charles's judgement (his key, p. xxx, gives the sign in pairs, † †)" : "† † enclose words Charles holds corrupt");
   if (/\. \. \./.test(text)) notes.push(". . . marks words lost");
   if (unit.emended?.length) notes.push(`Charles sets in thick type, as his emendation: ${unit.emended.map((w) => `'${w}'`).join(", ")}`);
   if (unit.parallel) notes.push("Charles prints the Ethiopic (E) and the Akhmim Greek (Gᵍ) side by side here, and both are given");
@@ -422,6 +593,48 @@ const VERSE_NOTES: Record<string, string> = {
   "32.6": "'thy father old (in years) and thy aged mother' are Adam and Eve, by the story of Genesis iii.",
   "35.1": "Chapter xxxv is printed without a verse number and is one verse here.",
   "36.4": "The last verse of the Book of the Watchers; the Parables begin at xxxvii.",
+  "37.1": "Before this verse Charles prints the heading 'THE PARABLES. XXXVII–LXXI.' The verse is in the third person ('which Enoch ... saw'); from verse 2 Enoch speaks in the first.",
+  "38.1": "Before this verse Charles prints two headings: 'XXXVIII–XLIV. The First Parable.' and 'XXXVIII. The Coming Judgement of the Wicked.' The verse opens with the words 'The first Parable.', as printed.",
+  "39.1": "The bracket that opens before this verse's first word closes after 'expulsion' in verse 2: Charles holds verses 1–2a an interpolation. Here he sets single daggers before three words ('†shall', '†will', '†will'), as printed.",
+  "39.2": "Enoch is named in the third person inside the bracketed passage that began in verse 1, as printed.",
+  "39.6-7": "Charles rearranges the lines of verses 6 and 7 and labels them, in the order printed, 6a, 7a, 6b, 7b; they are one unit here, with his labels kept.",
+  "40.1": "Before this verse Charles prints the heading 'XL. XLI. 2. The Four Archangels.'",
+  "41.3": "Before this verse, inside chapter xli, Charles prints the heading 'XLI. 3–9. Astronomical Secrets.'",
+  "42.2": "'Wisdom returned to her place.' is printed with a full stop before 'And took her seat', as printed.",
+  "43.4": "'(lit. ‘their parable’)' is Charles's own note in the text, kept as printed.",
+  "45.1": "Before this verse Charles prints two headings: 'XLV–LVII. The Second Parable.' and 'The Lot of the Apostates: the New Heaven and the New Earth.'",
+  "46.1": "Oesterley (Introduction, p. xxii) singles out the title 'Son of Man', first used in xlvi. 2.",
+  "51.1": "The verse's last line is printed with the label '5a.': Charles moves it here from verse 5, whose other lines (5b–d) stand in their place; it is kept where he prints it. Oesterley quotes the first three lines (p. xxii) as 'a notable passage' on the resurrection.",
+  "51.5": "Charles labels the lines 5b, c, d; line 5a is printed at the end of verse 1.",
+  "52.1": "Before this verse Charles prints the heading 'LII. The Seven Metal Mountains and the Elect One.', with a reference mark after 'Seven', and the 1917 editors add a footnote at the foot of p. 69: '[Only six are mentioned; see Charles’ note in his large edition.—EDD.]' The mark and the footnote are taken out of the text and quoted here; the chapter names six mountains, as printed.",
+  "52.6": "The verse's first line ends 'which thine eyes have' and its second line begins 'seen, The mountain of iron', as printed.",
+  "53.1": "Before this verse Charles prints the heading 'LIII. LIV. 6. The Valley of Judgement: the Angels of Punishment: the Communities of the Elect One.'",
+  "54.7": "Before this verse, inside chapter liv, Charles prints the heading 'LIV. 7–LV. 2. Noachic Fragment on the first World Judgement.' He held liv. 7–lv. 2 a fragment of a Book of Noah (see the entry for the fragment under the Second Parable).",
+  "55.3": "Before this verse, inside chapter lv, Charles prints the heading 'LV. 3–LVI. 4. Final Judgement of Azâzêl, the Watchers and their children.'",
+  "56.5": "Before this verse, inside chapter lvi, Charles prints the heading 'LVI. 5–8. Last struggle of heathen Powers against Israel.' The verse number is misprinted '.5' and is read as 5. Oesterley (p. xxii) holds lvi. 5–8 out of its original place.",
+  "57.3": "The verse ends 'And this is the end of the second Parable.', as printed.",
+  "58.1": "Before this verse Charles prints two headings: 'LVIII–LXXI. The Third Parable.' and 'LVIII. The Blessedness of the Saints.'",
+  "58.6": "'(lit. ‘number’)' is Charles's own note in the text, kept as printed.",
+  "59.1": "The whole chapter is printed in square brackets, from 'In those days' (verse 1) to 'for satisfying.' (verse 3): Charles holds it an interpolation. '(lit. ‘their judgement’)' is his own note in the text.",
+  "60.1": "Before this verse Charles prints the headings 'LX. Book of Noah—a Fragment.' and 'Quaking of the Heaven: Behemoth and Leviathan: the Elements.' He held the chapter a fragment of a Book of Noah. The daggers round 'Enoch' are printed so: the vision is dated in his life, while in verse 8 the speaker calls the one taken up, 'the seventh from Adam', his grandfather.",
+  "60.6": "Charles prints verse 25 directly after this verse, as its continuation; it stands here in his order, between verses 6 and 7.",
+  "60.25": "Printed by Charles after verse 6 and before verse 7, not after verse 24; kept in his order.",
+  "60.21": "The verse breaks off with '. . . .', as printed.",
+  "60.24": "The verse breaks off with 'shall feed. . . .', as printed; it is the last verse of the chapter (verse 25 is printed after verse 6).",
+  "61.10": "Cherubin, Seraphin and Ophannin, as printed.",
+  "65.1": "Before this verse Charles prints the heading 'LXV. Enoch foretells to Noah the Deluge and his own Preservation.' His table (Oesterley, p. xiv) counts lxv–lxix. 25 among the fragments of 'The Book of Noah'; there is no heading saying so. From verse 3 Noah speaks in the first person.",
+  "68.1": "Noah names 'the book of the Parables', as printed.",
+  "69.2": "The bracket that opens after 'those angels' closes after 'tens' in verse 3: Charles holds the list of names an interpolation. He sets six of the names in daggers. The list repeats, in other forms, the names of vi. 7.",
+  "69.16": "The '. . .' after 'this oath' marks words lost, as printed.",
+  "69.22": "The bracket that opens before this verse closes after verse 24: Charles holds verses 22–24 an interpolation. The bracket stood before the printed verse number ('[22.'); the number is taken out and the bracket kept.",
+  "69.26": "Before this verse, inside chapter lxix, Charles prints the heading 'Close of the Third Parable.' The verse continues the poem of verses 16–25, as printed.",
+  "69.29": "The verse ends with the line 'This is the third Parable of Enoch.', as printed.",
+  "70.1": "Before this verse Charles prints the heading 'LXX. The final Translation of Enoch.' Verses 1–2 speak of Enoch in the third person; from verse 3 he speaks in the first.",
+  "71.1": "Before this verse Charles prints the heading 'LXXI. Two earlier Visions of Enoch.'",
+  "71.11": "The '. . .' before 'with the spirit of power' marks words lost, as printed.",
+  "71.13": "After this verse Charles prints, in smaller type and in square brackets, his own note: '[Lost passage wherein the Son of Man was described as accompanying the Head of Days, and Enoch asked one of the angels (as in 46³) concerning the Son of Man as to who he was.]' It is kept at the end of this verse as a line of its own. It is Charles's reconstruction, not part of the ancient text.",
+  "71.14": "'(i. e. the angel)' is Charles's own explanation in the text. The verse's words 'This is the Son of Man' echo the angel's answer in xlvi. 3 ('This is the Son of Man who hath righteousness').",
+  "71.17": "The last verse of the Parables; the Book of the Heavenly Luminaries begins at lxxii.",
 };
 
 const ALSO_NOTED = new Set(Object.keys(VERSE_NOTES));
@@ -430,7 +643,7 @@ function versePassage(unit: BookOfEnochUnit): CorpusPassage {
   const key = verseKey(unit);
   const id = verseId(unit);
   const content = unit.heading ? `${unit.heading}\n\n${unit.text}` : unit.text;
-  const headingNote = unit.heading && !ALSO_NOTED.has(id) ? "The italic lines at the head are Charles's heading, printed before this chapter." : undefined;
+  const headingNote = unit.heading && !ALSO_NOTED.has(id) ? `The italic lines at the head are Charles's heading, printed before this ${unit.verse === "1" ? "chapter" : "verse"}.` : undefined;
   const notes = [VERSE_NOTES[id], headingNote, signNotes(unit)].filter(Boolean).join(" ");
   return {
     key,
@@ -449,49 +662,17 @@ function versePassage(unit: BookOfEnochUnit): CorpusPassage {
 const CHAPTERS = [...new Set(BOOK_OF_ENOCH_UNITS.map((u) => u.chapter))];
 
 function partFor(chapter: number): Part {
-  return PARTS.find((p) => chapter >= p.chapters[0] && chapter <= p.chapters[1])!;
+  return [...PARTS, ...PARABLE_PARTS].find((p) => chapter >= p.chapters[0] && chapter <= p.chapters[1])!;
 }
 
-function buildPassages(): CorpusPassage[] {
-  const passages: CorpusPassage[] = [
-    {
-      key: BOOK,
-      divisionKind: "book",
-      label: "The Book of Enoch (1 Enoch)",
-      reference: "R. H. Charles, The Book of Enoch, with an introduction by W. O. E. Oesterley (London: SPCK, 1917), chapters i–cviii, pp. 31–154",
-      sourceKey: "charles-1917-enoch",
-      summary:
-        "1 Enoch, the 'Ethiopic Enoch': a composite Jewish apocalypse by several unknown authors, written in Aramaic or Hebrew between about the third century BCE and the turn of the era, in five books told in the name of the patriarch Enoch (a pseudepigraphic ascription). Aramaic fragments of it were found at Qumran; it survives complete only in Geʽez, from Greek, and is canonical in the Ethiopian Orthodox Tewahedo Church. The Epistle of Jude quotes it by name. It is not a Gnostic text.",
-      notes:
-        "Imported: the first book, the Book of the Watchers, chapters i–xxxvi whole (248 units), in Charles's English of 1912 as reprinted in 1917, with his signs and headings. Remaining, listed and not imported: the Parables (xxxvii–lxxi), the Book of the Heavenly Luminaries (lxxii–lxxxii), the Dream-Visions (lxxxiii–xc), the Epistle of Enoch (xci–cv), the Birth of Noah (cvi–cvii) and chapter cviii. Listed, not imported: Oesterley's Introduction (pp. vii–xxix, cited for the dates and the versions), Charles's key to his signs (p. xxx, summarised on each verse), and the book's few short notes. The Geʽez, Greek and Aramaic were not read; Milik's edition of the Aramaic (1976), Knibb's of the Geʽez (1978) and Nickelsburg's commentary (2001) are known only from Wikipedia.",
-      verificationStatus: "unverified",
-      layers: [GEEZ],
-      dates: [COMPOSITION_MODERN, COMPOSITION_CHARLES_EARLIEST, EARLIEST_QUMRAN, GREEK_AKHMIM, GEEZ_MANUSCRIPTS, LAURENCE_1821, CHARLES_1912, CHARLES_1917],
-      images: imagesFor(BOOK_OF_ENOCH_IMAGES, BOOK),
-    },
-    {
-      key: WATCHERS,
-      parentKey: BOOK,
-      divisionKind: "part",
-      label: "The Book of the Watchers (i–xxxvi)",
-      reference: "1 Enoch i–xxxvi; Charles, The Book of Enoch (London: SPCK, 1917), pp. 31–55",
-      sourceKey: "charles-1917-enoch",
-      summary:
-        "The first book of 1 Enoch: Enoch's parable of the judgement, the fall of the two hundred Watchers and the birth of the giants, God's sentence on them through the archangels, Enoch's mission to the Watchers and his vision of God's throne, and his journeys with the angels to the ends of the earth.",
-      notes:
-        "The name 'Book of the Watchers' is the modern one; Charles's headings divide the chapters into four parts, which are kept. Oesterley (1917, p. xviii, note) reports that the Greek of i–xxxii. 6 was found at Akhmim in 1886–1887; Charles thought vi–xxxvi were written in Aramaic, the rest of the book in Hebrew.",
-      verificationStatus: "unverified",
-      layers: [],
-      images: imagesFor(BOOK_OF_ENOCH_IMAGES, WATCHERS),
-    },
-  ];
-  for (const part of PARTS) {
+function pushParts(passages: CorpusPassage[], parts: Part[], parentKey: string): void {
+  for (const part of parts) {
     passages.push({
       key: part.key,
-      parentKey: WATCHERS,
+      parentKey,
       divisionKind: "section",
       label: part.label,
-      reference: `1 Enoch ${roman(part.chapters[0])}–${roman(part.chapters[1])}, as Charles's heading divides the book (SPCK, 1917)`,
+      reference: `1 Enoch ${part.chapters[0] === part.chapters[1] ? roman(part.chapters[0]) : `${roman(part.chapters[0])}–${roman(part.chapters[1])}`}, as Charles's heading divides the book (SPCK, 1917)`,
       sourceKey: "charles-1917-enoch",
       summary: part.summary,
       notes: part.notes,
@@ -500,6 +681,21 @@ function buildPassages(): CorpusPassage[] {
       dates: part.dates.length ? part.dates : undefined,
     });
     for (const chapter of CHAPTERS.filter((c) => partFor(Number(c)) === part)) {
+      for (const fragment of NOAH_FRAGMENTS.filter((f) => f.parentKey === part.key && f.startChapter === Number(chapter))) {
+        passages.push({
+          key: fragment.key,
+          parentKey: part.key,
+          divisionKind: "section",
+          label: fragment.label,
+          reference: `1 Enoch ${fragment.range}, as Charles marks it a fragment of a Book of Noah (SPCK, 1917)`,
+          sourceKey: "charles-1917-enoch",
+          summary: fragment.summary,
+          notes: fragment.notes,
+          verificationStatus: "unverified",
+          layers: [],
+          dates: fragment.dates,
+        });
+      }
       const units = BOOK_OF_ENOCH_UNITS.filter((u) => u.chapter === chapter);
       const meta = CHAPTER_META[chapter];
       const first = units[0];
@@ -521,6 +717,58 @@ function buildPassages(): CorpusPassage[] {
       for (const unit of units) passages.push(versePassage(unit));
     }
   }
+}
+
+function buildPassages(): CorpusPassage[] {
+  const passages: CorpusPassage[] = [
+    {
+      key: BOOK,
+      divisionKind: "book",
+      label: "The Book of Enoch (1 Enoch)",
+      reference: "R. H. Charles, The Book of Enoch, with an introduction by W. O. E. Oesterley (London: SPCK, 1917), chapters i–cviii, pp. 31–154",
+      sourceKey: "charles-1917-enoch",
+      summary:
+        "1 Enoch, the 'Ethiopic Enoch': a composite Jewish apocalypse by several unknown authors, written in Aramaic or Hebrew between about the third century BCE and the turn of the era, in five books told in the name of the patriarch Enoch (a pseudepigraphic ascription). Aramaic fragments of it were found at Qumran; it survives complete only in Geʽez, from Greek, and is canonical in the Ethiopian Orthodox Tewahedo Church. The Epistle of Jude quotes it by name. It is not a Gnostic text.",
+      notes:
+        "Imported: the first two books, the Book of the Watchers, chapters i–xxxvi whole (248 units), and the Parables, chapters xxxvii–lxxi whole (294 units), in Charles's English of 1912 as reprinted in 1917, with his signs and headings: 71 chapters and 542 units. Remaining, listed and not imported: the Book of the Heavenly Luminaries (lxxii–lxxxii), the Dream-Visions (lxxxiii–xc), the Epistle of Enoch (xci–cv), the Birth of Noah (cvi–cvii) and chapter cviii. Listed, not imported: Oesterley's Introduction (pp. vii–xxix, cited for the dates and the versions), Charles's key to his signs (p. xxx, summarised on each verse), and the book's few short notes. The Geʽez, Greek and Aramaic were not read; Milik's edition of the Aramaic (1976), Knibb's of the Geʽez (1978) and Nickelsburg's commentary (2001) are known only from Wikipedia.",
+      verificationStatus: "unverified",
+      layers: [GEEZ],
+      dates: [COMPOSITION_MODERN, COMPOSITION_CHARLES_EARLIEST, EARLIEST_QUMRAN, GREEK_AKHMIM, GEEZ_MANUSCRIPTS, LAURENCE_1821, CHARLES_1912, CHARLES_1917],
+      images: imagesFor(BOOK_OF_ENOCH_IMAGES, BOOK),
+    },
+    {
+      key: WATCHERS,
+      parentKey: BOOK,
+      divisionKind: "part",
+      label: "The Book of the Watchers (i–xxxvi)",
+      reference: "1 Enoch i–xxxvi; Charles, The Book of Enoch (London: SPCK, 1917), pp. 31–55",
+      sourceKey: "charles-1917-enoch",
+      summary:
+        "The first book of 1 Enoch: Enoch's parable of the judgement, the fall of the two hundred Watchers and the birth of the giants, God's sentence on them through the archangels, Enoch's mission to the Watchers and his vision of God's throne, and his journeys with the angels to the ends of the earth.",
+      notes:
+        "The name 'Book of the Watchers' is the modern one; Charles's headings divide the chapters into four parts, which are kept. Oesterley (1917, p. xviii, note) reports that the Greek of i–xxxii. 6 was found at Akhmim in 1886–1887; Charles thought vi–xxxvi were written in Aramaic, the rest of the book in Hebrew.",
+      verificationStatus: "unverified",
+      layers: [],
+      images: imagesFor(BOOK_OF_ENOCH_IMAGES, WATCHERS),
+    },
+  ];
+  pushParts(passages, PARTS, WATCHERS);
+  passages.push({
+    key: PARABLES,
+    parentKey: BOOK,
+    divisionKind: "part",
+    label: "The Parables (xxxvii–lxxi)",
+    reference: "1 Enoch xxxvii–lxxi; Charles, The Book of Enoch (London: SPCK, 1917), pp. 56–95",
+    sourceKey: "charles-1917-enoch",
+    summary:
+      "The second book of 1 Enoch, also called the Similitudes: 'the second vision ... the vision of wisdom', in three parables on the judgement of sinners and of the kings and the mighty, the dwellings of the righteous, the secrets of heaven, and the Elect One, the Son of Man, whom the Lord of Spirits sets on the throne of glory; with passages about Noah and the flood, and Enoch's translation to heaven.",
+    notes:
+      "Charles's heading 'THE PARABLES. XXXVII–LXXI.' (p. 56); his headings divide the book into an opening chapter and three parables, which are kept as sections, and he marks liv. 7–lv. 2 and lx, and counts lxv–lxix. 25 in his table, as fragments of a Book of Noah; these are entered as sections without verses, before the chapters they begin in. Reported second-hand (Wikipedia, 'Book of Enoch'; not checked at its sources): no fragment of the Parables was found among the Aramaic fragments of 1 Enoch from Qumran; Charles and Oesterley, writing before the finds, do not say so. Charles held lxx–lxxi 'Two earlier Visions of Enoch', and notes a lost passage after lxxi. 13.",
+    verificationStatus: "unverified",
+    layers: [],
+    dates: [PARABLES_CHARLES, PARABLES_MODERN],
+  });
+  pushParts(passages, PARABLE_PARTS, PARABLES);
   return passages;
 }
 
@@ -711,11 +959,72 @@ const LINKS: CorpusLink[] = [
     earlierNote: "The Koré Kosmou is known from Stobaeus's anthology; its own date is not settled here, and no borrowing either way is claimed.",
     reviewStatus: "proposed",
   },
+  {
+    key: "1en-71-11-transfigured-2en-22-10",
+    from: `${PREFIX}.71.11`,
+    to: "gnostic.2en.22.10",
+    connectionClass: "close_conceptual_parallel",
+    similarities:
+      "Both have Enoch, brought before God in the highest heaven, changed in his own person: in 1 Enoch 'I fell on my face, / And my whole body became relaxed, / And my spirit was transfigured'; in 2 Enoch, after Michael anoints and clothes him, 'I gazed upon myself, and I was like one of His glorious ones. And there was no difference, and fear and trembling departed from me'.",
+    differences:
+      "In 1 Enoch the change is of his spirit, at the sight of the Head of Days and the archangels, and he cries out in praise; in 2 Enoch it is brought about by the anointing with oil and the garments of glory at the Lord's command, and he sees himself like one of the glorious ones. 1 Enoch survives in Geʽez, 2 Enoch in Slavonic.",
+    wordingComparable: "partly",
+    meaningComparable: "yes",
+    transmissionEvidence:
+      "None shown. 2 Enoch does not name 1 Enoch. Proposed as the same idea, the seer's transformation before God's throne, told of the same figure; Charles (1896) argued that the author of 2 Enoch used the Ethiopic Enoch, an editor's argument that is not shown here.",
+    earlierNote: "Charles dated the Parables to circa 105–64 B.C. and 2 Enoch to 1–50 A.D.; Schürer, as Oesterley reports, put the Parables no earlier than Herod the Great, and the dates of both are disputed. No order is assumed.",
+    reviewStatus: "proposed",
+  },
+  {
+    key: "1en-71-11-transfigured-ascisa-7-25",
+    from: `${PREFIX}.71.11`,
+    to: "gnostic.ascisa.7.25",
+    connectionClass: "close_conceptual_parallel",
+    similarities:
+      "Both tell of a seer changed as he rises through the heavens toward God: in 1 Enoch, carried into 'the heaven of heavens', Enoch says 'my spirit was transfigured'; in the Vision of Isaiah, 'the glory of my appearance was undergoing transformation as I ascended to each heaven in turn'.",
+    differences:
+      "Enoch's change comes once, at the sight of the Head of Days; Isaiah's comes step by step at each heaven, within a Christian account of the descent and ascent of the Beloved. The Ascension of Isaiah does not mention Enoch here.",
+    wordingComparable: "partly",
+    meaningComparable: "yes",
+    transmissionEvidence: "None shown. Neither text names the other. Proposed as the same idea, the transformation of one who ascends, in two apocalypses of ascent.",
+    earlierNote: "Charles dated the Parables to circa 105–64 B.C. (disputed) and the Vision of Isaiah to the close of the first century CE.",
+    reviewStatus: "proposed",
+  },
+  {
+    key: "1en-71-7-seraphin-cherubin-2en-20-1",
+    from: `${PREFIX}.71.7`,
+    to: "gnostic.2en.20.1",
+    connectionClass: "close_conceptual_parallel",
+    similarities:
+      "Both set orders of angels round God's throne in the highest heaven that Enoch is brought to: in 1 Enoch 'round about were Seraphin, Cherubin, and Ophannin: / And these are they who sleep not, / And guard the throne of His glory'; in 2 Enoch, in the seventh heaven, 'cherubim and seraphim, thrones and the watchfulness of many eyes'.",
+    differences:
+      "1 Enoch names three orders, with the Ophannin; 2 Enoch lists archangels, incorporeal powers, lordships, principalities, powers, cherubim, seraphim, thrones and 'many eyes' in ten troops. That 'the watchfulness of many eyes' answers to the Ophannin is not claimed here.",
+    wordingComparable: "partly",
+    meaningComparable: "yes",
+    transmissionEvidence: "None shown. 2 Enoch does not name 1 Enoch. Cherubim and seraphim stand by God in the Hebrew Bible (Isaiah vi, Ezekiel i and x), which lies behind both; proposed only as a shared picture of the throne.",
+    earlierNote: "Charles dated the Parables to circa 105–64 B.C. and 2 Enoch to 1–50 A.D.; both dates are disputed, and no order is assumed.",
+    reviewStatus: "proposed",
+  },
+  {
+    key: "1en-65-6-secrets-of-angels-pistis-sophia-20",
+    from: `${PREFIX}.65.6`,
+    to: "gnostic.ps.20",
+    connectionClass: "close_conceptual_parallel",
+    similarities:
+      "Both blame sorcery among men on what transgressing angels taught: in 1 Enoch the dwellers on earth are doomed 'because they have learnt all the secrets of the angels, and all the violence of the Satans, and all their powers ... and all the power of those who practise sorcery, and the power of witchcraft'; in the Pistis Sophia Mary asks about those who know 'the mystery of the magic' of the rulers 'in the way in which the angels who transgressed have taught them'.",
+    differences:
+      "In 1 Enoch (in chapters Charles took for a Book of Noah) the learning brings the flood on the earth; in the Pistis Sophia the angels' magic works through the rulers of the Fate and the sphere, and Jesus says he has turned the spheres so that it no longer works as it did.",
+    wordingComparable: "partly",
+    meaningComparable: "yes",
+    transmissionEvidence: "None shown. The Pistis Sophia names Enoch elsewhere, as the writer of the Books of Yew, but not this book; proposed as the same idea as the link from viii. 3, here in its other telling.",
+    earlierNote: "Charles dated these fragments 'Pre-Maccabean at the latest'; the Pistis Sophia is generally put in the third century CE.",
+    reviewStatus: "proposed",
+  },
 ];
 
 export const BOOK_OF_ENOCH_CORPUS: TextCorpusFile = {
   workKey: "gnostic.book-of-enoch",
-  revision: "charles-1917-i-xxxvi-2026-12",
+  revision: "charles-1917-i-lxxi-2026-12",
   sources: SOURCES,
   images: fileImages(BOOK_OF_ENOCH_IMAGES),
   passages: buildPassages(),
