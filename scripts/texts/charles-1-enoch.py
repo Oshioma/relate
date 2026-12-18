@@ -1,7 +1,8 @@
-"""Stage 34: the Book of Enoch (1 Enoch), chapters i-xxxvi, the Book of the
-Watchers, in R. H. Charles's English: The Book of Enoch, with an introduction
-by W. O. E. Oesterley (London: SPCK, 1917; Translations of Early Documents,
-Series I), pp. 31-55. The editors' note in the book says the translation is
+"""Stages 34 and 35: the Book of Enoch (1 Enoch), chapters i-xxxvi, the Book
+of the Watchers (stage 34, pp. 31-55), and chapters xxxvii-lxxi, the
+Parables (stage 35, pp. 56-95), in R. H. Charles's English: The Book of
+Enoch, with an introduction by W. O. E. Oesterley (London: SPCK, 1917;
+Translations of Early Documents, Series I). The editors' note in the book says the translation is
 reprinted from Charles's second edition (Oxford, 1912) by permission.
 Public domain: Charles lived 1855-1931 (archive.org catalogue records
 cu31924067146773 and bookofenochor1en00char).
@@ -15,7 +16,7 @@ Everything was fetched with the User-Agent
 "relate-archive-research (repo Oshioma/relate)".
 
 THE WITNESSES (archive.org OCR, saved in OCR_DIR under these names). All
-three are scans of the SPCK book; pp. 31-55 carry the same text.
+three are scans of the SPCK book; pp. 31-95 carry the same text.
   A  A.xml  https://archive.org/details/bookofenoch0000unse
             (bookofenoch0000unse_djvu.xml) The tenth impression, 1962
             ("First published in 1917 / Tenth impression, 1962"), the
@@ -39,15 +40,21 @@ three are scans of the SPCK book; pp. 31-55 carry the same text.
   and in every place where B differs in a word (e.g. "glowing" iv. 1, "grace"
   v. 7a, "and all things Thou seest" ix. 5, "hath" xiv. 3, "gat" xiv. 13,
   "counsellor" xiv. 22, "marvelled" xxvi. 6) the page image confirms the
-  reading here.
+  reading here. (B was used for the Watchers only; the Parables were
+  checked against the page images alone.)
   Not reachable, so not used: the Wikisource transcription "The Book of
   Enoch (Charles)" (HTTP 429 on every request) and sacred-texts.com
   (HTTP 403). Commons holds a PDF of A whose Wikisource Index page was not
   read.
 
 METHOD
+  Each range in RANGES (the Watchers; the Parables) goes through steps 1-3
+  on its own, with its own FIXES list, so the Parables leave the text of
+  the Watchers exactly as stage 34 made it; steps 4-5 run on the two
+  together.
   1. a_lines(): the lines of A from the heading "I-V. Parable of Enoch" to
-     "THE PARABLES" (p. 56), with the running heads, page numbers and
+     "THE PARABLES" (p. 56), and from there to "THE BOOK OF THE COURSES OF
+     THE HEAVENLY LUMINARIES" (p. 95), with the running heads, page numbers and
      signature letters dropped. Each line is classed by its indent from the
      page's leftmost line: Charles sets the poetical passages as verse, and a
      line that begins a line of verse becomes a new line in the output.
@@ -55,7 +62,8 @@ METHOD
      where C and D agree against A, their letters are taken, A's marks kept.
      Verse numbers are never voted (the page image decides). The vote took 14
      words; it is printed to stderr. Two of them were wrong and are put right
-     in FIXES ("shall" -> "shail", "XXXII." -> "XXXIII.").
+     in FIXES ("shall" -> "shail", "XXXII." -> "XXXIII."). In the
+     Parables it took 11 words, all checked on the images.
   3. FIXES: every other correction, by hand, page by page, from the page
      images of A (176 in all: sign 112, ocr 40, heading 14, column 7,
      layout 3; the kinds are explained above the list). Above all the OCR
@@ -63,6 +71,12 @@ METHOD
      and daggers, and the thick type of his emendations, which is marked
      { } and taken out into each verse's `emended` list. Every accented
      name (vi. 7, viii. 3, x. 4, xiii. 9 ...) was read on the image.
+     FIXES_PARABLES does the same for pp. 56-95 (229 in all: ocr 123,
+     sign 49, heading 35, layout 21, note 1). On several pages (57, 67, 82
+     among them) A's OCR lost whole lines, which were typed from the image.
+     A word Charles hyphenates (dwelling-places, long-suffering, hoar-frost)
+     keeps its hyphen where it falls at a line end, as he prints it
+     elsewhere in the same chapters.
   4. build_units(): the proofread pages are split into Charles's chapters
      (roman numerals) and verses (arabic), in sequence; his italic headings
      go with the chapter they stand before. Where Charles prints the
@@ -72,17 +86,35 @@ METHOD
      Chapters iii, iv and xxxv have no verse numbers and are one verse each.
      v. 6-7, whose lines Charles rearranges and letters 6a, b, c, 7c, 6d, e,
      f, g, i, j, 7a, b, is one unit, its labels kept. xv. 10 is printed
-     "[10. ...]": the number goes and the bracket stays.
-  5. check_units(): chapters 1-36, every verse in sequence, brackets paired.
-     The one warning, an unclosed ⌜⌜ in iii. 1, is as printed.
+     "[10. ...]": the number goes and the bracket stays; so do "XXXIX. [1."
+     and "[LIX. 1." and "[22." (lxix. 22). In the Parables: xxxix. 6-7
+     (printed 6a, 7a, 6b, 7b) is one unit, '6–7', its labels kept; li. 5a
+     is printed inside verse 1 and stays there (VERSE_GROUPS); lx. 25 is
+     printed after lx. 6 and is kept there, as verse '25' (OUT_OF_ORDER).
+     A heading printed inside a chapter (xli. 3, liv. 7, lv. 3, lvi. 5, the
+     "Close of the Third Parable." before lxix. 26) goes with the verse it
+     stands before.
+  5. check_units(): chapters 1-71, every verse in sequence, brackets paired.
+     The two warnings are as printed: an unclosed ⌜⌜ in iii. 1, and the
+     three single daggers of xxxix. 1 (Charles's key, p. xxx, gives
+     "† † = corruption in the text"; here he sets one dagger before each
+     of three words, "shall", "will", "will").
 
 AS PRINTED, AND KEPT: the heading "XVII-XXXVII. Enoch's Journeys through
 the Earth and Sheol." (the Book of the Watchers ends at xxxvi); verses that
 begin in mid-sentence (ix. 7, xviii. 10); daggers round single words
-(xii. 5-6 "they", "their").
+(xii. 5-6 "they", "their"). In the Parables: lvi. 5 printed ".5" (taken
+as "5."); xlii. 2 "place." and lii. 6's new line "The mountain ..."; the
+gaps ". . ." of lx. 21, 24, lxix. 16 and lxxi. 11; Charles's small-type
+note "[Lost passage wherein the Son of Man was described ...]" between
+lxxi. 13 and 14, kept at the end of verse 13 as a line of its own. The
+footnote of the 1917 editors on p. 69 ("Only six are mentioned; see
+Charles' note in his large edition.-EDD.") and its reference mark in the
+heading of lii are taken out of the text (kind 'note') and quoted in the
+archive's note on lii. 1.
 
-NOT IMPORTED, and listed in the work: chapters xxxvii-cviii (pp. 56-154:
-the Parables, the Heavenly Luminaries, the Dream-Visions, the Epistle, the
+NOT IMPORTED, and listed in the work: chapters lxxii-cviii (pp. 95-154:
+the Heavenly Luminaries, the Dream-Visions, the Epistle, the
 Birth of Noah and cviii); Oesterley's Introduction (pp. vii-xxix, cited for
 the dates); Charles's key to the signs (p. xxx, summarised on each verse).
 """
@@ -100,7 +132,27 @@ def log(*a):
 
 
 FIRST_PAGE, LAST_PAGE = 31, 56  # the Watchers end on p. 55; a_lines() stops at "THE PARABLES" (p. 56)
+LAST_CHAPTER = 71  # the last chapter imported (the Parables end at lxxi)
 LEAF_OFFSET = 1  # leaf (0-based, as in the djvu.xml and /page/nN.jpg) = page + 1
+
+# The ranges of the book imported, each read, voted and corrected on its own
+# (so that adding a range leaves the text of the ones before it unchanged):
+# its pages in A; the lines of A it starts and stops at; and, in C and D, the
+# lines it starts and stops at and the headings it skips.
+RANGES = [
+    {   # stage 34: the Book of the Watchers, i-xxxvi, pp. 31-55
+        "name": "watchers", "first": FIRST_PAGE, "last": LAST_PAGE,
+        "a_start": r"^I\s*[-–]\s*V\.\s*Parable", "a_stop": r"^THE\s+PARABLES",
+        "o_start": r"^I\s*[-–]\s*V\.\s*Parable of Enoch", "o_stop": r"^XXXVII\.\s*1\.\s*The second vision",
+        "o_skip": r"^THE\s+PARABLES|^XXXVII\s*[-–]",
+    },
+    {   # stage 35: the Parables, xxxvii-lxxi, pp. 56-95
+        "name": "parables", "first": 56, "last": 95,
+        "a_start": r"^THE\s+PARABLES", "a_stop": r"^THE\s+BOOK\s+OF\s+THE\s+COURSES",
+        "o_start": r"^XXXVII\.\s*1\.\s*The second vision", "o_stop": r"^THE\s+BOOK\s+OF\s+THE\s+COURSES",
+        "o_skip": r"^THE\s+PARABLES|^XXXVII\s*[-–]",
+    },
+]
 
 # ---------------------------------------------------------------------------
 # THE COPY TEXT, A: lines with their indentation, page by page
@@ -109,15 +161,17 @@ LEAF_OFFSET = 1  # leaf (0-based, as in the djvu.xml and /page/nN.jpg) = page + 
 HEAD = re.compile(r"^(\d+\s+)?THE\s+BOOK\s+OF\s+ENOCH(\s+\d+)?$|^[IVXLCl\d]{1,4}$|^[A-Z]$")
 
 
-def a_lines(path):
-    """[(page, kind, text)] for the Book of the Watchers in A, kind being
-    "|" for a line that begins a printed line of verse (a new line in the
-    output) and "" for a line that runs on from the one before."""
+def a_lines(path, rng=None):
+    """[(page, kind, text)] for one range of the book in A (by default the
+    Book of the Watchers), kind being "|" for a line that begins a printed
+    line of verse (a new line in the output) and "" for a line that runs on
+    from the one before."""
+    rng = rng or RANGES[0]
     x = open(path, encoding="utf-8").read()
     objs = re.findall(r"<OBJECT.*?</OBJECT>", x, re.S)
     out = []
     started = False
-    for pg in range(FIRST_PAGE, LAST_PAGE + 1):
+    for pg in range(rng["first"], rng["last"] + 1):
         rows = []
         for ln in re.findall(r"<LINE>(.*?)</LINE>", objs[pg + LEAF_OFFSET], re.S):
             ws = re.findall(r'<WORD coords="(\d+),(\d+),(\d+),(\d+)"[^>]*>(.*?)</WORD>', ln, re.S)
@@ -132,11 +186,11 @@ def a_lines(path):
         dxs = [r[0] - left for r in rows]
         for i, (r, dx) in enumerate(zip(rows, dxs)):
             if not started:
-                if re.match(r"^I\s*[-–]\s*V\.\s*Parable", r[2]):
+                if re.match(rng["a_start"], r[2]):
                     started = True
                 else:
                     continue
-            if re.match(r"^THE\s+PARABLES", r[2]):
+            if re.match(rng["a_stop"], r[2]):
                 return out
             nxt = dxs[i + 1] if i + 1 < len(rows) else 0
             kind = "|" if 75 <= dx < 135 or (25 <= dx < 75 and nxt >= 75) else ""
@@ -144,14 +198,15 @@ def a_lines(path):
     return out
 
 
-def other_tokens(path):
+def other_tokens(path, rng=None):
+    rng = rng or RANGES[0]
     lines = open(path, encoding="utf-8").read().split("\n")
-    s = next(i for i, l in enumerate(lines) if re.match(r"^I\s*[-–]\s*V\.\s*Parable of Enoch", l))
-    e = next(i for i, l in enumerate(lines) if re.match(r"^XXXVII\.\s*1\.\s*The second vision", l))
+    s = next(i for i, l in enumerate(lines) if re.match(rng["o_start"], l))
+    e = next(i for i, l in enumerate(lines) if re.match(rng["o_stop"], l))
     toks = []
     for l in lines[s:e]:
         l = l.strip()
-        if not l or HEAD.match(l) or re.match(r"^THE\s+PARABLES|^XXXVII\s*[-–]", l):
+        if not l or HEAD.match(l) or re.match(rng["o_skip"], l):
             continue
         toks.extend(l.replace("—", " — ").split())
     # a word broken over two lines with a hyphen
@@ -232,6 +287,9 @@ def vote(a, others):
 #   "# "  a line of one of Charles's headings (set in italic, between
 #         sections); a heading that begins with a roman numeral, or after a
 #         line of text, starts a new heading;
+#   "#+ " a heading line that starts a new heading although it follows
+#         another heading and has no numeral (the Parables: "XLV-LVII. The
+#         Second Parable." over "The Lot of the Apostates: ...");
 #   "@E " / "@G "  the two columns, headed "E" and "Gg", in which Charles
 #         prints the Ethiopic and the Akhmim Greek side by side (xxii. 2,
 #         5-6, 8-14; xxvii. 2-3; xxxii. 1, 3): each column of a page on one
@@ -264,7 +322,16 @@ def roman_numeral(n):
 # Chapter v. 6-7: Charles rearranges the lines of verses 6 and 7, labelling
 # them 6a-g, i, j, 7a-b and 7c (as printed: 6a, b, c, 7c, 6d, e, f, g, i, j,
 # 7a, b); they are taken as one verse, "6-7", with the labels kept.
-VERSE_GROUPS = {(5, 6): ("6–7", 8)}
+VERSE_GROUPS = {(5, 6): ("6–7", 8),
+                # the Parables: xxxix. 6-7 likewise (6a, 7a, 6b, 7b); li. 5,
+                # whose line 5a Charles prints after verse 1, is "5" with its
+                # labels 5b, c, d kept
+                (39, 6): ("6–7", 8), (51, 5): ("5", 6)}
+
+
+# A verse Charles prints out of its numbered place: (chapter, the verse it
+# follows) -> its number. lx. 25 is printed after lx. 6 (and lx. 7-24 follow).
+OUT_OF_ORDER = {(60, "6"): 25}
 
 
 def page_stream(pages):
@@ -272,7 +339,7 @@ def page_stream(pages):
     out = []
     for pg in sorted(pages):
         for line in pages[pg]:
-            if line.startswith("@E ") or line.startswith("@G "):
+            if line.startswith("@E ") or line.startswith("@G ") or line.startswith("#+ "):
                 out.append((pg, line[:2], line[3:].strip()))
             else:
                 out.append((pg, line[:2], line[2:].rstrip()))
@@ -311,21 +378,36 @@ def split_text(text, state, on_unit):
             n = roman_value(m.group("roman"))
             if n != state["chapter"] + 1:
                 continue
-            on_unit(state["chapter"], state["verse"], text[pos : m.start()])
+            # "[LIX. 1. In those days ..." (the Parables): a bracket before
+            # the chapter's numeral opens the chapter's first verse
+            bracket = m.start() > 0 and text[m.start() - 1] == "["
+            on_unit(state["chapter"], state["verse"], text[pos : m.start() - (1 if bracket else 0)])
             state.update(chapter=n, verse="1", next=2)
             pos = m.end()
+            if bracket:
+                if re.match(r"1\.\s", text[pos:]):
+                    pos += len(re.match(r"1\.\s+", text[pos:]).group(0))
+                return split_text_tail(text, pos, state, on_unit, "[")
             # a chapter without verse numbers (iii, iv, xxxv) is verse 1;
             # one that opens "1." has it read by the next match
             if re.match(r"1\.\s", text[pos:]):
                 pos += len(re.match(r"1\.\s+", text[pos:]).group(0))
+            elif re.match(r"\[1\.\s", text[pos:]):
+                # "XXXIX. [1. And it ..." (the Parables): the bracket stays
+                # with the verse, the number goes
+                text = text[:pos] + "[" + text[pos + len(re.match(r"\[1\.\s+", text[pos:]).group(0)) :]
+                return split_text_tail(text, pos, state, on_unit, "")
             continue
         num = int(m.group("num"))
-        if num != state["next"]:
+        moved = OUT_OF_ORDER.get((state["chapter"], state["verse"])) == num
+        if num != state["next"] and not moved:
             continue
         on_unit(state["chapter"], state["verse"], text[pos : m.start()])
         group = VERSE_GROUPS.get((state["chapter"], num))
         if group:
             state.update(verse=group[0], next=group[1])
+        elif moved:
+            state.update(verse=str(num))  # the verse after it is still due
         else:
             state.update(verse=str(num), next=num + 1)
         pos = m.start() + len(m.group("open")) if m.group("open") else m.end()
@@ -411,8 +493,8 @@ def build_units(pages):
     i = 0
     while i < len(stream):
         pg, prefix, text = stream[i]
-        if prefix == "# ":
-            if not headings_pending or re.match(r"[IVXL]+[.–]", text) or stream[i - 1][1] != "# ":
+        if prefix in ("# ", "#+"):
+            if prefix == "#+" or not headings_pending or re.match(r"[IVXL]+[.–]", text) or stream[i - 1][1] not in ("# ", "#+"):
                 headings_pending.append(text)
             else:
                 headings_pending[-1] = join_text([("  ", headings_pending[-1]), ("  ", text)])
@@ -440,8 +522,23 @@ def build_units(pages):
             run_lines.append(stream[i])
             i += 1
         joined = join_text(mark_pages(run_lines))
+        if headings_pending:
+            # In the Parables a chapter set as verse is numbered only in its
+            # heading ("XXXVIII. The Coming Judgement of the Wicked." over
+            # "1. The first Parable."): the numeral is carried to the text
+            # so that the chapter is found; it is not printed twice.
+            hm = re.match(r"([IVXL]+)\.\s", headings_pending[-1])
+            lead = re.match(r"(\x00\d+\x00)?", joined).end()
+            if hm and roman_value(hm.group(1)) == state["chapter"] + 1 and not re.match(r"\[?" + hm.group(1) + r"\.", joined[lead:]):
+                joined = joined[:lead] + hm.group(1) + ". " + joined[lead:]
         before = state["chapter"]
+        n_before = len(order)
         split_text(joined, state, collector("pieces", running))
+        if headings_pending and len(order) > n_before and order[n_before][1] != "1":
+            # a heading inside a chapter (the Parables: "XLI. 3-9.
+            # Astronomical Secrets.") stands before the verse that follows it
+            units[order[n_before]]["heading"] = "\n".join(headings_pending)
+            headings_pending = []
         if headings_pending:
             # Charles's headings stand before the chapter that follows them
             for k in order:
@@ -481,11 +578,15 @@ def build_units(pages):
 
 
 def check_units(units):
-    """Every chapter i-xxxvi present, its verses in order with none missing."""
+    """Every chapter present, its verses in order with none missing (a verse
+    printed out of its place, OUT_OF_ORDER, is set aside)."""
     chapters = {}
+    moved = {(ch, str(n)) for (ch, _v), n in OUT_OF_ORDER.items()}
     for u in units:
+        if (int(u["chapter"]), u["verse"]) in moved:
+            continue
         chapters.setdefault(int(u["chapter"]), []).append(u["verse"])
-    assert sorted(chapters) == list(range(1, 37)), sorted(chapters)
+    assert sorted(chapters) == list(range(1, LAST_CHAPTER + 1)), sorted(chapters)
     for ch, vs in chapters.items():
         n = 1
         for v in vs:
@@ -701,11 +802,248 @@ FIXES = [
 ]
 
 
-def apply_fixes(pages):
-    """Apply FIXES to {page: [line]} (in place, last fix first on each page,
-    so the indexes stay those of the voted page); every `old` must be found."""
+# The Parables (pp. 56-95), read the same way against the page images.
+# Kinds as above, and 'note': a footnote of the 1917 editors (p. 69) taken
+# out of the text and quoted in the archive's note on lii. 1.
+FIXES_PARABLES = [
+    (56, 0, ['  THE PARABLES.', '  XXXVII-LXXI.'], ['# THE PARABLES.', '# XXXVII–LXXI.'], 'heading'),
+    (56, 4, ['  the son of Mahalalel, the son of Cainan, the son of-', '  Enos, the son of Seth, the son of Adam,saw. 2. And'], ['  the son of Mahalalel, the son of Cainan, the son of', '  Enos, the son of Seth, the son of Adam, saw. 2. And'], 'ocr'),
+    (56, 14, ['  present day such wisdom has never been given by'], ['  present day such wisdom has never been given {by}'], 'sign'),
+    (56, 21, ['| XXXVIII-XLIV. The First Parable.', '  XXXVIII. The Coming Judgement of the Wicked.'], ['# XXXVIII–XLIV. The First Parable.', '# XXXVIII. The Coming Judgement of the Wicked.'], 'heading'),
+    (57, 0, ['  Where then will be the dwelling of the sinners,'], ['| Where then will be the dwelling of the sinners,'], 'layout'),
+    (57, 2, ['| denied the Lord of Spirits ?'], ['  denied the Lord of Spirits?'], 'ocr'),
+    (57, 4, ['| born.', '  . When the secrets of the righteous shall be', '| revealed and the sinners judged,'], ['  born.', '| 3. When the secrets of the righteous shall be', '  revealed and the sinners judged,'], 'ocr'),
+    (57, 8, ['| righteous and elect,', '  . From that time those that possess the earth', '| shall no longer be powerful and exalted :'], ['  righteous and elect,', '| 4. From that time those that possess the earth', '  shall no longer be powerful and exalted:'], 'ocr'),
+    (57, 12, ['| of the holy,', '| For the Lord of Spirits has caused His light', '| to appear', '  On the face of the holy, righteous, and elect,', '  . Then shall the kings and the mighty perish'], ['  of the holy,', '| For the Lord of Spirits {has caused His light', '  to appear}', '| On the face of the holy, righteous, and elect.', '| 5. Then shall the kings and the mighty perish'], 'sign'),
+    (57, 18, ['| and holy.', '  . And thenceforward none shall seek for themselves', '| mercy from the Lord of Spirits:'], ['  and holy.', '| 6. And thenceforward none shall seek for themselves', '  mercy from the Lord of Spirits:'], 'ocr'),
+    (57, 22, ['| Elect One: the Praises of the Blessed.'], ['# XXXIX. The Abode of the Righteous and of the', '# Elect One: the Praises of the Blessed.', '  XXXIX. [1. And it †shall come to pass in those', '  days that elect and holy children †will descend', '  from the high heaven, and their seed †will become', '  one with the children of men. 2. And in those', '  days Enoch received books of zeal and wrath, and', '  books of disquiet and expulsion.]'], 'heading'),
+    (57, 24, ['| the Lord of Spirits.', '| from the earth,', '  And set me down at the end of the heavens.'], ['  the Lord of Spirits.', '| 3. And in those days a whirlwind carried me off', '  from the earth,', '| And set me down at the end of the heavens.'], 'ocr'),
+    (58, 0, ['| 4. And there I saw another vision, the dwellingplaces', '  of the holy, .'], ['| 4. And there I saw another vision, the dwelling-places', '  of the holy,'], 'ocr'),
+    (58, 6, ['| And they petitioned and interceded and prayed -'], ['| And they petitioned and interceded and prayed'], 'ocr'),
+    (58, 9, ['| And mercy like dew upon the earth :'], ['| And mercy like dew upon the earth:'], 'ocr'),
+    (58, 11, ['  6a. And in that place mine eyes saw the Elect'], ['| 6a. And in that place mine eyes saw the Elect'], 'layout'),
+    (58, 13, ['  74. And I saw his dwelling-place under the wings'], ['| 7a. And I saw his dwelling-place under the wings'], 'ocr'),
+    (58, 15, ['  6b. And righteousness shall prevail in his days,'], ['| 6b. And righteousness shall prevail in his days,'], 'layout'),
+    (58, 18, ['  76. And all the righteous and elect before Him', '  shall be fstrongt as fiery lights,'], ['| 7b. And all the righteous and elect before Him', '  shall be †strong† as fiery lights,'], 'sign'),
+    (58, 24, ['| {And uprightness shall never fail before Him].'], ['| [And uprightness shall never fail before Him].'], 'sign'),
+    (58, 26, ['| And my spirit longed for that dwelling-place :'], ['| And my spirit longed for that dwelling-place:'], 'ocr'),
+    (58, 30, ['  g. In those days I praised and extolled the name', '  of the Lord of Spirits with blessings and_ praises,', '  because He hath destined me for blessing an - glory'], ['| 9. In those days I praised and extolled the name', '  of the Lord of Spirits with blessings and praises,', '  because He hath destined me for blessing and glory'], 'ocr'),
+    (58, 34, ['  to. For a long time my eyes regarded that place,', '  and I blessed Him and praised Him, saying : ‘ Blessed'], ['  10. For a long time my eyes regarded that place,', '  and I blessed Him and praised Him, saying: ‘Blessed'], 'ocr'),
+    (59, 4, ['  Thee : they stand before Thy glory and bless, praise,', '  and extol, saying: ‘‘ Holy, holy, holy, is the Lord', '  of Spirits: He filleth the earth with spirits.” ’', '  13. And here my eyes saw all those who sleep not :', '  they stand before Him and bless and say: ‘ Blessed'], ['  Thee: they stand before Thy glory and bless, praise,', '  and extol, saying: “Holy, holy, holy, is the Lord', '  of Spirits: He filleth the earth with spirits.”’', '  13. And here my eyes saw all those who sleep not:', '  they stand before Him and bless and say: ‘Blessed'], 'ocr'),
+    (59, 12, ['  XL. XLI. 2. The Four Archangels.'], ['# XL. XLI. 2. The Four Archangels.'], 'heading'),
+    (59, 18, ['  from those that sleep not, and I learnt their names :'], ['  from those that sleep not, and I learnt their names:'], 'ocr'),
+    (59, 27, ['  pray and intercede for those who dwell on the earth', '  and supplicate in the name of the Lord of Spirits.'], ['  {pray and intercede} for those who dwell on the earth', '  and {supplicate} in the name of the Lord of Spirits.'], 'sign'),
+    (59, 34, ['  “Who are these four presences which I have seen'], ['  ‘Who are these four presences which I have seen'], 'ocr'),
+    (59, 36, ['  g. And he said to me: ‘This first is Michael, the'], ['  9. And he said to me: ‘This first is Michael, the'], 'ocr'),
+    (60, 4, ['  who inherit eternal life, is named Phanuel.’ ro. And'], ['  who inherit eternal life, is named Phanuel.’ 10. And'], 'ocr'),
+    (60, 16, ['  XLI. 3-9. Astronomical Secrets.'], ['# XLI. 3–9. Astronomical Secrets.'], 'heading'),
+    (61, 18, ['  g. For no angel hinders and no power is able to'], ['| 9. For no angel hinders and no power is able to'], 'ocr'),
+    (61, 21, ['| XLII. The Dwelling-places of Wisdom and of', '  Unrighteousness.', '  XLII. 1. Wisdom found no place where she might', '  dwell ;'], ['# XLII. The Dwelling-places of Wisdom and of', '# Unrighteousness.', '| XLII. 1. Wisdom found no place where she might', '  dwell;'], 'heading'),
+    (61, 29, ['| And found no dwelling-place :'], ['| And found no dwelling-place:'], 'ocr'),
+    (61, 33, ['  chambers :'], ['  chambers:'], 'ocr'),
+    (62, 2, ['  XLIII. XLIV. Astronomical Secrets.'], ['# XLIII. XLIV. Astronomical Secrets.'], 'heading'),
+    (62, 13, ['  with me who showed me what was hidden: ‘ What'], ['  with me who showed me what was hidden: ‘What'], 'ocr'),
+    (62, 22, ['  form,', '  XLV-LVII. The Second Parable.', '  The Lot of the Apostates: the New Heaven and the', '  New Earth,'], ['  form.', '# XLV–LVII. The Second Parable.', '#+ The Lot of the Apostates: the New Heaven and the', '# New Earth.'], 'heading'),
+    (63, 2, ['| And shall try their works,'], ['| And shall {try} their works,'], 'sign'),
+    (63, 7, ['  name :'], ['  name:'], 'ocr'),
+    (63, 13, ['  blessing :'], ['  blessing:'], 'ocr'),
+    (63, 15, ['  im :'], ['  it:'], 'ocr'),
+    (63, 20, ['| And have caused them to dwell before Me :'], ['| And have caused them to dwell before Me:'], 'ocr'),
+    (63, 22, ['  with Me, .'], ['  with Me,'], 'ocr'),
+    (63, 25, ['| XLVI. The Head of Days and the Son of Man.', '  XLVI. x. And there I saw One, who had a head of'], ['# XLVI. The Head of Days and the Son of Man.', '| XLVI. 1. And there I saw One, who had a head of'], 'heading'),
+    (63, 28, ['| And THis head was white like wool,'], ['| And His head was white like wool,'], 'ocr'),
+    (63, 33, ['  2. And I asked the angel who went with me and'], ['| 2. And I asked the {angel} who went with me and'], 'sign'),
+    (64, 6, ['| Because the Lord of Spirits hath chosen him, _'], ['| Because the Lord of Spirits hath chosen him,'], 'ocr'),
+    (64, 10, ['| Shall traise upt the kings and the mighty from'], ['| Shall †raise up† the kings and the mighty from'], 'sign'),
+    (64, 29, ['| 7. And these are they who tjudget the stars of'], ['| 7. And these are they who †judge† the stars of'], 'sign'),
+    (64, 32, ['| tAnd tread upon the earth and dwell upon', '  itt.'], ['| †And tread upon the earth and dwell upon', '  it†.'], 'sign'),
+    (65, 0, ['| And their faith is in the tgodst which they have'], ['| And their faith is in the †gods† which they have'], 'sign'),
+    (65, 4, ['  '], [], 'ocr'),
+    (65, 7, ['  XLVII. The Prayer of the Righteous for Vengeance', '  and their Joy at its coming.', '  XLVII. 1. And in those days shall have ascended'], ['# XLVII. The Prayer of the Righteous for Vengeance', '# and their Joy at its coming.', '| XLVII. 1. And in those days shall have ascended'], 'heading'),
+    (65, 28, ['  Him :'], ['  Him:'], 'ocr'),
+    (65, 32, ['| Because the number of the righteous had been', '  offered,'], ['| Because the number of the righteous {had been', '  offered},'], 'sign'),
+    (66, 0, ['  XLVIII. The Fount of Righteousness: the Son of', '  Man—the Stay of the Righteous: Judgement of', '  the Kings and the Mighty.', '  XLVIII. xr. And in that place I saw the fountain of'], ['# XLVIII. The Fount of Righteousness: the Son of', '# Man—the Stay of the Righteous: Judgement of', '# the Kings and the Mighty.', '| XLVIII. 1. And in that place I saw the fountain of'], 'heading'),
+    (66, 5, ['| Which was inexhaustible :', '| And around it were many fountains of wisdom ;'], ['| Which was inexhaustible:', '| And around it were many fountains of wisdom;'], 'ocr'),
+    (66, 29, ['  '], [], 'ocr'),
+    (66, 31, ['  revealed him to the holy and righteous ;', '| For he hath preserved the lot of the righteous ;'], ['  revealed him to the holy and righteous;', '| For he hath preserved the lot of the righteous;'], 'ocr'),
+    (66, 36, ['  name of the Lord of Spirits :'], ['  name of the Lord of Spirits:'], 'ocr'),
+    (67, 0, ['  For in his name they are saved,', '  And according to his good pleasure hath it been'], ['| For in his name they are saved,', '| And according to his good pleasure hath it been'], 'layout'),
+    (67, 3, [], ['| 8. In those days downcast in countenance shall'], 'ocr'),
+    (67, 4, ['  And the strong who possess the land because of'], ['| And the strong who possess the land because of'], 'layout'),
+    (67, 6, ['  For on the day of their anguish and affliction'], ['| For on the day of their anguish and affliction'], 'layout'),
+    (67, 8, ['  Mine elect :', '  As straw in the fire so shall they burn before'], ['| 9. And I will give them over into the hands of', '  Mine elect:', '| As straw in the fire so shall they burn before'], 'ocr'),
+    (67, 11, ['  As lead in the water shall they sink before the'], ['| As lead in the water shall they sink before the'], 'layout'),
+    (67, 13, ['  And no trace of them shall any more be found.', '  And on the day of their affliction there shall be', '  rest on the earth, -', '  And before them they shall fall and not rise', '  again :', '  And there shall be no one to take them with his', '  hands and raise them :', '  For they have denied the Lord of Spirits and'], ['| And no trace of them shall any more be found.', '| 10. And on the day of their affliction there shall be', '  rest on the earth,', '| And before them they shall fall and not rise', '  again:', '| And there shall be no one to take them with his', '  hands and raise them:', '| For they have denied the Lord of Spirits and'], 'ocr'),
+    (67, 22, ['  The name of the Lord of Spirits be blessed.', '  And glory faileth not before him for evermore.', '  For he is mighty in all the secrets of righteousness,', '  ', '  And unrighteousness shall disappear as a shadow,', '  And have no continuance;', '  Because the Elect One standeth before the Lord'], ['| The name of the Lord of Spirits be blessed.', '# XLIX. The Power and Wisdom of the Elect One.', '| XLIX. 1. For wisdom is poured out like water,', '| And glory faileth not before him for evermore.', '| 2. For he is mighty in all the secrets of righteousness,', '| And unrighteousness shall disappear as a shadow,', '| And have no continuance;', '| Because the Elect One standeth before the Lord'], 'heading'),
+    (67, 30, ['  And his glory is for ever and ever,', '  And his might unto all generations,'], ['| And his glory is for ever and ever,', '| And his might unto all generations.'], 'ocr'),
+    (68, 10, ['  L. The Glorification and Victory of the Righteous:', '  the Repentance of the Gentiles.', '  L. 1. And in those days a change shall take place for'], ['# L. The Glorification and Victory of the Righteous:', '# the Repentance of the Gentiles.', '| L. 1. And in those days a change shall take place for'], 'heading'),
+    (68, 19, ['  of the Lord of Spirits :'], ['  of the Lord of Spirits:'], 'ocr'),
+    (68, 31, ['  also shall not maintain itself :'], ['  also shall not maintain itself:'], 'ocr'),
+    (69, 0, ['  LI. The Resurrection of the Dead, and the Separation', '| by the Judge of the Righteous and the Wicked.', '  LI. 1. And in those days shall the earth also give'], ['# LI. The Resurrection of the Dead, and the Separation', '# by the Judge of the Righteous and the Wicked.', '| LI. 1. And in those days shall the earth also give'], 'heading'),
+    (69, 7, ['  5 4. For in those days the Elect One shall arise,'], ['| 5a. For in those days the Elect One shall arise,'], 'ocr'),
+    (69, 9, ['  among them: :'], ['  among them:'], 'ocr'),
+    (69, 14, ['| And his mouth shall pour forth all the secrets of', '  wisdom and counsel :'], ['| And his mouth shall {pour} forth all the secrets of', '  wisdom and counsel:'], 'sign'),
+    (69, 24, ['  5b. And the earth shall rejoice,', '  c. And the righteous shall dwell upon it,', '  d. And the elect shall walk thereon.', '  LII. The Seven! Metal Mountains and the Elect One.', '  LII. x. And after those days in that place where'], ['| 5b. And the earth shall rejoice,', '| c. And the righteous shall dwell upon it,', '| d. And the elect shall walk thereon.', '# LII. The Seven Metal Mountains and the Elect One.', '  LII. 1. And after those days in that place where'], 'heading'),
+    (69, 31, ['  borne me towards the west—2. There mine eyes'], ['  borne me towards the west— 2. There mine eyes'], 'ocr'),
+    (69, 34, ['  1 (Only six are mentioned; see Charles’ note in his large', '  edition.—EDD.})'], [], 'note'),
+    (70, 4, ['  secret?” 4. And he said unto me: ‘ All these things'], ['  secret?’ 4. And he said unto me: ‘All these things'], 'ocr'),
+    (70, 9, ['  me: ‘ Wait a little and there shall be revealed unto'], ['  me: ‘Wait a little and there shall be revealed unto'], 'ocr'),
+    (70, 34, ['| g. And all these things shall be (denied and] destroyed'], ['| 9. And all these things shall be [denied and] destroyed'], 'sign'),
+    (71, 0, ['| LIT. LIV. 6. The Valley of Judgement: the Angels of', '| Punishment : the Communities of the Elect One.', '| LIII. 1. There mine eyes saw a deep valley with'], ['# LIII. LIV. 6. The Valley of Judgement: the Angels of', '# Punishment: the Communities of the Elect One.', '  LIII. 1. There mine eyes saw a deep valley with'], 'heading'),
+    (71, 6, ['| become full.'], ['  become full.'], 'layout'),
+    (71, 8, ['  And the sinners devour all whom they lawlessly', '  oppress :', '  Yet the sinners shall be destroyed before the'], ['| And the sinners devour all whom they lawlessly', '  {oppress}:', '| Yet the sinners shall be destroyed before the'], 'sign'),
+    (71, 15, ['  3. For I saw all the angels of punishment abiding'], ['| 3. For I saw all the angels of punishment abiding'], 'layout'),
+    (71, 19, ['  5. And he said unto me: ‘ They prepare'], ['  5. And he said unto me: ‘They prepare'], 'ocr'),
+    (71, 38, ['  saying : ‘ For whom are these chains being prepared?’'], ['  saying: ‘For whom are these chains being prepared?’'], 'ocr'),
+    (72, 0, ['  5. And he said unto me: ‘ These are being prepared', '  for the hosts of Azazél, so that they may take them'], ['  5. And he said unto me: ‘These are being prepared', '  for the hosts of Azâzêl, so that they may take them'], 'ocr'),
+    (72, 12, ['  LIV. 7-LV.2. Noachic Fragment on the first World', '  Judgement.'], ['# LIV. 7–LV. 2. Noachic Fragment on the first World', '# Judgement.'], 'heading'),
+    (72, 21, ['  g. And they shall destroy all who dwell on the earth'], ['  9. And they shall destroy all who dwell on the earth'], 'ocr'),
+    (72, 23, ['  ro, And when they have recognized their unrighteousness'], ['  10. And {when} they have recognized their unrighteousness'], 'sign'),
+    (72, 27, ['  and said : ‘ In vain have I destroyed all who dwell on', '  the earth.” 2. And He sware by His great name:', '  “Henceforth I will not do so to all who dwell on the'], ['  and said: ‘In vain have I destroyed all who dwell on', '  the earth.’ 2. And He sware by His great name:', '  ‘Henceforth I will not do so to all who dwell on the'], 'ocr'),
+    (73, 0, ['| LV. 3-LVI. 4. Final Judgement of Azdzél, the', '  Watchers and their children.', '  3. ‘ When I have desired to take hold of them by the'], ['# LV. 3–LVI. 4. Final Judgement of Azâzêl, the', '# Watchers and their children.', '  3. ‘When I have desired to take hold of them by the'], 'heading'),
+    (73, 4, ['  because of this, I will cause My chastisement and My'], ['  {because of} this, I will cause My chastisement and My'], 'sign'),
+    (73, 6, ['  Spirits. 4. Ye fmighty kingst who dwell on the'], ['  Spirits. 4. Ye †mighty kings† who dwell on the'], 'sign'),
+    (73, 8, ['  he sits on the throne of glory and judges Azazél, and'], ['  he sits on the throne of glory and judges Azâzêl, and'], 'ocr'),
+    (73, 11, ['  LVI. 1. And I sawthere the hosts of the angels of'], ['  LVI. 1. And I saw there the hosts of the angels of'], 'ocr'),
+    (73, 16, ['  said unto me: ‘ To their elect and beloved ones that'], ['  said unto me: ‘To their elect and beloved ones that'], 'ocr'),
+    (73, 24, ['  LVI. 5-8. Last struggle of heathen Powers against', '  Israel.', '| .5 And in those days the angels shall return'], ['# LVI. 5–8. Last struggle of heathen Powers against', '# Israel.', '| 5. And in those days the angels shall return'], 'heading'),
+    (73, 28, ['  Parthians and Medes :'], ['  Parthians and Medes:'], 'ocr'),
+    (74, 17, ['  LVII. The Return from the Dispersion.', '  LVII. x. And it came to pass after this that I saw'], ['# LVII. The Return from the Dispersion.', '  LVII. 1. And it came to pass after this that I saw'], 'heading'),
+    (74, 26, ['  other,inoneday. 3. And they shall all fall down and'], ['  other, in one day. 3. And they shall all fall down and'], 'ocr'),
+    (74, 29, ['  LVIII-LXXI. The Third Parable.', '  LVIII. The Blessedness of the Saints.', '  LVIII. x. And I began to speak the third Parable'], ['# LVIII–LXXI. The Third Parable.', '# LVIII. The Blessedness of the Saints.', '  LVIII. 1. And I began to speak the third Parable'], 'heading'),
+    (75, 3, ['| And the elect in the light of eternal life :'], ['| And the elect in the light of eternal life:'], 'ocr'),
+    (75, 7, ['  with the Lord of Spirits :'], ['  with the Lord of Spirits:'], 'ocr'),
+    (75, 12, ['  the heritage of faith :'], ['  the heritage of faith:'], 'ocr'),
+    (75, 15, ['| 6. And there shall be a light that never endeth,', '| And to a limit (lit. ‘number ’) of days they shall'], ['| 6. And there shall be a light that never {endeth},', '| And to a limit (lit. ‘number’) of days they shall'], 'sign'),
+    (75, 22, ['  before the Lord of Spirits. ’', '  LIX. The Lights and the Thunder.'], ['  before the Lord of Spirits.', '# LIX. The Lights and the Thunder.'], 'heading'),
+    (75, 28, ['  willeth. 2. And there I saw thesecrets of the thunder,'], ['  willeth. 2. And there I saw the secrets of the thunder,'], 'ocr'),
+    (75, 31, ['  judgements executed on the earth, whether they be'], ['  {judgements} executed on the earth, whether they be'], 'sign'),
+    (76, 0, ['  LX. Book of Noah—a Fragment.', '| Quaking of the Heaven: Behemoth and Leviathan:', '  the Elements.'], ['# LX. Book of Noah—a Fragment.', '#+ Quaking of the Heaven: Behemoth and Leviathan:', '# the Elements.'], 'heading'),
+    (76, 5, ['  life of fEnocht. In that Parable I saw how a mighty'], ['  life of †Enoch†. In that Parable I saw how a mighty'], 'sign'),
+    (76, 17, ['  4. And Michael sent another angel from among the'], ['| 4. And Michael sent another angel from among the'], 'layout'),
+    (76, 22, ['  Michael said unto me: ‘ Why art thou disquieted'], ['  Michael said unto me: ‘Why art thou disquieted'], 'ocr'),
+    (76, 24, ['  of His mercy; and He hath been merciful and longsuffering'], ['  of His mercy; and He hath been merciful and long-suffering'], 'ocr'),
+    (76, 29, ['  righteous law, and for those who deny the righteous'], ['  righteous {law}, and for those who deny the righteous'], 'sign'),
+    (77, 0, ['  THE BOOK OF ENOCH "7', '  judgement shall] take place according to His mercy and'], ['  judgement shall take place according to His mercy and'], 'ocr'),
+    (77, 7, ['  with his breast a waste wilderness named fDdidainf,'], ['  with his breast a waste wilderness named †Dûidâin†,'], 'sign'),
+    (77, 16, ['  said to me: ‘ Thou son of man, herein thou dost seek'], ['  said to me: ‘Thou son of man, herein thou dost seek'], 'ocr'),
+    (77, 18, ['  tz. And the other angel who went with me and'], ['  11. And the other angel who went with me and'], 'ocr'),
+    (77, 24, ['  and how they are weighed, and (how) the portals of'], ['  and how they are weighed, and (how) the {portals} of'], 'sign'),
+    (77, 33, ['  once obey. 14. For the thunder has fplaces of restt'], ['  once obey. 14. For the thunder has †places of rest†'], 'sign'),
+    (78, 3, ['  according to the many quarters oftheearth. 16, And'], ['  according to the many quarters of the earth. 16. And'], 'ocr'),
+    (78, 7, ['  forward and disperses amid all the mountains of the.'], ['  forward and disperses amid all the mountains of the'], 'ocr'),
+    (78, 12, ['  special spirit therein, and that which ascends from itis'], ['  special spirit therein, and that which ascends from it is'], 'ocr'),
+    (78, 15, ['  but it has a special chamber; for its course is Tglorioust'], ['  but it has a special chamber; for its course is †glorious†'], 'sign'),
+    (78, 20, ['  the rain, and its course is in winter and summer sand'], ['  the rain, and its course is in winter and summer: and'], 'ocr'),
+    (78, 22, ['  and the one gives to the other. . 21. And when the'], ['  and the one gives to the other. 21. And when the'], 'ocr'),
+    (78, 27, ['  unites with the water on the earth.... 22. For'], ['  unites with the water on the earth. . . . 22. For'], 'ocr'),
+    (78, 30, ['  High who is in heaven : therefore there is a measure'], ['  High who is in heaven: therefore there is a measure'], 'ocr'),
+    (78, 34, ['  with me said to me: ‘ These two monsters, prepared,', '  conformably to the greatness of God, shall feed. Re'], ['  with me said to me: ‘These two monsters, prepared,', '  conformably to the greatness of God, shall feed. . . .'], 'ocr'),
+    (79, 0, ['  LXI. Angels go off to measure Paradise: the Judgement', '| of the Righteous by the Elect One: the Praise', '  of the Elect One and of God.', '  LXI. x. And I saw in those days how long cords', '  were given to those angels, and they took to themsel ves'], ['# LXI. Angels go off to measure Paradise: the Judgement', '# of the Righteous by the Elect One: the Praise', '# of the Elect One and of God.', '  LXI. 1. And I saw in those days how long cords', '  were given to those angels, and they took to themselves'], 'heading'),
+    (79, 6, ['  2. And I asked the angel, saying unto him : ‘ Why', '  have those (angels ) taken these cords and gone off?’', '  And he said unto me: ‘ They have gone to measure.’'], ['  2. And I asked the angel, saying unto him: ‘Why', '  have those (angels) taken these cords and gone off?’', '  And he said unto me: ‘They have gone to measure.’'], 'ocr'),
+    (79, 10, ['| ‘ These shall bring the measures of the righteous,'], ['| ‘These shall bring the measures of the righteous,'], 'ocr'),
+    (79, 30, ['  6. And all who dwell above in the heaven received'], ['| 6. And all who dwell above in the heaven received'], 'layout'),
+    (80, 5, ['| g. And when he shall lift up his countenance'], ['| 9. And when he shall lift up his countenance'], 'ocr'),
+    (80, 14, ['  10. And He will summon all the host of the heavens,'], ['| 10. And He will summon all the host of the heavens,'], 'layout'),
+    (80, 24, ['  goodness, and shall all say with one voice : “ Blessed'], ['  goodness, and shall all say with one voice: “Blessed'], 'ocr'),
+    (80, 28, ['  Him :'], ['  Him:'], 'ocr'),
+    (80, 31, ['| And all the elect who dwell in the garden of life :'], ['| And all the elect who dwell in the garden of life:'], 'ocr'),
+    (80, 37, ['  13. For great is the mercy of the Lord of Spirits,'], ['| 13. For great is the mercy of the Lord of Spirits,'], 'layout'),
+    (81, 3, ['  LXII. Judgement of the Kings and the Mighty :', '  Blessedness of the Righteous.'], ['# LXII. Judgement of the Kings and the Mighty:', '# Blessedness of the Righteous.'], 'heading'),
+    (81, 8, ['  oe your horns if ye are able to recognize the Elect', '  ne.', '| z. And the Lord of Spirits seated him on the'], ['  up your horns if ye are able to recognize the Elect', '  One.’', '| 2. And the Lord of Spirits seated him on the'], 'ocr'),
+    (82, 0, ['  And the kings and the mighty and all who possess', '  For from the beginning the Son of Man was'], ['| 6. And the kings and the mighty and all who possess', '  the earth shall bless and glorify and extol him who', '  rules over all, who was hidden.', '| 7. For from the beginning the Son of Man was'], 'ocr'),
+    (82, 3, ['  And the Most High preserved him in the presence'], ['| And the Most High preserved him in the presence'], 'layout'),
+    (82, 5, ['  And revealed him to the elect.'], ['| And revealed him to the elect.', '| 8. And the congregation of the elect and holy shall'], 'ocr'),
+    (82, 7, ['  And all the elect shall stand before him on that'], ['| And all the elect shall stand before him on that'], 'layout'),
+    (82, 9, [], ['| 9. And all the kings and the mighty and the exalted'], 'ocr'),
+    (82, 10, ['  Shall fall down before him on their faces,', '  And worship and set their hope upon that Son'], ['| Shall fall down before him on their faces,', '| And worship and set their hope upon that Son'], 'layout'),
+    (82, 13, ['  And petition him and supplicate for mercy at'], ['| And petition him and supplicate for mercy at'], 'layout'),
+    (82, 15, ['  Nevertheless that Lord of Spirits will so press'], ['| 10. Nevertheless that Lord of Spirits will so press'], 'ocr'),
+    (82, 17, ['  That they shall hastily go forth from His'], ['| That they shall hastily go forth from His'], 'layout'),
+    (82, 19, ['  And their faces shall be filled with shame,', '  And the darkness shall grow deeper on their faces.', '  And He will deliver them to the angels for'], ['| And their faces shall be filled with shame,', '| And the darkness shall grow deeper on their faces.', '| 11. And {He will deliver} them to the angels for'], 'sign'),
+    (82, 23, ['  To execute vengeance on them because they have'], ['| To execute vengeance on them because they have'], 'layout'),
+    (82, 25, ['  And they shall be a spectacle for the righteous', '  and for His elect :', '  They shall rejoice over them,', '  Because the wrath of the Lord of Spirits resteth'], ['| 12. And they shall be a spectacle for the righteous', '  and for His elect:', '| They shall rejoice over them,', '| Because the wrath of the Lord of Spirits resteth'], 'ocr'),
+    (82, 30, ['  And His sword is drunk with their blood.', '  And the righteous and elect shall be saved on'], ['| And His sword is drunk with their blood.', '| 13. And the righteous and elect shall be saved on'], 'ocr'),
+    (82, 33, ['  And they shall never thenceforward see the'], ['| And they shall never thenceforward see the'], 'layout'),
+    (83, 9, ['  Lord of Spirits :'], ['  Lord of Spirits:'], 'ocr'),
+    (83, 13, ['  LXIII. The unavailing Repentance of the Kings and', '  the Mighty.'], ['# LXIII. The unavailing Repentance of the Kings and', '# the Mighty.'], 'heading'),
+    (84, 0, ['| 5. And they shall say : :'], ['| 5. And they shall say:'], 'ocr'),
+    (84, 3, ['| And confess our faith before His glory !'], ['| And confess our faith before His glory!'], 'ocr'),
+    (84, 8, ['  ever :'], ['  ever:'], 'ocr'),
+    (84, 17, ['| That our Lord is true in all His works,. and in'], ['| That our Lord is true in all His works, and in'], 'ocr'),
+    (84, 20, ['| g. And we pass away from before His face on'], ['| 9. And we pass away from before His face on'], 'ocr'),
+    (84, 23, ['  10. Now they will say unto themselves : ‘ Our souls'], ['| 10. Now they will say unto themselves: ‘Our souls'], 'ocr'),
+    (84, 26, ['  tburdent of Sheol.’'], ['  †burden† of Sheol.’'], 'sign'),
+    (84, 33, ['  12. Thus spake the Lord of Spirits: ‘This is the'], ['| 12. Thus spake the Lord of Spirits: ‘This is the'], 'layout'),
+    (85, 0, ['  LXIV. Vision of the fallen Angels in the Place of', '  Punishment.'], ['# LXIV. Vision of the fallen Angels in the Place of', '# Punishment.'], 'heading'),
+    (85, 4, ['  “These are the angels who descended to the earth,'], ['  ‘These are the angels who descended to the earth,'], 'ocr'),
+    (85, 7, ['| >', '  sin.', '  LXV. Enoch foretells to Noah the Deluge and his own', '  Preservation.'], ['  sin.’', '# LXV. Enoch foretells to Noah the Deluge and his own', '# Preservation.'], 'heading'),
+    (85, 14, ['  the earth, and cried aloud to his grandfather Enoch :', '  and Noah said three times with an embittered voice :'], ['  the earth, and cried aloud to his grandfather Enoch:', '  and Noah said three times with an embittered voice:'], 'ocr'),
+    (85, 19, ['  lest perchance I shall perish with it.” 4. And thereupon'], ['  lest perchance I shall perish with it.’ 4. And thereupon'], 'ocr'),
+    (85, 23, ['  me, and said unto me: ‘ Why hast thou cried unto'], ['  me, and said unto me: ‘Why hast thou cried unto'], 'ocr'),
+    (85, 33, ['  earth: 7. And howsilver is produced from the dust'], ['  earth: 7. And how silver is produced from the dust'], 'ocr'),
+    (86, 4, ['  earth. ro. And He said unto me: “ Because of'], ['  earth. 10. And He said unto me: “Because of'], 'ocr'),
+    (86, 6, ['  upon and shall not be withheld by Me for ever.', '  Because of the sorceries which they have searched -'], ['  upon and shall not be {withheld} by Me for ever.', '  Because of the {sorceries} which they have searched'], 'sign'),
+    (86, 10, ['  place of repentance for ever, because they have'], ['  {place of repentance} for ever, because they have'], 'sign'),
+    (86, 23, ['  ever.’ j', '  LXVI. The Angels of the Waters bidden to hold them', '  in Check.', '  LXVI. x. And after that he showed me the angels'], ['  ever.’', '# LXVI. The Angels of the Waters bidden to hold them', '# in Check.', '  LXVI. 1. And after that he showed me the angels'], 'heading'),
+    (86, 33, ['  cause the waters to rise but should hold them in'], ['  cause {the waters} to rise but should hold them in'], 'sign'),
+    (86, 36, ['  Enoch. é'], ['  Enoch.'], 'ocr'),
+    (87, 0, ['| LXVII. God’s Promise to Noah: Places of Punishment', '  of the Angels and of the Kings.'], ['# LXVII. God’s Promise to Noah: Places of Punishment', '# of the Angels and of the Kings.'], 'heading'),
+    (87, 3, ['  came unto me, and He said unto me: ‘ Noah, thy'], ['  came unto me, and He said unto me: ‘Noah, thy'], 'ocr'),
+    (87, 13, ['  shall not be unfruitful on the face of the earth, but'], ['  shall not {be unfruitful} on the face of the earth, but'], 'sign'),
+    (87, 38, ['  in His name. g. And in proportion as the burning'], ['  in His name. 9. And in proportion as the burning'], 'ocr'),
+    (88, 2, ["  ' before the Lord of Spirits none shall utter an idle"], ['  before the Lord of Spirits none shall utter an idle'], 'ocr'),
+    (88, 7, ['  when those angels are punished in these waters, these -'], ['  when those angels are punished in these waters, these'], 'ocr'),
+    (88, 15, ['  the healing of the body of the kings and the lust of'], ['  the healing of the body of the {kings} and the lust of'], 'sign'),
+    (88, 19, ['| LXVIII. Michael and Raphael astonied at the Severity', '  of the Judgement.', '| LXVIII. 1. And after that my grandfather Enoch'], ['# LXVIII. Michael and Raphael astonied at the Severity', '# of the Judgement.', '  LXVIII. 1. And after that my grandfather Enoch'], 'heading'),
+    (88, 26, ['  Raphael and said : ‘ The power of the spirit transports', '  and makes me to tremble because of the severity'], ['  Raphael and said: ‘The power of the spirit transports', '  and {makes me to tremble} because of the severity'], 'sign'),
+    (88, 29, ['  angels : who can endure the severe judgement which'], ['  angels: who can endure the severe judgement which'], 'ocr'),
+    (88, 32, ['  to Raphael: ‘ Who is he whose heart is not softened'], ['  to Raphael: ‘Who is he whose heart is not softened'], 'ocr'),
+    (89, 7, ['  LXIX. The Names and Functions of the (fallen Angels', '  and) Satans: the secret Oath.'], ['# LXIX. The Names and Functions of the (fallen Angels', '# and) Satans: the secret Oath.'], 'heading'),
+    (89, 10, ['  terrify and make them to tremble because they'], ['  terrify and {make} them {to tremble} because they'], 'sign'),
+    (89, 13, ['  these are their names: the first of them is Samjaza,', '  the second Artaqifa, and the third Armén, the fourth', '  Kékabél, the fifth ¢Taraélt, the sixth Ramjal, the', '  seventh Danjal, the eighth ftNéqaélt, the ninth', '  Baraqél, the tenth Azazél, the eleventh Arm4rés,', '  the twelfth Batarjal, the thirteenth +Busaséjalf,', '  the fourteenth Hananél, the fifteenth +Tdrélt, and', '  the sixteenth Simapésiél, the seventeenth Jetrél,', '  the eighteenth Ttimaél, the nineteenth Tirél, the', '  twentieth ¢ Rimaél t, the twenty-first f Azazél f.'], ['  these are their names: the first of them is Samjâzâ,', '  the second Artâqîfâ, and the third Armên, the fourth', '  Kôkabêl, the fifth †Tûrâêl†, the sixth Rûmjâl, the', '  seventh Dânjâl, the eighth †Nêqâêl†, the ninth', '  Barâqêl, the tenth Azâzêl, the eleventh Armârôs,', '  the twelfth Batarjâl, the thirteenth †Busasêjal†,', '  the fourteenth Hanânêl, the fifteenth †Tûrêl†, and', '  the sixteenth Sîmâpêsîêl, the seventeenth Jetrêl,', '  the eighteenth Tûmâêl, the nineteenth Tûrêl, the', '  twentieth †Rûmâêl†, the twenty-first †Azâzêl†.'], 'sign'),
+    (89, 26, ['  4. The name of the first Jeqén: that is, the one', '  who led astray [all] the sons of God, and brought'], ['  4. The name of the first Jeqôn: that is, the one', '  who led astray [all] the sons of {God}, and brought'], 'sign'),
+    (89, 29, ['  the daughtersof men. 5. And the second was named', '  Asbeél: he imparted to the holy sons of God evil'], ['  the daughters of men. 5. And the second was named', '  Asbeêl: he imparted to the holy sons of {God} evil'], 'sign'),
+    (89, 33, ['  third was named Gadreél: he it is who showed the'], ['  third was named Gâdreêl: he it is who showed the'], 'ocr'),
+    (90, 3, ['  named Pénémite: he taught the children of men the'], ['  named Pênêmûe: he taught the children of men the'], 'ocr'),
+    (90, 5, ['  secrets of their wisdom. g. And he instructed mankind'], ['  secrets of their wisdom. 9. And he instructed mankind'], 'ocr'),
+    (90, 14, ['  this their knowledge they are perishing, and through—', '  this power fit is consuming mef. 12. And the fifth', '  was named Kasdeja: this is he who showed the'], ['  this their knowledge they are perishing, and through', '  this power †it is consuming me†. 12. And the fifth', '  was named Kâsdejâ: this is he who showed the'], 'sign'),
+    (90, 22, ['  named Taba‘ét. 13. And this is the task of KAsbeél,'], ['  named Tabâ‘ĕt. 13. And this is the {task} of Kâsbeêl,'], 'sign'),
+    (90, 25, ['  is Biqa. 14. This (angel) requested Michael to show'], ['  is Bîqâ. 14. This (angel) requested Michael to show'], 'ocr'),
+    (90, 31, ['  this oath Akae in the hand of Michael. 16. And'], ['  this oath Akâe in the hand of Michael. 16. And'], 'ocr'),
+    (91, 0, ['  THE BOOK OF ENOCH gI'], [], 'ocr'),
+    (91, 5, ['| And fas its foundationt He set for it the sand'], ['| And †as its foundation† He set for it the sand'], 'sign'),
+    (91, 21, ['  {22. And in like manner the spirits of the water,'], ['  [22. And in like manner the spirits of the water,'], 'sign'),
+    (91, 26, ['  chambers of the hail and the chambers of the hoarfrost,'], ['  chambers of the hail and the chambers of the hoar-frost,'], 'ocr'),
+    (91, 33, ['  ever.', '| 25. sana this oath is mighty over them,'], ['  ever.]', '| 25. And this oath is mighty over them,'], 'sign'),
+    (92, 0, ['  g2 THE BOOK OF ENOCH', '  Close of the Third Parable.'], ['# Close of the Third Parable.'], 'heading'),
+    (92, 26, ['  LXX. The final Translation of Enoch.'], ['# LXX. The final Translation of Enoch.'], 'heading'),
+    (93, 2, ['  LXXI. Two earlier Visions of Enoch.', '  LXXI. x. And it came to pass after this that my'], ['# LXXI. Two earlier Visions of Enoch.', '  LXXI. 1. And it came to pass after this that my'], 'heading'),
+    (93, 5, ['| And it ascended into the heavens :', '| And I saw the holy sons of God.', '| They were stepping on flames of fire :'], ['| And it ascended into the heavens:', '| And I saw the {holy sons of God}.', '| They were stepping on flames of fire:'], 'sign'),
+    (93, 19, ['  the heaven, .'], ['  the heaven,'], 'ocr'),
+    (94, 1, ['  Ophannin :'], ['  Ophannin:'], 'ocr'),
+    (94, 12, ['| g. And they came forth from that house,'], ['| 9. And they came forth from that house,'], 'ocr'),
+    (94, 20, ['| And my spirit was transfigured ;'], ['| And my spirit was transfigured;'], 'ocr'),
+    (94, 22, ['| . . . With the spirit of power,'], ['| . . . with the spirit of power,'], 'ocr'),
+    (94, 26, ['  Days. 13. Andthat Head of Days came with Michael'], ['  Days. 13. And that Head of Days came with Michael'], 'ocr'),
+    (94, 29, ['  {Lost passage wherein the Son of Man was described as'], ['| [Lost passage wherein the Son of Man was described as'], 'sign'),
+    (94, 31, ['  the angels (as in 46%) concerning the Son of Man as to who'], ['  the angels (as in 46³) concerning the Son of Man as to who'], 'ocr'),
+    (94, 33, ['  14. And he (#. e. the angel) came to me and greeted'], ['  14. And he (i. e. the angel) came to me and greeted'], 'ocr'),
+    (94, 35, ['| ‘This is the Son of Man who is born unto', '  righteousness ;'], ['| ‘{This is} the Son of Man who is born unto', '  righteousness;'], 'sign'),
+    (95, 0, ['| And righteousness abides over him, :'], ['| And righteousness abides over {him},'], 'sign'),
+    (95, 2, ['  him not.’'], ['  {him} not.’'], 'sign'),
+    (95, 4, ['| “ He proclaims unto thee peace in the name of the'], ['| ‘He proclaims unto thee peace in the name of the'], 'ocr'),
+    (95, 10, ['| 16. And all shall walk in his ways since righteousness', '  never forsakes him :', '| With him will be their dwelling-places, and with', '  him their heritage,', '| And they shall not be separated from him for'], ['| 16. And all shall walk in {his} ways since righteousness', '  never forsakes {him}:', '| With {him} will be their dwelling-places, and with', '  {him} their heritage,', '| And they shall not be separated from {him} for'], 'sign'),
+    (95, 20, ['| In the name of the Lord of Spirits forever and'], ['| In the name of the Lord of Spirits for ever and'], 'ocr'),
+]
+
+
+def apply_fixes(pages, fixes=None):
+    """Apply FIXES (or another range's list) to {page: [line]} (in place,
+    last fix first on each page, so the indexes stay those of the voted
+    page); every `old` must be found."""
     by_page = {}
-    for fx in FIXES:
+    for fx in FIXES if fixes is None else fixes:
         by_page.setdefault(fx[0], []).append(fx)
     counts = Counter()
     for pg, fixes in by_page.items():
@@ -730,14 +1068,14 @@ def write(units):
     w("// images of the 1962 impression. Do not edit by hand: correct the generator\n")
     w("// (its FIXES list holds every correction made by hand) and run it again.\n\n")
     w("export type BookOfEnochUnit = {\n")
-    w("  /** Charles's chapter, '1' to '36' (his I. to XXXVI.): the Book of the Watchers. */\n")
+    w("  /** Charles's chapter, '1' to '71' (his I. to LXXI.): the Book of the Watchers (1-36) and the Parables (37-71). */\n")
     w("  chapter: string;\n")
-    w("  /** Charles's verse; iii, iv and xxxv, printed without verse numbers, are one verse, '1'; v. 6-7, whose lines he rearranges, is one verse, '6–7'. */\n")
+    w("  /** Charles's verse; iii, iv and xxxv, printed without verse numbers, are one verse, '1'; v. 6-7, whose lines he rearranges, is one verse, '6–7', and so is xxxix. 6-7; lx. 25, printed after lx. 6, stands there. */\n")
     w("  verse: string;\n")
     w("  /** The printed pages of Charles (1917) the verse runs over. */\n")
     w("  firstPage: string;\n")
     w("  lastPage: string;\n")
-    w("  /** Charles's italic heading printed before this chapter, when there is one (lines joined with \\n). */\n")
+    w("  /** Charles's italic heading printed before this chapter, or before this verse inside a chapter, when there is one (lines joined with \\n). */\n")
     w("  heading?: string;\n")
     w("  /** The verse as printed, with Charles's signs kept (⌜ ⌝, ⌜⌜ ⌝⌝, ⟨ ⟩, [ ], ( ), † †, . . .); a line of his verse setting is a new line; for a parallel verse, \"E: …\" and \"Gᵍ: …\". */\n")
     w("  text: string;\n")
@@ -763,16 +1101,22 @@ def write(units):
 
 def main():
     d = sys.argv[1]
-    a = a_lines(d + "/A.xml")
-    voted = vote(a, [other_tokens(d + "/C.txt"), other_tokens(d + "/D.txt")])
-    for pg, old, new in TAKEN:
-        log(f"  vote p. {pg}: {old!r} -> {new!r}")
-    log(f"{len(TAKEN)} words taken by the vote")
     pages = {}
-    for pg, kind, text in voted:
-        pages.setdefault(pg, []).append(("| " if kind else "  ") + text)
-    counts = apply_fixes(pages)
-    log(f"{sum(counts.values())} fixes: " + ", ".join(f"{k} {n}" for k, n in sorted(counts.items())))
+    for rng, fixes in zip(RANGES, (FIXES, FIXES_PARABLES)):
+        del TAKEN[:]
+        a = a_lines(d + "/A.xml", rng)
+        voted = vote(a, [other_tokens(d + "/C.txt", rng), other_tokens(d + "/D.txt", rng)])
+        log(f"{rng['name']}:")
+        for pg, old, new in TAKEN:
+            log(f"  vote p. {pg}: {old!r} -> {new!r}")
+        log(f"{len(TAKEN)} words taken by the vote")
+        part = {}
+        for pg, kind, text in voted:
+            part.setdefault(pg, []).append(("| " if kind else "  ") + text)
+        counts = apply_fixes(part, fixes)
+        log(f"{sum(counts.values())} fixes: " + ", ".join(f"{k} {n}" for k, n in sorted(counts.items())))
+        assert not set(part) & set(pages), "ranges overlap"
+        pages.update(part)
     units = build_units(pages)
     check_units(units)
     log(f"{len(units)} verses, {sum(1 for u in units if u.get('parallel'))} parallel")

@@ -273,8 +273,9 @@ test("every verse of 1 Enoch i–xxxvi has plain words that say whether the narr
   const en = ALL_CORPORA.find((c) => c.workKey === "gnostic.book-of-enoch")!;
   const withText = en.passages.filter((p) => p.layers.some((l) => l.key === "eng-1917")).map((p) => p.key);
   assert.deepEqual(Object.keys(PLAIN_BOOK_OF_ENOCH).sort(), [...withText].sort());
-  assert.equal(withText.length, 248);
-  for (const [key, words] of Object.entries(PLAIN_BOOK_OF_ENOCH)) {
+  const watchers = withText.filter((key) => Number(key.split(".")[2]) <= 36);
+  assert.equal(watchers.length, 248);
+  for (const [key, words] of Object.entries(PLAIN_BOOK_OF_ENOCH).filter(([key]) => watchers.includes(key))) {
     assert.match(words, /^(The narrator|Enoch) (says|goes on|gives|reports)/, key);
     assert.match(words, /This is the text's religious claim, not a fact\.$/, key);
   }
@@ -292,6 +293,36 @@ test("every verse of 1 Enoch i–xxxvi has plain words that say whether the narr
   assert.match(PLAIN_BOOK_OF_ENOCH["gnostic.1en.21.6"], /^Enoch reports Uriel's words/);
   assert.match(PLAIN_BOOK_OF_ENOCH["gnostic.1en.15.10"], /square brackets as an interpolation/);
   assert.match(PLAIN_BOOK_OF_ENOCH["gnostic.1en.1.9"], /Epistle of Jude/);
+});
+
+test("every verse of the Parables (1 Enoch xxxvii–lxxi) has plain words that name the narrator, Enoch, Noah or the speaker of lx, and call it the text's religious claim", () => {
+  const en = ALL_CORPORA.find((c) => c.workKey === "gnostic.book-of-enoch")!;
+  const parables = en.passages
+    .filter((p) => p.layers.some((l) => l.key === "eng-1917") && Number(p.key.split(".")[2]) >= 37)
+    .map((p) => p.key);
+  assert.equal(parables.length, 294);
+  const plain = (id: string) => PLAIN_BOOK_OF_ENOCH[`gnostic.1en.${id}`];
+  for (const key of parables) {
+    const words = PLAIN_BOOK_OF_ENOCH[key];
+    assert.ok(words, key);
+    assert.match(words, /^(The narrator|Enoch|Noah|The speaker) (says|goes on|gives|reports|dates)/, key);
+    assert.match(words, /This is the text's religious claim, not a fact\.$/, key);
+  }
+  // The narrator: Enoch's descent, the start of the Noah story, lxix. 1–29, Enoch's translation.
+  for (const id of ["37.1", "65.1", "65.2", "69.2", "69.29", "70.1", "70.2"]) assert.match(plain(id), /^The narrator/, id);
+  // Enoch tells the parables and his last visions; Noah tells lxv. 3–lxviii; lx has its own 'I'.
+  for (const id of ["37.2", "38.1", "39.6-7", "46.1", "58.1", "62.7", "64.2", "70.3", "71.11", "71.17"]) assert.match(plain(id), /^Enoch/, id);
+  for (const id of ["65.3", "66.3", "67.1", "68.5"]) assert.match(plain(id), /^Noah/, id);
+  for (const id of ["60.1", "60.25", "60.24"]) assert.match(plain(id), /^The speaker/, id);
+  // Others' words are said to be reported.
+  assert.match(plain("40.9"), /^Enoch reports the angel's answer/);
+  assert.match(plain("45.3"), /^Enoch reports God's words/);
+  assert.match(plain("65.5"), /^Noah reports that his grandfather Enoch/);
+  // Charles's judgements and the print's gaps are named as his and as printed.
+  assert.match(plain("39.1"), /square brackets as an interpolation/);
+  assert.match(plain("60.1"), /Book of Noah—a Fragment/);
+  assert.match(plain("60.21"), /breaks off, as printed/);
+  assert.match(plain("71.13"), /a passage is lost/);
 });
 
 test("the Epistle, every Dictum and the Conclusion of the Turba have plain words, each naming its speaker, and only those", () => {

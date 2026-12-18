@@ -1224,7 +1224,7 @@ export const INVENTORY_SOURCES: SeedSource[] = [
     publisher: "Society for Promoting Christian Knowledge, London",
     publishedYear: 1917,
     reference:
-      "The Book of the Watchers, chapters i–xxxvi, pp. 31–55, cited by Charles's chapter and verse; the key to his signs (p. xxx) and Oesterley's Introduction (pp. vii–xxix) for the composition, the dates of the sections and the versions. Read in the tenth impression of 1962 ('First published in 1917 / Tenth impression, 1962'), the Claremont School of Theology copy on archive.org (bookofenoch0000unse), whose page images were read for every page imported",
+      "The Book of the Watchers, chapters i–xxxvi, pp. 31–55, and the Parables, chapters xxxvii–lxxi, pp. 56–95, cited by Charles's chapter and verse; the key to his signs (p. xxx) and Oesterley's Introduction (pp. vii–xxix) for the composition, the dates of the sections and the versions. Read in the tenth impression of 1962 ('First published in 1917 / Tenth impression, 1962'), the Claremont School of Theology copy on archive.org (bookofenoch0000unse), whose page images were read for every page imported",
     url: "https://archive.org/details/bookofenoch0000unse",
     sourceType: "primary",
     notes:
@@ -4677,8 +4677,8 @@ export const INVENTORY: InventoryWork[] = [
     workKey: "gnostic.book-of-enoch",
     passagePrefix: "gnostic.1en",
     briefItem: 23,
-    title: "The Book of Enoch (1 Enoch), in R. H. Charles's English (1917): chapters I–XXXVI, the Book of the Watchers",
-    alternativeTitles: ["1 Enoch", "The Ethiopic Enoch", "Maṣḥafa Hēnok (Geʽez)", "The Book of the Watchers (chapters i–xxxvi)"],
+    title: "The Book of Enoch (1 Enoch), in R. H. Charles's English (1917): chapters I–LXXI, the Book of the Watchers and the Parables",
+    alternativeTitles: ["1 Enoch", "The Ethiopic Enoch", "Maṣḥafa Hēnok (Geʽez)", "The Book of the Watchers (chapters i–xxxvi)", "The Parables, or Similitudes (chapters xxxvii–lxxi)"],
     corpusGroup: "gnostic",
     traditionClass: "ancient_late_transmission",
     civilisation: "Hellenistic Judaea",
@@ -4688,18 +4688,18 @@ export const INVENTORY: InventoryWork[] = [
     attributionNote:
       "A composite book by several hands. Oesterley's Introduction (1917) gives Charles's dates for its parts, which Charles held 'approximately correct, without committing himself to the certainty of this in each case' (p. xiv): xii–xxxvi with xciii and xci. 12–17 'The oldest pre-Maccabean portions'; vi–xi (with liv. 7–lv. 2, lx, lxv–lxix. 25, cvi–cvii), 'Fragments of \"The Book of Noah\"', 'Pre-Maccabean at the latest'; lxxxiii–xc, the Dream-Visions, 165–161 B.C.; lxxii–lxxxii, the Heavenly Luminaries, before 110 B.C.; xxxvii–lxxi, the Parables, and xci. 1–11, 18, 19–civ, circa 105–64 B.C.; i–v 'The latest portion, but pre-Christian'. He reports that Schürer, Beer, Dalman and Burkitt disagree (pp. xiv–xv). A modern summary (Wikipedia, 'Book of Enoch') puts the older sections at c. 300–200 BC and the Parables at probably c. 100 BC, and reports that Aramaic fragments from Qumran Cave 4 date the oldest copies of the Book of the Watchers to 200–150 BC by their handwriting. The ascription to Enoch, 'the seventh from Adam', is pseudepigraphic: the book is not by the patriarch of Genesis v. It is quoted by name in the Epistle of Jude (14–15; Oesterley names i. 9, v. 4 and xxvii. 2). It survives complete only in Geʽez, from Greek, and is canonical in the Ethiopian Orthodox Tewahedo Church (and, Wikipedia adds, the Eritrean church and the Beta Israel), not in the Jewish or most Christian canons. The English is Charles's (1912, reprinted 1917), from the Ethiopic with the Greek compared.",
     summary:
-      "A Jewish apocalypse in five books told in Enoch's name. Its first book, the Book of the Watchers (chapters i–xxxvi), imported here, opens with Enoch's parable of the coming judgement; tells how two hundred Watchers, angels of heaven, swore an oath on Mount Hermon, took human wives, taught forbidden arts and fathered giants who ravaged the earth, and how God sent his archangels to bind them and to warn Noah of the flood; then Enoch, sent to the Watchers, is taken up in a vision to God's fiery house and throne, and is led by angels through the ends of the earth, the prisons of the fallen stars and angels, the hollows where the dead await judgement, the mountain of God's throne with the tree of life, Jerusalem, and the garden with the tree of wisdom. In R. H. Charles's English (SPCK, 1917), with his signs.",
+      "A Jewish apocalypse in five books told in Enoch's name. Its first book, the Book of the Watchers (chapters i–xxxvi), imported here, opens with Enoch's parable of the coming judgement; tells how two hundred Watchers, angels of heaven, swore an oath on Mount Hermon, took human wives, taught forbidden arts and fathered giants who ravaged the earth, and how God sent his archangels to bind them and to warn Noah of the flood; then Enoch, sent to the Watchers, is taken up in a vision to God's fiery house and throne, and is led by angels through the ends of the earth, the prisons of the fallen stars and angels, the hollows where the dead await judgement, the mountain of God's throne with the tree of life, Jerusalem, and the garden with the tree of wisdom. Its second book, the Parables (xxxvii–lxxi), also imported, tells in three parables of the judgement of the kings and the mighty by the Elect One, the Son of Man, on the throne of glory, with passages Charles took for fragments of a Book of Noah and Enoch's translation to heaven. In R. H. Charles's English (SPCK, 1917), with his signs.",
     referenceEdition: "R. H. Charles, The Book of Enoch (London: SPCK, 1917; the translation of his second edition, Oxford, 1912), chapters i–cviii, by Charles's chapter and verse, with the pages of the 1917 book",
     expectedUnits: null,
-    unitLabel: "verses (chapters i–xxxvi imported: 248 units, iii, iv and xxxv one verse each, v. 6–7 one)",
+    unitLabel: "verses (chapters i–lxxi imported: 542 units; in i–xxxvi 248, iii, iv and xxxv one verse each, v. 6–7 one; in xxxvii–lxxi 294, xxxix. 6–7 one)",
     unitDivisionKind: "verse",
     inventoryBasis:
-      "Not yet counted for the whole book: only the first of its five books is imported. The Book of the Watchers, chapters i–xxxvi, pp. 31–55 of the 1917 book, was read on the page images of the 1962 impression: 36 chapters and 248 units, every verse of Charles's printed text, with iii, iv and xxxv (printed without verse numbers) one verse each, and v. 6–7, whose lines Charles rearranges and letters 6a–7c, one unit. Remaining, listed and not imported: the Parables (xxxvii–lxxi, pp. 56–100), the Book of the Heavenly Luminaries (lxxii–lxxxii), the Dream-Visions (lxxxiii–xc), the Epistle of Enoch and its appendices (xci–cv), the Birth of Noah (cvi–cvii) and the last chapter (cviii), pp. 56–154. Listed, not imported: Oesterley's Introduction (pp. vii–xxix, cited for the dates), Charles's key to his signs (p. xxx, summarised on every verse that uses them), and the short notes in the book. The count is Charles's own numbering; other editions (Knibb's, Nickelsburg's) divide differently and were not read, so nothing is marked verified.",
+      "Not yet counted for the whole book: only the first two of its five books are imported. The Book of the Watchers, chapters i–xxxvi, pp. 31–55 of the 1917 book, was read on the page images of the 1962 impression: 36 chapters and 248 units, every verse of Charles's printed text, with iii, iv and xxxv (printed without verse numbers) one verse each, and v. 6–7, whose lines Charles rearranges and letters 6a–7c, one unit. The Parables, chapters xxxvii–lxxi, pp. 56–95, were read the same way: 35 chapters and 294 units, with xxxix. 6–7 (lines lettered 6a, 7a, 6b, 7b) one unit, li. 5a left at the end of li. 1 where Charles prints it, and lx. 25 kept after lx. 6 where he prints it. Remaining, listed and not imported: the Book of the Heavenly Luminaries (lxxii–lxxxii, beginning on p. 95), the Dream-Visions (lxxxiii–xc), the Epistle of Enoch and its appendices (xci–cv), the Birth of Noah (cvi–cvii) and the last chapter (cviii), pp. 95–154. Listed, not imported: Oesterley's Introduction (pp. vii–xxix, cited for the dates), Charles's key to his signs (p. xxx, summarised on every verse that uses them), and the short notes in the book. The count is Charles's own numbering; other editions (Knibb's, Nickelsburg's) divide differently and were not read, so nothing is marked verified.",
     inventoryConfidence: "high",
     inventoryVerified: false,
     copyrightSummary:
       "Public domain: Charles's translation was first published in 1912 and reprinted in 1917, and he died in 1931; Oesterley's Introduction is cited, not reproduced. The pictures carry the licences their Commons file pages state.",
-    fullTextEditions: ["R. H. Charles, The Book of Enoch (London: SPCK, 1917): the English of chapters i–xxxvi imported; the rest of the book remains"],
+    fullTextEditions: ["R. H. Charles, The Book of Enoch (London: SPCK, 1917): the English of chapters i–lxxi imported; the rest of the book remains"],
     referenceOnlyEditions: [
       "R. H. Charles, The Book of Enoch, second edition (Oxford: Clarendon Press, 1912), the edition the 1917 English reprints; its catalogue record was read, the book was not compared",
       "R. H. Charles, The Ethiopic Version of the Book of Enoch (Oxford, 1906), the Geʽez text Charles translated; known from Wikipedia, not read",
@@ -5064,7 +5064,7 @@ export const INVENTORY: InventoryWork[] = [
       "Origen, Contra Celsum VI.22–38 — the Ophite diagram and the seven archons; imported as its own work, gnostic.origen-contra-celsum",
       "Ascension of Isaiah 6–11 — ascent through seven heavens; imported as its own work, gnostic.ascension-of-isaiah",
       "2 Enoch — the seven heavens; imported as its own work, gnostic.secrets-of-enoch",
-      "1 Enoch — the fallen Watchers and Enoch's journeys; imported as its own work, gnostic.book-of-enoch (the Book of the Watchers, i–xxxvi, so far)",
+      "1 Enoch — the fallen Watchers and Enoch's journeys; imported as its own work, gnostic.book-of-enoch (the Book of the Watchers, i–xxxvi, and the Parables, xxxvii–lxxi, so far)",
     ],
   },
 
