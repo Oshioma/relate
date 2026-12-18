@@ -27,6 +27,7 @@ import { THAYER_TETRABIBLOS_PUBLIC_DOMAIN_STATEMENT } from "./corpus/ptolemy-tet
 import { BREATHING_NOTES, BREATHING_SECTIONS } from "./corpus/books-of-breathing-text";
 import { LITANY_NOTES, LITANY_PARAGRAPHS } from "./corpus/litany-of-re-text";
 import { MOUTH_NOTES, MOUTH_SCENES } from "./corpus/opening-of-the-mouth-text";
+import { THOTH_HYMNS } from "./corpus/hymns-to-thoth-text";
 import { SET_SUTEKH_EVENTS } from "../set-sutekh-seed";
 import { MARKER_PICTURES } from "./marker-pictures";
 import { COPYRIGHT_EXCERPT_MAX_CHARS, dateRoleFromWhatIsDated, whatIsDatedFor } from "./taxonomy";
@@ -4383,6 +4384,211 @@ test("the Opening of the Mouth's pictures: the Commons pictures are UNVERIFIED; 
   // The new marker: KV62 and the LACMA ostracon, both UNVERIFIED.
   const marker = MARKER_PICTURES["opening-of-the-mouth"];
   assert.deepEqual(marker.map((m) => m.url), [seen.get("mouth-kv62-ay-opens-tutankhamun")!.url, seen.get("mouth-lacma-ostracon")!.url]);
+  for (const m of marker) assert.match(m.caption ?? "", /^UNVERIFIED — /);
+});
+
+test("the hymns and prayers to Thoth come whole from Erman's book in Blackman's English, all four, with Erman's notes and italics said to be his", () => {
+  const work = INVENTORY.find((w) => w.workKey === "egy.hymns-to-thoth")!;
+  const file = corpusFor("egy.hymns-to-thoth")!;
+  assert.equal(work.passagePrefix, "egy.thoth-hymns");
+  assert.equal(work.expectedUnits, 4);
+  assert.equal(work.unitDivisionKind, "hymn");
+  assert.equal(work.inventoryVerified, false);
+  assert.match(work.attributionNote!, /a religious claim, not a fact\.$/);
+  assert.match(work.summary, /a religious claim, not a fact\.$/);
+  assert.ok(work.referenceOnlyEditions!.some((e) => e.startsWith("A. H. Gardiner") && /known by name only, not read/.test(e)));
+  assert.ok(work.referenceOnlyEditions!.some((e) => e.startsWith("P. Boylan") && /listed, not imported/.test(e)));
+  // Item 10 of the brief points here.
+  const ritual = INVENTORY.find((w) => w.workKey === "egy.temple-ritual")!;
+  assert.ok(ritual.proposedMembers!.some((m) => m.startsWith("Hymns to Thoth (e.g. Papyrus Sallier I, ostraca);") && m.endsWith("imported as its own work, egy.hymns-to-thoth")));
+  for (const key of [
+    "erman-blackman-1927-literature",
+    "erman-blackman-1927-literature-scans",
+    "erman-1923-literatur-der-aegypter",
+    "erman-1925-schuelerhandschriften",
+    "gardiner-1937-late-egyptian-miscellanies",
+    "boylan-1922-thoth",
+    "wikipedia-adolf-erman",
+    "wikipedia-aylward-m-blackman",
+    "wikipedia-thoth",
+    "wikipedia-hermopolis",
+    "wikipedia-eighteenth-dynasty",
+    "wikipedia-nineteenth-dynasty",
+    "wikipedia-merneptah",
+  ]) {
+    assert.ok(INVENTORY_SOURCES.some((s) => s.key === key), key);
+    assert.ok(file.sources.some((s) => s.key === key), key);
+  }
+  const erman = INVENTORY_SOURCES.find((s) => s.key === "erman-blackman-1927-literature")!;
+  assert.match(erman.notes!, /Public domain in the United States: published in 1927/);
+  assert.match(erman.notes!, /Blackman died on 9 March 1956/);
+  assert.match(erman.notes!, /protected to the end of 2026/);
+  assert.match(INVENTORY_SOURCES.find((s) => s.key === "gardiner-1937-late-egyptian-miscellanies")!.reference!, /Known by name only/);
+  // The work passage cites the Egyptian and Gardiner, and quotes neither.
+  const set = file.passages[0];
+  assert.equal(set.key, "egy.thoth-hymns.set");
+  assert.equal(set.layers.filter((l) => l.content && l.key !== PLAIN_LAYER_KEY).length, 0);
+  assert.equal(set.layers.find((l) => l.key === "eng-gardiner")!.licence, "copyrighted_reference");
+  assert.match(set.summary!, /a religious claim, not a fact\.$/);
+  assert.match(set.notes!, /Imported: every piece addressed to Thoth in Erman's book, whole/);
+  assert.match(set.notes!, /Not imported, and listed here:/);
+  assert.match(set.notes!, /one remark in a footnote, marked '\[Translator\]', is Blackman's of 1927/);
+  assert.match(set.notes!, /I give first place to those which are addressed to the celestial colleague and patron of scribes, Thōth\./);
+  // Four hymns in Erman's order, each with its pages.
+  const hymns = file.passages.filter((p) => p.divisionKind === "hymn");
+  assert.deepEqual(hymns.map((p) => p.key), ["egy.thoth-hymns.1", "egy.thoth-hymns.2", "egy.thoth-hymns.3", "egy.thoth-hymns.4"]);
+  assert.equal(hymns.length, work.expectedUnits);
+  assert.equal(file.passages.length, 1 + 4);
+  assert.deepEqual(THOTH_HYMNS.map((h) => [h.heading, h.firstPage, h.lastPage]), [
+    ["3. To Thōth", 140, 140],
+    ["[Prayer to Thōth.]", 305, 305],
+    ["[Prayer to Thōth.]", 305, 306],
+    ["[To an image of Thōth.]", 306, 306],
+  ]);
+  assert.notEqual(deriveCompleteness(work, { importedUnits: 4, verifiedUnits: 0 }), "verified_against_edition");
+  const manuscripts = ["bm-5656-board", "pap-anastasi-v", "pap-sallier-i", "pap-anastasi-iii"];
+  hymns.forEach((unit, i) => {
+    assert.equal(unit.parentKey, "egy.thoth-hymns.set", unit.key);
+    assert.equal(unit.verificationStatus, "unverified", unit.key);
+    assert.match(unit.label, new RegExp(`^Hymn ${i + 1}: `), unit.key);
+    assert.match(unit.reference, new RegExp(`^Hymns and prayers to Thoth, ${i + 1} of 4: Erman's '.+'; Erman, The Literature of the Ancient Egyptians, tr\\. Blackman \\(1927\\), (p\\. \\d+|pp\\. \\d+–\\d+)$`), unit.key);
+    const layer = unit.layers.find((l) => l.key === "eng-1927")!;
+    assert.equal(layer.licence, "public_domain_us", unit.key);
+    assert.equal(layer.layer, "translation", unit.key);
+    assert.equal(layer.sourceKey, "erman-blackman-1927-literature", unit.key);
+    assert.match(layer.evidence, /scripts\/texts\/erman-hymns-to-thoth\.py/, unit.key);
+    assert.ok(unit.layers.some((l) => l.key === PLAIN_LAYER_KEY), `${unit.key} has no plain words`);
+    assert.doesNotMatch(layer.content!, /™|_|�|\{|\}|\||  |"|\w- [a-z]|[^\n]\n[^\n]|\n\n\n| [!?;:]|\d/, unit.key);
+    assert.deepEqual(unit.witnesses!.map((w) => w.manuscriptKey), [manuscripts[i]], unit.key);
+    assert.match(unit.notes!, /the hymn's religious claim, not a fact/, unit.key);
+  });
+  const text = (n: number) => file.passages.find((p) => p.key === `egy.thoth-hymns.${n}`)!.layers.find((l) => l.key === "eng-1927")!.content!;
+  assert.match(text(1), /^In the form of a schoolboy’s exercise written on a writing-board of the Eighteenth Dynasty, but probably of earlier date\.\n\nDaily adoration of Thōth\./);
+  assert.match(text(1), /Exult in the hall of Kēb over what he hath done\./);
+  assert.match(text(2), /^Come to me, Thōth, thou lordly ibis, thou god, for whom yearneth Hermopolis\. Letter-writer of the Nine Gods, great one in Unu\./);
+  assert.match(text(2), /Thou it is who careth for him that hath no \. \. \. Fate and the Harvest-goddess are with thee\./);
+  assert.match(text(2), /say: “Great things are they that Thōth hath done\.”/);
+  assert.match(text(3), /Thou great dôm-palm, that is sixty cubits in height/);
+  assert.match(text(3), /The hot-headed \(cometh\) and thou art \(choked\?\)\.$/);
+  assert.match(text(4), /^The scribe has set up a small statue of Thōth/);
+  assert.match(text(4), /O Thōth, if thou wilt be to me a champion, I will fear not for the eye\.$/);
+  // Erman's twenty footnotes, in the notes of their hymns; Blackman's remark marked as his.
+  assert.deepEqual(THOTH_HYMNS.map((h) => h.notes.length), [3, 6, 6, 5]);
+  const notes = file.passages.map((p) => p.notes ?? "").join(" ");
+  assert.equal((notes.match(/Erman's note \(p\. \d+, n\. \d\)/g) ?? []).length, 20);
+  assert.match(file.passages[1].notes!, /Erman's note \(p\. 140, n\. 1\) to 'of the Eighteenth Dynasty,': 'Brit\. Mus\., 5656; cf\. Turajeff/);
+  assert.match(file.passages[4].notes!, /from the evil eye \[Translator\]\.\)'/);
+  // The italics, Erman's free renderings and interpolations, are listed as his.
+  assert.match(file.passages[1].notes!, /Printed in italic, Erman's mark for 'free renderings of passages and other interpolations'/);
+  assert.match(file.passages[1].notes!, /The last paragraph is Erman's own summary of the rest of the board, not a translation/);
+  assert.match(file.passages[4].notes!, /The first paragraph, in italic, is Erman's own introduction, not a translation/);
+  assert.deepEqual(THOTH_HYMNS.map((h) => h.italic.length), [4, 0, 0, 1]);
+});
+
+test("the hymns to Thoth are dated from Erman's statements (second-hand) and the 1927 title page, on a new marker", () => {
+  const file = corpusFor("egy.hymns-to-thoth")!;
+  const set = file.passages[0];
+  assert.deepEqual(
+    set.dates!.map((d) => [d.role, d.startYear, d.endYear, d.datePrecision, d.isApproximate, d.sourceKey]),
+    [
+      ["manuscript", -1549, -1291, "century", true, "erman-blackman-1927-literature"],
+      ["manuscript", -1212, -1202, "decade", true, "erman-blackman-1927-literature"],
+      ["manuscript", -1291, -1188, "century", true, "erman-blackman-1927-literature"],
+      ["translation_publication", 1927, 1927, "year", false, "erman-blackman-1927-literature"],
+    ]
+  );
+  assert.match(set.dates![0].originalDateText, /writing-board of the Eighteenth Dynasty, but probably of earlier date/);
+  assert.match(set.dates![1].originalDateText, /The papyrus was written under King Merneptah \(circa 1230 B\.C\.\)/);
+  assert.match(set.dates![2].evidence, /not a date he gives these papyri where he prints the prayers/);
+  assert.match(set.dates![3].originalDateText, /First Published in 1927/);
+  assert.deepEqual(file.manuscripts!.map((m) => [m.key, m.objectKind]), [
+    ["bm-5656-board", "tablet"],
+    ["pap-anastasi-v", "papyrus"],
+    ["pap-sallier-i", "papyrus"],
+    ["pap-anastasi-iii", "papyrus"],
+  ]);
+  // The same museum number for an ostracon on p. 309 is noted, not resolved.
+  assert.match(file.manuscripts![0].notes!, /'Brit\. Mus\. Ostracon, 5656'.*left open here/);
+  // The Book of Thoth record is a different text, so the work makes its own marker.
+  const work = INVENTORY.find((w) => w.workKey === "egy.hymns-to-thoth")!;
+  assert.ok(work.anchor && "event" in work.anchor);
+  assert.equal(work.anchor.event.slug, "hymns-to-thoth");
+  assert.match(work.anchor.event.description, /book-of-thoth-demotic/);
+  assert.match(work.anchor.event.description, /What the hymns say of Thoth is a religious claim, not a fact\.$/);
+  assert.deepEqual(
+    work.anchor.event.claims.map((c) => [dateRoleFromWhatIsDated(c.whatIsDated!), c.startYear, c.endYear, c.sourceKey]),
+    [
+      ["manuscript", -1549, -1291, "erman-blackman-1927-literature"],
+      ["manuscript", -1212, -1202, "erman-blackman-1927-literature"],
+      ["manuscript", -1291, -1188, "erman-blackman-1927-literature"],
+      ["translation_publication", 1927, undefined, "erman-blackman-1927-literature"],
+    ]
+  );
+});
+
+test("the hymns to Thoth's links are proposed resemblances, none claiming that one text knew another", () => {
+  const file = corpusFor("egy.hymns-to-thoth")!;
+  const links = file.links ?? [];
+  const keys = new Set(ALL_CORPORA.flatMap((f) => f.passages.map((p) => p.key)));
+  assert.equal(new Set(links.map((l) => l.key)).size, links.length, "duplicate link key");
+  assert.equal(links.length, 22);
+  for (const link of links) {
+    assert.ok(keys.has(link.from) && keys.has(link.to), link.key);
+    assert.equal(link.reviewStatus, "proposed", link.key);
+    assert.match(link.from, /^egy\.thoth-hymns\.[1-4]$/, link.key);
+    assert.match(link.transmissionEvidence, /^None shown\./, link.key);
+    assert.doesNotMatch(`${link.similarities} ${link.differences} ${link.transmissionEvidence}`, /\bcop(ied|y)\b/, link.key);
+    assert.notEqual(link.connectionClass, "direct_textual_parallel", link.key);
+    assert.notEqual(link.connectionClass, "documented_transmission", link.key);
+  }
+  const doreal = links.find((l) => l.key === "thoth-hymns-1-doreal-thoth-the-atlantean")!;
+  assert.equal(doreal.connectionClass, "contradiction");
+  assert.ok(doreal.contradictionNote);
+  // Thoth as Hermes in the Hermetica, the Asclepius, the Kore Kosmou, Iamblichus, Plutarch and the Emerald Tablet;
+  // the Egyptian texts; and the modern writers.
+  for (const prefix of ["herm.ch.", "herm.ascl.", "herm.sh.", "greek.iamb.", "greek.plut.", "arab.tab.", "egy.bd.", "egy.ct.", "egy.cow.", "egy.memphite.", "egy.litany.", "egy.mouth.", "egy.breath.", "modern.hall.", "modern.hpb.", "modern.kyb.", "modern.doreal."]) {
+    assert.ok(links.some((l) => l.to.startsWith(prefix)), prefix);
+  }
+});
+
+test("the hymns to Thoth's pictures: the Commons colossus is UNVERIFIED; the Met's objects are related evidence that says so", () => {
+  const file = corpusFor("egy.hymns-to-thoth")!;
+  const placed = file.passages.flatMap((p) => (p.images ?? []).map((i) => [p.key, i] as const));
+  const images = [...(file.images ?? []), ...placed.map(([, i]) => i)];
+  const seen = new Map(images.map((i) => [i.key, i]));
+  assert.equal(seen.size, images.length, "duplicate image key");
+  assert.equal(seen.size, 6);
+  const elsewhere = new Set(ALL_CORPORA.filter((f) => f.workKey !== "egy.hymns-to-thoth").flatMap((f) => [...(f.images ?? []), ...f.passages.flatMap((p) => p.images ?? [])].map((i) => i.url)));
+  for (const image of seen.values()) {
+    assert.match(image.url, /^https:\/\/(upload\.wikimedia\.org\/wikipedia\/commons|images\.metmuseum\.org\/CRDImages)\//, image.key);
+    assert.match(image.sourcePageUrl, /^https:\/\/(commons\.wikimedia\.org\/wiki\/File:|www\.metmuseum\.org\/art\/collection\/search\/\d+$)/, image.key);
+    assert.ok(image.licence, image.key);
+    assert.equal(image.licenceStatus, "open", image.key);
+    assert.ok(!elsewhere.has(image.url), `${image.key} repeats a picture shown elsewhere`);
+    if (image.identificationStatus === "unverified") {
+      assert.match(image.caption, /^UNVERIFIED — /, image.key);
+      assert.ok(image.whatIsUnverified, image.key);
+    } else {
+      assert.doesNotMatch(image.caption, /UNVERIFIED/, image.key);
+    }
+    if (image.url.includes("metmuseum")) assert.match(image.caption, /Related evidence/, image.key);
+    else assert.equal(image.identificationStatus, "unverified", image.key);
+  }
+  assert.deepEqual(
+    placed.map(([key, i]) => [key, i.key]),
+    [
+      ["egy.thoth-hymns.set", "thoth-hymns-hermopolis-colossal-baboon"],
+      ["egy.thoth-hymns.1", "thoth-hymns-met-scribal-palette"],
+      ["egy.thoth-hymns.2", "thoth-hymns-met-scribe-with-baboon"],
+      ["egy.thoth-hymns.2", "thoth-hymns-met-ibis-maat-inlay"],
+      ["egy.thoth-hymns.4", "thoth-hymns-met-red-jasper-baboon"],
+      ["egy.thoth-hymns.4", "thoth-hymns-met-marble-baboon"],
+    ]
+  );
+  assert.match(seen.get("thoth-hymns-hermopolis-colossal-baboon")!.licence!, /CC BY-SA 3\.0/);
+  // The new marker: the colossus, UNVERIFIED.
+  const marker = MARKER_PICTURES["hymns-to-thoth"];
+  assert.deepEqual(marker.map((m) => m.url), [seen.get("thoth-hymns-hermopolis-colossal-baboon")!.url]);
   for (const m of marker) assert.match(m.caption ?? "", /^UNVERIFIED — /);
 });
 

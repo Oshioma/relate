@@ -166,6 +166,7 @@ export const TEXT_DIVISION_KINDS = [
   { key: "scene", label: "Scene", hint: "A scene with its captions." },
   { key: "gate", label: "Gate", hint: "A gate of the Book of Gates." },
   { key: "maxim", label: "Maxim", hint: "One maxim of a wisdom instruction." },
+  { key: "hymn", label: "Hymn", hint: "One hymn or prayer in a set of them — Erman's hymns and prayers to Thoth." },
   { key: "saying", label: "Saying", hint: "One numbered saying (logion) of a sayings collection — the Gospel of Thomas." },
   { key: "verse", label: "Verse", hint: "A numbered verse within a chapter, in the edition's own numbering — R. H. Charles's Ascension of Isaiah." },
   { key: "page", label: "Page", hint: "A page of a standard reference edition — a Stephanus page of Plato." },
