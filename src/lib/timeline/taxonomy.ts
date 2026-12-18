@@ -11,6 +11,7 @@ import {
   Compass,
   Rocket,
   Circle,
+  Footprints,
   type LucideIcon,
 } from "lucide-react";
 
@@ -36,6 +37,7 @@ export type TimelineCategoryKey =
   | "culture"
   | "exploration"
   | "future"
+  | "human_origins"
   | "other";
 
 // `string & {}` keeps autocomplete for the built-ins while letting a custom
@@ -63,6 +65,10 @@ export const TIMELINE_CATEGORIES: TimelineCategoryMeta[] = [
   { key: "culture", label: "Culture", icon: Palette, dotClass: "bg-pink-500", chipClass: "bg-pink-500/12 text-pink-700 dark:text-pink-300" },
   { key: "exploration", label: "Exploration", icon: Compass, dotClass: "bg-teal-500", chipClass: "bg-teal-500/12 text-teal-700 dark:text-teal-300" },
   { key: "future", label: "Future", icon: Rocket, dotClass: "bg-indigo-500", chipClass: "bg-indigo-500/12 text-indigo-700 dark:text-indigo-300" },
+  // HUMAN ORIGINS & EVOLUTION. Its own category rather than "science" or
+  // "archaeology", because it is where fossil, genetic and archaeological
+  // evidence meet, and readers asked to be able to open it by itself.
+  { key: "human_origins", label: "Human Origins & Evolution", icon: Footprints, dotClass: "bg-yellow-700", chipClass: "bg-yellow-700/12 text-yellow-800 dark:text-yellow-300" },
   { key: "other", label: "Other", icon: Circle, dotClass: "bg-slate-400", chipClass: "bg-slate-500/12 text-slate-700 dark:text-slate-300" },
 ];
 
@@ -573,6 +579,41 @@ export const EVENT_RELATIONS = [
     label: "Part of",
     inverse: "Includes",
     hint: "A family within a quarter, a quarter within a village, a village within a clan — as the cited source describes the structure.",
+  },
+  // HUMAN ORIGINS. Evolutionary relationships are hypotheses, so every one of
+  // these is a claim with a source and a viewpoint on the edge. The family
+  // tree draws an edge whose viewpoint is mainstream ("conventional") as a
+  // SOLID line, and anything else ("hypothesis", "disputed") as DASHED.
+  {
+    key: "possible_ancestor_of",
+    label: "Possibly ancestral to",
+    inverse: "Possibly descended from",
+    hint:
+      "A proposed ancestor–descendant relationship between two populations or species, as the cited research argues it. Fossils almost never prove direct descent; the viewpoint says how widely the proposal is accepted.",
+  },
+  {
+    key: "shares_ancestor_with",
+    label: "Shares a common ancestor with",
+    inverse: "Shares a common ancestor with",
+    hint: "Two branches that split from one ancestral population, neither descended from the other — sister lineages.",
+  },
+  {
+    key: "interbred_with",
+    label: "Interbred with",
+    inverse: "Interbred with",
+    hint: "Genetic evidence (DNA in fossils or in living people) shows the two populations had children together.",
+  },
+  {
+    key: "specimen_of",
+    label: "A fossil assigned to",
+    inverse: "Has this fossil assigned to it",
+    hint: "This specimen has been attributed to that species by the researchers named. Attributions can be argued over and changed.",
+  },
+  {
+    key: "discovery_of",
+    label: "The modern discovery of",
+    inverse: "Discovered in modern times",
+    hint: "Links the date something was found (or recognised) to the record of how old it is. Two different dates, one object.",
   },
 ] as const;
 
@@ -2260,4 +2301,89 @@ export function citationBreaksChain(key: string | null | undefined): boolean {
  */
 export function genealogyHasAncientBase(stages: (string | null | undefined)[]): boolean {
   return stages.some((s) => s === "ancient_primary" || s === "later_antiquity");
+}
+
+// ---------------------------------------------------------------------------
+// HOW FIRMLY A CLAIM IS HELD, AND WHAT IT RESTS ON
+//
+// Added for Human Origins & Evolution, and usable by any record.
+//
+// EVIDENCE_STRENGTHS is NOT a confidence score and nothing computes it. It is
+// a label a researcher assigns from this fixed list, describing where the
+// scientific community stands — and it can change when the evidence does.
+// The list is ordered from settled to rejected, and "discredited" claims are
+// kept on the record rather than deleted, so a reader can see why they fell.
+//
+// EVIDENCE_KINDS says what a claim rests on. Fossils, genomes, archaeological
+// finds and oral or religious traditions are different kinds of knowledge,
+// and readers can filter each independently.
+// ---------------------------------------------------------------------------
+
+export const EVIDENCE_STRENGTHS = [
+  {
+    key: "well_established",
+    label: "Well established",
+    hint: "Supported by many independent lines of evidence and methods; specialists do not seriously dispute it.",
+    chipClass: "bg-emerald-600/12 text-emerald-800 dark:text-emerald-300",
+    dotClass: "fill-emerald-600",
+  },
+  {
+    key: "widely_accepted",
+    label: "Widely accepted",
+    hint: "Most specialists accept it, though it rests on fewer finds or methods and some details are still argued.",
+    chipClass: "bg-teal-600/12 text-teal-800 dark:text-teal-300",
+    dotClass: "fill-teal-600",
+  },
+  {
+    key: "under_debate",
+    label: "Under scientific debate",
+    hint: "Published specialists actively disagree, on grounds a reader can follow. The disagreement is part of the finding.",
+    chipClass: "bg-amber-500/15 text-amber-800 dark:text-amber-300",
+    dotClass: "fill-amber-500",
+  },
+  {
+    key: "preliminary",
+    label: "Preliminary evidence",
+    hint: "Recently published or resting on a single site or sample; not yet tested by other teams.",
+    chipClass: "bg-sky-600/12 text-sky-800 dark:text-sky-300",
+    dotClass: "fill-sky-600",
+  },
+  {
+    key: "speculative",
+    label: "Speculative",
+    hint: "A reasonable idea that the evidence allows but does not show. Worth knowing; not a finding.",
+    chipClass: "bg-violet-600/12 text-violet-800 dark:text-violet-300",
+    dotClass: "fill-violet-600",
+  },
+  {
+    key: "discredited",
+    label: "Discredited",
+    hint: "Shown to be wrong by later evidence — a misdated layer, a misidentified bone, a hoax. Kept so readers can see why.",
+    chipClass: "bg-rose-600/12 text-rose-800 dark:text-rose-300",
+    dotClass: "fill-rose-600",
+  },
+] as const;
+
+export type EvidenceStrengthKey = (typeof EVIDENCE_STRENGTHS)[number]["key"];
+
+export function evidenceStrength(key: string | null | undefined) {
+  return EVIDENCE_STRENGTHS.find((strength) => strength.key === key) ?? null;
+}
+
+export const EVIDENCE_KINDS = [
+  { key: "fossil", label: "Fossil evidence", hint: "Bones, teeth or footprints of the creatures themselves." },
+  { key: "genetic", label: "Genetic evidence", hint: "Ancient DNA or proteins, or what the DNA of living people implies." },
+  { key: "archaeological", label: "Archaeological evidence", hint: "Things made or used: tools, hearths, beads, art, structures." },
+  { key: "geological", label: "Geological evidence", hint: "The rocks, ash layers and sediments that date the finds or the world they lived in." },
+  {
+    key: "oral_religious",
+    label: "Oral or religious tradition",
+    hint: "What a people's own tellings or sacred texts say. A different kind of knowledge from a measurement, shown alongside it rather than ranked against it.",
+  },
+] as const;
+
+export type EvidenceKindKey = (typeof EVIDENCE_KINDS)[number]["key"];
+
+export function evidenceKind(key: string | null | undefined) {
+  return EVIDENCE_KINDS.find((kind) => kind.key === key) ?? null;
 }

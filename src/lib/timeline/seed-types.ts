@@ -186,6 +186,14 @@ export type SeedClaim = {
    * question, and without this they would be stacked as though they were.
    */
   whatIsDated?: string;
+  /**
+   * An EVIDENCE_STRENGTHS key — where scientific opinion stands on THIS claim
+   * (well established … discredited). A label, never a score. Optional; a
+   * claim without it reads exactly as it always did.
+   */
+  evidenceStrength?: string;
+  /** An EVIDENCE_KINDS key — fossil, genetic, archaeological, geological, oral_religious. */
+  evidenceKind?: string;
 };
 
 /**
@@ -612,6 +620,12 @@ export type SeedEvent = {
   remainsLocation?: string;
   /** Catalogue/accession number of the remains, where they have one. */
   accessionNumber?: string;
+  /**
+   * Structured detail written to timeline_event_profiles — a species profile,
+   * a fossil discovery, a milestone. Optional: added for Human Origins &
+   * Evolution, absent from every dataset before it. Never holds a date.
+   */
+  profile?: { kind: "species" | "specimen" | "discovery" | "milestone" | "migration"; data: Record<string, unknown> };
 };
 
 export type SeedTrack = {
