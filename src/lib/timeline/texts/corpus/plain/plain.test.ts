@@ -23,6 +23,7 @@ import { PLAIN_IRENAEUS } from "./irenaeus";
 import { PLAIN_ORIGEN_CONTRA_CELSUM } from "./origen-contra-celsum";
 import { PLAIN_ASCENSION_OF_ISAIAH } from "./ascension-of-isaiah";
 import { PLAIN_SECRETS_OF_ENOCH } from "./secrets-of-enoch";
+import { PLAIN_BOOK_OF_ENOCH } from "./book-of-enoch";
 import { PLAIN_STOBAEUS } from "./stobaeus";
 import { PLAIN_HERMETICA } from "./hermetica";
 import { PLAIN_KAGEMNI } from "./kagemni";
@@ -266,6 +267,31 @@ test("the prologue and every verse of 2 Enoch have plain words, with the narrato
   for (const key of ["1.10", "16.5", "37.1", "37.2", "57.2"]) assert.match(PLAIN_SECRETS_OF_ENOCH[`gnostic.2en.${key}`], /square brackets/, key);
   assert.match(PLAIN_SECRETS_OF_ENOCH["gnostic.2en.30.3"], /Kruno; in the second, Aphrodite; in the third, Ares; in the fourth, the Sun; in the fifth, Zeus; in the sixth, Hermes; and in the seventh, the moon/);
   assert.match(PLAIN_SECRETS_OF_ENOCH["gnostic.2en.47.5"], /breaks off as printed/);
+});
+
+test("every verse of 1 Enoch i–xxxvi has plain words that say whether the narrator or Enoch speaks and call it the text's religious claim, and only those", () => {
+  const en = ALL_CORPORA.find((c) => c.workKey === "gnostic.book-of-enoch")!;
+  const withText = en.passages.filter((p) => p.layers.some((l) => l.key === "eng-1917")).map((p) => p.key);
+  assert.deepEqual(Object.keys(PLAIN_BOOK_OF_ENOCH).sort(), [...withText].sort());
+  assert.equal(withText.length, 248);
+  for (const [key, words] of Object.entries(PLAIN_BOOK_OF_ENOCH)) {
+    assert.match(words, /^(The narrator|Enoch) (says|goes on|gives|reports)/, key);
+    assert.match(words, /This is the text's religious claim, not a fact\.$/, key);
+  }
+  // The narrator tells i. 1–2, the Watchers' story (vi–xi) and xii. 1–2, xiii. 1–2; Enoch tells the rest.
+  for (const key of ["1.1", "1.2", "6.1", "7.4", "8.3", "9.7", "10.2", "11.2", "12.1", "12.2", "13.1", "13.2"]) {
+    assert.match(PLAIN_BOOK_OF_ENOCH[`gnostic.1en.${key}`], /^The narrator/, key);
+  }
+  for (const key of ["1.3", "1.9", "5.6-7", "12.3", "13.3", "14.20", "15.1", "17.1", "22.7", "25.3", "32.6", "36.4"]) {
+    assert.match(PLAIN_BOOK_OF_ENOCH[`gnostic.1en.${key}`], /^Enoch/, key);
+  }
+  // Others' words are said to be reported: the archangels, God, the guiding angels.
+  assert.match(PLAIN_BOOK_OF_ENOCH["gnostic.1en.9.5"], /^The narrator reports the archangels' prayer/);
+  assert.match(PLAIN_BOOK_OF_ENOCH["gnostic.1en.10.20"], /^The narrator reports God's words/);
+  assert.match(PLAIN_BOOK_OF_ENOCH["gnostic.1en.15.3"], /^Enoch reports God's message/);
+  assert.match(PLAIN_BOOK_OF_ENOCH["gnostic.1en.21.6"], /^Enoch reports Uriel's words/);
+  assert.match(PLAIN_BOOK_OF_ENOCH["gnostic.1en.15.10"], /square brackets as an interpolation/);
+  assert.match(PLAIN_BOOK_OF_ENOCH["gnostic.1en.1.9"], /Epistle of Jude/);
 });
 
 test("the Epistle, every Dictum and the Conclusion of the Turba have plain words, each naming its speaker, and only those", () => {
