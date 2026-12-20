@@ -1,18 +1,25 @@
-// THE BOOK OF ENOCH (1 ENOCH), CHAPTERS I–XXXVI (THE BOOK OF THE WATCHERS), IN
-// PLAIN WORDS: a close paraphrase of each verse of R. H. Charles's English
-// (SPCK, 1917; his translation of 1912). Two voices tell the book, and each
-// paraphrase says which: the narrator, who speaks of Enoch and the Watchers
-// in the third person (i. 1–2, vi–xi, xii. 1–2 and xiii. 1–2) ("The narrator
-// says ..."), and Enoch, who speaks in the first person, in his parable
-// (i. 3–v) and in his account of his mission, his vision and his journeys
-// (xii. 3–xxxvi) ("Enoch says ..."). The words of others (Semjâzâ and the
-// Watchers, the archangels, God, and the angels who guide Enoch) are said to
-// be reported by whichever of the two is telling. Where Charles prints the
-// Ethiopic and the Greek side by side, the paraphrase follows the Ethiopic and
-// names any difference that matters. Words Charles holds to be interpolations,
-// in square brackets, are paraphrased and said to be bracketed where they are
-// more than a word or two. Every paraphrase ends by saying that what it
-// reports is the text's religious claim, not a fact.
+// THE BOOK OF ENOCH (1 ENOCH), CHAPTERS I–LXXI (THE BOOK OF THE WATCHERS AND
+// THE PARABLES), IN PLAIN WORDS: a close paraphrase of each verse of R. H.
+// Charles's English (SPCK, 1917; his translation of 1912). Each paraphrase
+// says who is telling. In the Book of the Watchers two voices tell the book:
+// the narrator, who speaks of Enoch and the Watchers in the third person
+// (i. 1–2, vi–xi, xii. 1–2 and xiii. 1–2) ("The narrator says ..."), and
+// Enoch, who speaks in the first person, in his parable (i. 3–v) and in his
+// account of his mission, his vision and his journeys (xii. 3–xxxvi) ("Enoch
+// says ..."). In the Parables (xxxvii–lxxi) the narrator gives Enoch's
+// descent (xxxvii. 1), the opening of the Noah story (lxv. 1–2), lxix. 1–29,
+// which names no speaker, and Enoch's translation (lxx. 1–2); Enoch tells the
+// three parables and lxx. 3–lxxi; Noah tells lxv. 3–lxviii in the first
+// person; and the 'I' of lx, which the text dates 'in the life of Enoch'
+// (the name daggered by Charles) but who speaks of 'my grandfather', 'the
+// seventh from Adam', as taken up (lx. 8), is called 'the speaker'. The words of others (Semjâzâ and the
+// Watchers, the archangels, God, the kings, and the angels who guide Enoch)
+// are said to be reported by whichever voice is telling. Where Charles prints
+// the Ethiopic and the Greek side by side, the paraphrase follows the
+// Ethiopic and names any difference that matters. Words Charles holds to be
+// interpolations, in square brackets, and words he marks as corrupt are said
+// to be so where they are more than a word or two. Every paraphrase ends by
+// saying that what it reports is the text's religious claim, not a fact.
 
 const CLAIM = "This is the text's religious claim, not a fact.";
 
@@ -295,6 +302,334 @@ const PLAIN: Record<string, string> = {
   "36.2": "Enoch says that from there he went east to the ends of heaven and saw the three eastern portals of heaven open, with small portals above them.",
   "36.3": "Enoch says that through each of these small portals the stars of heaven pass and run their course westward on the path shown to them.",
   "36.4": "Enoch says that whenever he saw these things he blessed the Lord of Glory, who has done great and glorious wonders to show the greatness of his work to angels, spirits and people, so that they might praise his work and all his creation, see the work of his might, and bless him for ever.",
+  // ---------------------------------------------------------------- XXXVII
+  "37.1": "The narrator says that this is the second vision Enoch saw, the vision of wisdom, and gives his descent: Enoch son of Jared, son of Mahalalel, son of Cainan, son of Enos, son of Seth, son of Adam.",
+  "37.2": "Enoch says that this is the beginning of the words of wisdom he raised his voice to speak to those who live on earth: listen, people of ancient times, and see, you who come after, the words of the Holy One which he will speak before the Lord of Spirits.",
+  "37.3": "Enoch says that it would have been better to tell them only to the people of ancient times, but even from those who come after he will not hold back the beginning of wisdom.",
+  "37.4": "Enoch says that until now the Lord of Spirits has never given such wisdom as he has received, according to his insight and to the good pleasure of the Lord of Spirits, who has given him the lot of eternal life.",
+  "37.5": "Enoch says that three parables were given to him, and he raised his voice and told them to those who live on the earth.",
+  // ---------------------------------------------------------------- XXXVIII
+  "38.1": "Enoch says, beginning the first parable, that the time will come when the congregation of the righteous appears, sinners are judged for their sins and driven from the face of the earth,",
+  "38.2": "Enoch goes on: and when the Righteous One appears before the righteous, whose chosen works depend on the Lord of Spirits, and light appears to the righteous and chosen on earth, where then will the sinners live, and those who have denied the Lord of Spirits rest? It would have been better for them never to have been born.",
+  "38.3": "Enoch says that when the secrets of the righteous are revealed, the sinners judged and the godless driven from the presence of the righteous and chosen,",
+  "38.4": "Enoch goes on: from then on those who possess the earth will no longer be powerful and exalted, and will not be able to look at the face of the holy, because the Lord of Spirits has made his light shine on the faces of the holy, righteous and chosen.",
+  "38.5": "Enoch says that then the kings and the mighty will perish and be handed over to the righteous and holy.",
+  "38.6": "Enoch says that from then on no one will seek mercy for them from the Lord of Spirits, because their life is at an end.",
+  // ---------------------------------------------------------------- XXXIX
+  "39.1": "Enoch says (in a passage Charles puts in square brackets as an interpolation, and with three words he marks as corrupt) that in those days chosen and holy children will come down from the high heaven, and their offspring will become one with the children of men.",
+  "39.2": "Enoch says, still within the brackets and speaking of himself in the third person, that in those days Enoch received books of zeal and wrath, of unrest and expulsion; and, after the brackets, that the Lord of Spirits says mercy will not be granted to them.",
+  "39.3": "Enoch says that in those days a whirlwind carried him off from the earth and set him down at the end of the heavens.",
+  "39.4": "Enoch says that there he saw another vision: the dwellings of the holy and the resting-places of the righteous.",
+  "39.5": "Enoch says that he saw their dwellings with God's righteous angels and their resting-places with the holy; they petitioned, interceded and prayed for the children of men, righteousness flowed before them like water and mercy like dew on the earth, and so it is among them for ever.",
+  "39.6-7": "Enoch says, in lines Charles rearranges and labels 6a, 7a, 6b, 7b, that in that place he saw the Elect One of righteousness and faith, with his dwelling under the wings of the Lord of Spirits; righteousness will prevail in his days, the righteous and chosen before God will be countless and shine like fiery lights (Charles marks 'strong' as corrupt), praising the name of the Lord of Spirits, and righteousness before him will never fail (a last line repeating this is in Charles's square brackets).",
+  "39.8": "Enoch says that he wished to live there and longed for that dwelling; his portion has been there from before, for so it has been settled for him before the Lord of Spirits.",
+  "39.9": "Enoch says that in those days he praised and extolled the name of the Lord of Spirits, because God has destined him for blessing and glory, by the good pleasure of the Lord of Spirits.",
+  "39.10": "Enoch says that he gazed at that place for a long time, blessing and praising God and saying: blessed is he, and may he be blessed from the beginning and for ever.",
+  "39.11": "Enoch goes on with his praise: before God there is no ceasing; before the world was created he knew what is for ever and what will be from generation to generation.",
+  "39.12": "Enoch goes on with his praise: those who do not sleep bless God, standing before his glory and saying, 'Holy, holy, holy is the Lord of Spirits: he fills the earth with spirits.'",
+  "39.13": "Enoch says that he saw all those who do not sleep, standing before God and blessing him: blessed be you, and blessed be the name of the Lord for ever.",
+  "39.14": "Enoch says that his face was changed, for he could no longer look.",
+  // ---------------------------------------------------------------- XL
+  "40.1": "Enoch says that after that he saw thousands of thousands and ten thousand times ten thousand, a countless multitude standing before the Lord of Spirits.",
+  "40.2": "Enoch says that on the four sides of the Lord of Spirits he saw four presences, different from those who do not sleep, and learned their names from the angel who went with him and showed him all hidden things.",
+  "40.3": "Enoch says that he heard the voices of those four presences praising the Lord of glory.",
+  "40.4": "Enoch says that the first voice blesses the Lord of Spirits for ever.",
+  "40.5": "Enoch says that he heard the second voice blessing the Elect One and the chosen ones who depend on the Lord of Spirits.",
+  "40.6": "Enoch says that he heard the third voice praying and interceding for those who live on the earth, and pleading in the name of the Lord of Spirits.",
+  "40.7": "Enoch says that he heard the fourth voice driving off the Satans and forbidding them to come before the Lord of Spirits to accuse those who live on the earth.",
+  "40.8": "Enoch says that he asked the angel of peace who went with him who the four presences were whose words he had heard and written down.",
+  "40.9": "Enoch reports the angel's answer: the first is Michael, merciful and long-suffering; the second, set over all the diseases and wounds of mankind, is Raphael; the third, set over all the powers, is Gabriel; and the fourth, set over the repentance that leads to hope for those who inherit eternal life, is Phanuel.",
+  "40.10": "Enoch says that these are the four angels of the Lord of Spirits and the four voices he heard in those days.",
+  // ---------------------------------------------------------------- XLI
+  "41.1": "Enoch says that after that he saw all the secrets of the heavens: how the kingdom is divided and how people's actions are weighed in the balance.",
+  "41.2": "Enoch says that he saw the dwellings of the chosen and of the holy, and saw all the sinners who deny the name of the Lord of Spirits driven from there and dragged off, unable to stay because of the punishment that comes from the Lord of Spirits.",
+  "41.3": "Enoch says that there he saw the secrets of lightning and thunder, of the winds and how they are divided to blow over the earth, and of the clouds and dew, where they come from and how they soak the dusty earth.",
+  "41.4": "Enoch says that he saw closed chambers from which the winds are sent out, the chambers of hail, of mist and of the clouds, whose cloud has hovered over the earth since the world began.",
+  "41.5": "Enoch says that he saw the chambers of the sun and moon, where they come out and return, how one surpasses the other, their stately orbits, which they never leave, add to or take from, and how they keep faith with each other by the oath that binds them.",
+  "41.6": "Enoch says that the sun goes out first and travels its path by the command of the Lord of Spirits, whose name is mighty for ever.",
+  "41.7": "Enoch says that he saw the hidden and the visible path of the moon, which completes its course by day and night opposite the sun before the Lord of Spirits; they give thanks and praise without resting, for their thanksgiving is their rest.",
+  "41.8": "Enoch says that the sun often changes for a blessing or a curse, and the moon's path is light to the righteous and darkness to sinners, in the name of the Lord, who separated light from darkness, divided the spirits of people and strengthened the spirits of the righteous.",
+  "41.9": "Enoch says that no angel or power can hinder this, for God appoints a judge over them all, who judges them all before him.",
+  // ---------------------------------------------------------------- XLII
+  "42.1": "Enoch says that Wisdom found no place to live, and then a dwelling was given her in the heavens.",
+  "42.2": "Enoch says that Wisdom went out to live among the children of men and found nowhere to stay, so she went back to her place and took her seat among the angels.",
+  "42.3": "Enoch says that Unrighteousness came out of her chambers, found those she did not look for, and lived among them, as welcome as rain in a desert and dew on thirsty ground.",
+  // ---------------------------------------------------------------- XLIII–XLIV
+  "43.1": "Enoch says that he saw other lightnings and the stars of heaven, and how God called them all by name and they obeyed him.",
+  "43.2": "Enoch says that he saw how they are weighed in a just balance by their amount of light, the width of their spaces, the day they appear, how their revolution produces lightning, their revolution by the number of the angels, and how they keep faith with each other.",
+  "43.3": "Enoch says that he asked the angel who went with him and showed him what was hidden what these were.",
+  "43.4": "Enoch reports the angel's answer: the Lord of Spirits has shown him their parable (Charles's 'parabolic meaning'): they are the names of the holy who live on the earth and believe in the name of the Lord of Spirits for ever.",
+  "44.1": "Enoch says that he saw something else about the lightnings: how some of the stars rise and become lightnings and cannot give up their new form.",
+  // ---------------------------------------------------------------- XLV
+  "45.1": "Enoch says that this is the second parable, about those who deny the name of the dwelling of the holy ones and the Lord of Spirits.",
+  "45.2": "Enoch says that they will not go up into heaven or come onto the earth: such will be the lot of the sinners who have denied the name of the Lord of Spirits, kept for the day of suffering and distress.",
+  "45.3": "Enoch reports God's words: on that day my Elect One will sit on the throne of glory and test their works, and the places of rest will be countless; and the souls of my chosen ones, and of those who have called on my glorious name, will grow strong when they see my Elect One.",
+  "45.4": "Enoch goes on with God's words: then I will make my Elect One live among them, and I will transform the heaven and make it an eternal blessing and light,",
+  "45.5": "Enoch goes on with God's words: and I will transform the earth and make it a blessing, and make my chosen ones live on it; but sinners and evildoers will not set foot on it.",
+  "45.6": "Enoch goes on with God's words: I have satisfied my righteous ones with peace and made them live before me, but judgement awaits the sinners with me, and I will destroy them from the face of the earth.",
+  // ---------------------------------------------------------------- XLVI
+  "46.1": "Enoch says that there he saw one who had a head of days, whose head was white like wool, and with him another being whose face looked like a man's, full of grace, like one of the holy angels.",
+  "46.2": "Enoch says that he asked the angel who went with him and showed him all hidden things about that Son of Man: who he was, where he came from, and why he went with the Head of Days.",
+  "46.3": "Enoch reports the angel's answer: this is the Son of Man who has righteousness, with whom righteousness lives, who reveals all the treasures of what is hidden, because the Lord of Spirits has chosen him, and whose lot is first before the Lord of Spirits in uprightness for ever.",
+  "46.4": "Enoch goes on with the angel's words: this Son of Man whom you have seen will rouse the kings and the mighty from their seats (Charles marks 'raise up' as corrupt, and a line on the strong and their thrones as an interpolation), loosen the reins of the strong and break the teeth of sinners;",
+  "46.5": "Enoch goes on with the angel's words: he will put down the kings (a line in Charles's square brackets) because they do not praise God or humbly acknowledge where their kingdom came from.",
+  "46.6": "Enoch goes on with the angel's words: he will bring down the pride of the strong and fill them with shame; darkness will be their home and worms their bed, with no hope of rising, because they do not praise the name of the Lord of Spirits.",
+  "46.7": "Enoch goes on with the angel's words: these are the ones who judge the stars of heaven, tread on the earth and live on it (words Charles marks as corrupt), whose deeds are all unrighteous, whose power rests on their riches, who trust in gods they have made with their hands and deny the name of the Lord of Spirits (a line about raising their hands against the Most High is in Charles's square brackets),",
+  "46.8": "Enoch goes on with the angel's words: and they persecute the houses of God's congregations and the faithful who depend on the name of the Lord of Spirits.",
+  // ---------------------------------------------------------------- XLVII
+  "47.1": "Enoch says that in those days the prayer of the righteous, and their blood, will have gone up from the earth before the Lord of Spirits.",
+  "47.2": "Enoch says that in those days the holy ones in heaven will join with one voice to plead and pray (words of praise and thanks are in Charles's square brackets) for the blood of the righteous that has been shed, so that their prayer may not be in vain, judgement may be done for them, and they need not suffer for ever.",
+  "47.3": "Enoch says that in those days he saw the Head of Days seat himself on the throne of his glory; the books of the living were opened before him, and all his host in heaven and his counsellors stood before him,",
+  "47.4": "Enoch goes on: and the hearts of the holy were filled with joy, because the number of the righteous had been offered, their prayer heard, and their blood required before the Lord of Spirits.",
+  // ---------------------------------------------------------------- XLVIII
+  "48.1": "Enoch says that there he saw the fountain of righteousness, which never runs dry, surrounded by many fountains of wisdom; all the thirsty drank from them and were filled with wisdom, and they lived with the righteous, holy and chosen.",
+  "48.2": "Enoch says that at that hour the Son of Man was named in the presence of the Lord of Spirits, and his name before the Head of Days.",
+  "48.3": "Enoch says that before the sun and the signs were created, before the stars of heaven were made, his name was named before the Lord of Spirits.",
+  "48.4": "Enoch says that he will be a staff for the righteous to lean on so that they do not fall, the light of the Gentiles and the hope of the troubled in heart.",
+  "48.5": "Enoch says that all who live on earth will fall down and worship before him, and praise, bless and sing to the Lord of Spirits.",
+  "48.6": "Enoch says that for this reason he was chosen and hidden before God, before the creation of the world and for ever.",
+  "48.7": "Enoch says that the wisdom of the Lord of Spirits has revealed him to the holy and righteous, because he has kept the lot of the righteous, who have hated this unrighteous world and all its ways in the name of the Lord of Spirits; in his name they are saved, and their life is as he wills.",
+  "48.8": "Enoch says that in those days the kings of the earth, and the strong who possess the land by the work of their hands, will be downcast, for on the day of their anguish they will not be able to save themselves,",
+  "48.9": "Enoch reports God's words: I will hand them over to my chosen ones; they will burn like straw in the fire before the holy and sink like lead in water before the righteous, and no trace of them will be found.",
+  "48.10": "Enoch says that on the day of their affliction there will be rest on the earth; they will fall and not rise, and no one will lift them up, because they have denied the Lord of Spirits and his Anointed; blessed be the name of the Lord of Spirits.",
+  // ---------------------------------------------------------------- XLIX
+  "49.1": "Enoch says that wisdom is poured out like water, and glory never fails before the Elect One.",
+  "49.2": "Enoch says that he is mighty in all the secrets of righteousness, and unrighteousness will vanish like a shadow, because the Elect One stands before the Lord of Spirits, with glory for ever and might for all generations.",
+  "49.3": "Enoch says that in him lives the spirit of wisdom, of insight, of understanding and might, and the spirit of those who have fallen asleep in righteousness.",
+  "49.4": "Enoch says that he will judge secret things, and no one will be able to speak a lie before him, for he is the Elect One before the Lord of Spirits, as God wills.",
+  // ---------------------------------------------------------------- L
+  "50.1": "Enoch says that in those days a change will come for the holy and chosen: the light of days will rest on them, and glory and honour will turn to them,",
+  "50.2": "Enoch goes on: on the day of affliction, when evil has been stored up against the sinners, the righteous will win in the name of the Lord of Spirits, and God will make the others see it, so that they may repent and give up the works of their hands.",
+  "50.3": "Enoch says that they will have no honour through the name of the Lord of Spirits, yet through his name they will be saved, and he will have compassion on them, for his compassion is great.",
+  "50.4": "Enoch says that God is righteous in his judgement too; unrighteousness will not hold its ground before his glory, and at his judgement the unrepentant will perish.",
+  "50.5": "Enoch reports the Lord of Spirits' words: from now on I will have no mercy on them.",
+  // ---------------------------------------------------------------- LI
+  "51.1": "Enoch says that in those days the earth will give back what was entrusted to it, Sheol what it received, and hell what it owes; and, in a line Charles prints here and labels 5a, that in those days the Elect One will arise,",
+  "51.2": "Enoch goes on: and he will choose the righteous and holy from among them, for the day of their salvation has come near.",
+  "51.3": "Enoch reports God's words: in those days the Elect One will sit on my throne and pour out all the secrets of wisdom and counsel, for the Lord of Spirits has given them to him and glorified him.",
+  "51.4": "Enoch says that in those days the mountains will leap like rams and the hills skip like lambs full of milk, and the faces of the angels in heaven will light up with joy (Charles brackets 'all').",
+  "51.5": "Enoch says, in lines Charles labels 5b–d, that the earth will rejoice, the righteous will live on it, and the chosen will walk on it.",
+  // ---------------------------------------------------------------- LII
+  "52.1": "Enoch says that after those days, in the place where he had seen all the visions of hidden things, having been carried off in a whirlwind and borne towards the west,",
+  "52.2": "Enoch goes on: there he saw all the secret things of heaven that will be: a mountain of iron, of copper, of silver, of gold, of soft metal and of lead.",
+  "52.3": "Enoch says that he asked the angel who went with him what these things were that he had seen in secret.",
+  "52.4": "Enoch reports the angel's answer: all these will serve the rule of God's Anointed, so that he may be powerful and mighty on the earth.",
+  "52.5": "Enoch reports that the angel of peace said: wait a little, and all the secret things surrounding the Lord of Spirits will be revealed to you.",
+  "52.6": "Enoch goes on with the angel's words: these mountains of iron, copper, silver, gold, soft metal and lead will all be like wax before the fire in the presence of the Elect One, like water streaming down from above (Charles brackets 'upon those mountains'), and powerless at his feet.",
+  "52.7": "Enoch goes on with the angel's words: in those days no one will be saved by gold or silver, and no one will be able to escape.",
+  "52.8": "Enoch goes on with the angel's words: there will be no iron for war and no breastplate to wear; bronze will be useless, tin not valued and lead not wanted (Charles brackets a repeated phrase).",
+  "52.9": "Enoch goes on with the angel's words: all these will be destroyed from the face of the earth (Charles brackets 'denied and') when the Elect One appears before the Lord of Spirits.",
+  // ---------------------------------------------------------------- LIII
+  "53.1": "Enoch says that there he saw a deep valley with open mouths; all who live on earth, sea and islands will bring the Elect One gifts and tokens of homage, but that valley will never be filled.",
+  "53.2": "Enoch says that their hands do lawless deeds and the sinners devour those they oppress, yet the sinners will be destroyed before the Lord of Spirits, banished from his earth and perish for ever.",
+  "53.3": "Enoch says that he saw all the angels of punishment there, preparing all the instruments of Satan.",
+  "53.4": "Enoch says that he asked the angel of peace who went with him for whom they were preparing these instruments.",
+  "53.5": "Enoch reports the angel's answer: they are preparing them for the kings and the mighty of this earth, to destroy them.",
+  "53.6": "Enoch goes on with the angel's words: after this the Righteous and Elect One will make the house of his congregation appear, and from then on they will no longer be hindered in the name of the Lord of Spirits.",
+  "53.7": "Enoch goes on with the angel's words: these mountains will not stand firm as the earth before his righteousness, the hills will be like a fountain of water, and the righteous will rest from the oppression of sinners.",
+  // ---------------------------------------------------------------- LIV
+  "54.1": "Enoch says that he looked and turned to another part of the earth, and saw there a deep valley of burning fire.",
+  "54.2": "Enoch says that they brought the kings and the mighty and began to throw them into this deep valley.",
+  "54.3": "Enoch says that there he saw them making their instruments, iron chains of immeasurable weight.",
+  "54.4": "Enoch says that he asked the angel of peace who went with him for whom these chains were being prepared.",
+  "54.5": "Enoch reports the angel's answer: they are being prepared for the hosts of Azâzêl, to take them and throw them into the abyss of complete condemnation, covering their jaws with rough stones, as the Lord of Spirits commanded.",
+  "54.6": "Enoch goes on with the angel's words: Michael, Gabriel, Raphael and Phanuel will seize them on that great day and throw them into the burning furnace, so that the Lord of Spirits may punish them for becoming subject to Satan and leading astray those who live on the earth.",
+  "54.7": "Enoch reports further words, in the passage Charles heads a Noachic fragment on the first world judgement: in those days punishment will come from the Lord of Spirits, and he will open all the chambers of the waters above the heavens and the fountains beneath the earth.",
+  "54.8": "Enoch goes on with those words: all the waters will join together; the water above the heavens is the male, and the water beneath the earth the female.",
+  "54.9": "Enoch goes on with those words: they will destroy all who live on the earth and under the ends of the heaven.",
+  "54.10": "Enoch goes on with those words: and when they have recognised the unrighteousness they have done on the earth, they will perish by these waters.",
+  // ---------------------------------------------------------------- LV
+  "55.1": "Enoch reports, still within Charles's Noachic fragment, that after that the Head of Days repented and said: in vain have I destroyed all who live on the earth.",
+  "55.2": "Enoch reports that God swore by his great name: from now on I will not do so to all who live on the earth; I will set a sign in the heaven as a pledge of good faith between me and them for ever, as long as heaven is above the earth, as I command.",
+  "55.3": "Enoch reports God's words, after the fragment: when I wish to seize them by the hand of the angels on the day of distress and pain, I will make my punishment and my anger rest on them, says God, the Lord of Spirits.",
+  "55.4": "Enoch goes on with God's words: you kings who live on the earth (Charles marks 'mighty kings' as corrupt) will have to watch my Elect One sit on the throne of glory and judge Azâzêl, all his associates and all his hosts in the name of the Lord of Spirits.",
+  // ---------------------------------------------------------------- LVI
+  "56.1": "Enoch says that he saw there the hosts of the angels of punishment going out, holding scourges and chains of iron and bronze.",
+  "56.2": "Enoch says that he asked the angel of peace who went with him to whom those holding the scourges were going.",
+  "56.3": "Enoch reports the angel's answer: to their chosen and beloved ones, to throw them into the chasm of the abyss of the valley.",
+  "56.4": "Enoch goes on with the angel's words: then that valley will be filled with their chosen and beloved, the days of their lives will end, and the days of their leading astray will no longer be counted.",
+  "56.5": "Enoch goes on with the angel's words: in those days the angels will return and hurl themselves eastward on the Parthians and Medes, stirring up the kings with a spirit of unrest, so that they break out from their thrones like lions from their lairs and hungry wolves among the flocks.",
+  "56.6": "Enoch goes on with the angel's words: they will go up and trample the land of God's chosen ones (a line calling it a threshing-floor and a highway is in Charles's square brackets),",
+  "56.7": "Enoch goes on with the angel's words: but the city of God's righteous will stop their horses; they will start to fight among themselves, a man will not know his brother nor a son his father or mother, until the corpses are past counting and their punishment is not in vain.",
+  "56.8": "Enoch goes on with the angel's words: in those days Sheol will open its jaws and swallow them up, and that will be the end of them; Sheol will devour the sinners in the sight of the chosen.",
+  // ---------------------------------------------------------------- LVII
+  "57.1": "Enoch says that after this he saw another host of wagons with men riding on them, coming on the winds from the east and from the west to the south.",
+  "57.2": "Enoch says that the noise of their wagons was heard; the holy ones in heaven noticed the uproar, the pillars of the earth were moved from their place, and the sound was heard from one end of heaven to the other in one day.",
+  "57.3": "Enoch says that they will all fall down and worship the Lord of Spirits, and that this is the end of the second parable.",
+  // ---------------------------------------------------------------- LVIII
+  "58.1": "Enoch says that he began to speak the third parable, about the righteous and chosen.",
+  "58.2": "Enoch says: blessed are you, righteous and chosen, for your lot will be glorious.",
+  "58.3": "Enoch says that the righteous will be in the light of the sun and the chosen in the light of eternal life; their days will be unending, and the days of the holy without number.",
+  "58.4": "Enoch says that they will seek the light and find righteousness with the Lord of Spirits, and the righteous will have peace in the name of the Eternal Lord.",
+  "58.5": "Enoch says that after this the holy in heaven will be told to seek out the secrets of righteousness, the heritage of faith, for it has become as bright as the sun on earth and the darkness is past.",
+  "58.6": "Enoch says that there will be a light that never ends, and their days will have no limit, for the darkness will have been destroyed first, and the light of uprightness established for ever before the Lord of Spirits (a line repeating this is in Charles's square brackets).",
+  // ---------------------------------------------------------------- LIX
+  "59.1": "Enoch says (in a chapter Charles puts wholly in square brackets as an interpolation) that in those days he saw the secrets of the lightnings and the lights and the judgements they carry out: they flash for a blessing or a curse as the Lord of Spirits wills.",
+  "59.2": "Enoch says, still within the brackets, that he saw the secrets of the thunder and how its sound is heard when it resounds in heaven, and was shown the judgements carried out on the earth, for well-being and blessing or for a curse, by the word of the Lord of Spirits.",
+  "59.3": "Enoch says, at the end of the brackets, that after that all the secrets of the lights and lightnings were shown to him, and they flash for blessing and for plenty.",
+  // ---------------------------------------------------------------- LX
+  "60.1": "The speaker dates his vision (in the chapter Charles heads 'Book of Noah—a Fragment') to the year five hundred, the seventh month, the fourteenth day, in the life of Enoch (Charles marks the name as corrupt), and says that in that parable he saw a mighty quaking shake the heaven of heavens, and the host of the Most High and the angels, thousands upon thousands, were greatly disturbed.",
+  "60.2": "The speaker says that the Head of Days sat on the throne of his glory, with the angels and the righteous standing round him.",
+  "60.3": "The speaker says that great trembling and fear seized him, his loins gave way, his reins dissolved, and he fell on his face.",
+  "60.4": "The speaker says that Michael sent another of the holy angels, who raised him up, and his spirit returned, for he had not been able to bear the sight of this host and the shaking of heaven.",
+  "60.5": "The speaker reports Michael's words: why are you disturbed by such a vision? Until today the day of God's mercy lasted, and he has been merciful and long-suffering towards those who live on the earth.",
+  "60.6": "The speaker goes on with Michael's words: when the day of power, punishment and judgement comes, which the Lord of Spirits has prepared for those who do not worship the righteous law, who deny the righteous judgement and who take his name in vain, that day is prepared: a covenant for the chosen, an inquisition for sinners.",
+  "60.25": "The speaker goes on with Michael's words, in a verse Charles prints here, after verse 6: when the punishment of the Lord of Spirits rests on them, it will not come in vain, and it will kill children with their mothers and with their fathers; afterwards the judgement will take place according to God's mercy and patience.",
+  "60.7": "The speaker says that on that day two monsters were parted: a female called Leviathan, to live in the depths of the ocean over the springs of the waters,",
+  "60.8": "The speaker goes on: and the male, called Behemoth, who filled with his breast a waste wilderness called Dûidâin (Charles marks the name as corrupt), east of the garden where the chosen and righteous live, where his grandfather, the seventh from Adam, was taken up.",
+  "60.9": "The speaker says that he asked the other angel to show him the might of those monsters, how they were parted on one day and thrown, one into the depths of the sea and the other onto the dry wilderness.",
+  "60.10": "The speaker reports the angel's answer: son of man, here you seek to know what is hidden.",
+  "60.11": "The speaker says that the other angel who went with him told him what is first and last in the heights of heaven, in the depths beneath the earth, at the ends of the heaven and on its foundation:",
+  "60.12": "The speaker goes on: the chambers of the winds, how they are divided and weighed, how the portals of the winds are counted by each wind's power, the power of the moon's light, and the divisions of the stars by their names.",
+  "60.13": "The speaker goes on: the thunders by the places where they fall, the divisions among the lightnings, and their host, so that they obey at once.",
+  "60.14": "The speaker says that the thunder has resting-places assigned to it while it waits to peal (Charles marks 'places of rest' as corrupt); thunder and lightning are inseparable, and though not one, they go together through the spirit.",
+  "60.15": "The speaker says that when the lightning flashes the thunder speaks, and the spirit makes a pause and divides equally between them; their peals are stored like sand, each held in with a bridle and driven back and forward by the spirit to the many quarters of the earth.",
+  "60.16": "The speaker says that the spirit of the sea is male and strong, and by his strength draws it back with a rein, and so it is driven forward and spreads among all the mountains of the earth.",
+  "60.17": "The speaker says that the spirit of the hoar-frost is his own angel, and the spirit of the hail a good angel.",
+  "60.18": "The speaker says that the spirit of the snow has left its chamber because of its strength; there is a special spirit in it, what rises from it is like smoke, and its name is frost.",
+  "60.19": "The speaker says that the spirit of the mist is not joined with them in their chambers but has its own, for its course is glorious (a word Charles marks as corrupt) in light and darkness, winter and summer, and an angel is in its chamber.",
+  "60.20": "The speaker says that the spirit of the dew lives at the ends of the heaven, joined with the chambers of the rain; its course is in winter and summer, and its clouds and those of the mist are joined and give to each other.",
+  "60.21": "The speaker says that when the spirit of the rain comes out of its chamber the angels open the chamber and lead it out, and when it spreads over the whole earth it joins the water on the earth; the sentence then breaks off, as printed.",
+  "60.22": "The speaker says that the waters are for those who live on the earth, nourishment from the Most High in heaven; so the rain has a measure, and the angels have charge of it.",
+  "60.23": "The speaker says that he saw these things towards the Garden of the Righteous.",
+  "60.24": "The speaker reports that the angel of peace with him said that these two monsters, prepared according to God's greatness, will feed; the sentence breaks off, as printed.",
+  // ---------------------------------------------------------------- LXI
+  "61.1": "Enoch says that in those days he saw long cords given to those angels, who took wings and flew off towards the north.",
+  "61.2": "Enoch says that he asked the angel why they had taken the cords and gone off, and reports the answer: they have gone to measure.",
+  "61.3": "Enoch reports the words of the angel who went with him: these will bring the measures and the ropes of the righteous to the righteous, so that they may lean on the name of the Lord of Spirits for ever.",
+  "61.4": "Enoch goes on with the angel's words: the chosen will begin to live with the chosen, and these are the measures given to faith, which will strengthen righteousness.",
+  "61.5": "Enoch goes on with the angel's words: these measures will reveal all the secrets of the depths of the earth, and those destroyed in the desert, devoured by beasts or by the fish of the sea, so that they may return and lean on the day of the Elect One; for none will be destroyed before the Lord of Spirits, and none can be.",
+  "61.6": "Enoch goes on with the angel's words: all who live in heaven above received a command, power, one voice and one light like fire.",
+  "61.7": "Enoch goes on with the angel's words: with their first words they blessed that One, and praised him with wisdom, wise in speech and in the spirit of life.",
+  "61.8": "Enoch goes on with the angel's words: the Lord of Spirits placed the Elect One on the throne of glory, and he will judge all the works of the holy in heaven and weigh their deeds in the balance.",
+  "61.9": "Enoch goes on with the angel's words: when he lifts his face to judge their secret ways by the word of the name of the Lord of Spirits, they will all with one voice bless, glorify, extol and hallow the name of the Lord of Spirits.",
+  "61.10": "Enoch goes on with the angel's words: God will summon all the host of heaven, all the holy ones above, the host of God, the Cherubin, Seraphin and Ophannin, all the angels of power and of principalities, the Elect One, and the other powers on the earth and over the water.",
+  "61.11": "Enoch goes on with the angel's words: on that day they will raise one voice and bless in the spirit of faith, wisdom, patience, mercy, judgement and peace, and goodness, all saying: blessed is he, and may the name of the Lord of Spirits be blessed for ever.",
+  "61.12": "Enoch goes on with the angel's words: all who do not sleep in heaven, all the holy ones in heaven, all the chosen who live in the garden of life, every spirit of light able to praise, and all flesh will bless God's name beyond measure for ever.",
+  "61.13": "Enoch goes on with the angel's words: for great is the mercy of the Lord of Spirits, and he is long-suffering, and he has revealed all his works and all he has created to the righteous and chosen, in the name of the Lord of Spirits.",
+  // ---------------------------------------------------------------- LXII
+  "62.1": "Enoch reports that the Lord commanded the kings, the mighty, the exalted and those who live on the earth: open your eyes and lift up your horns, if you are able to recognise the Elect One.",
+  "62.2": "Enoch says that the Lord of Spirits seated him on the throne of his glory; the spirit of righteousness was poured out on him, the word of his mouth kills all sinners, and all the unrighteous are destroyed before him.",
+  "62.3": "Enoch says that on that day all the kings, the mighty, the exalted and those who hold the earth will stand up and see him sitting on the throne of his glory, with righteousness judged before him and no lie spoken before him.",
+  "62.4": "Enoch says that then pain will come on them like a woman in labour when her child enters the mouth of the womb (a line repeating her pain is in Charles's square brackets).",
+  "62.5": "Enoch says that they will look at one another, terrified and downcast, and pain will seize them when they see that Son of Man sitting on the throne of his glory.",
+  "62.6": "Enoch says that the kings, the mighty and all who possess the earth will bless, glorify and extol him who rules over all, who was hidden.",
+  "62.7": "Enoch says that from the beginning the Son of Man was hidden; the Most High kept him in the presence of his might and revealed him to the chosen.",
+  "62.8": "Enoch says that the congregation of the chosen and holy will be sown, and all the chosen will stand before him on that day.",
+  "62.9": "Enoch says that all the kings, the mighty, the exalted and the rulers of the earth will fall on their faces before him, worship, set their hope on that Son of Man and beg him for mercy.",
+  "62.10": "Enoch says that the Lord of Spirits will press them so that they hurry out of his presence, their faces filled with shame and the darkness deepening on them.",
+  "62.11": "Enoch says that God will hand them over to the angels for punishment, to take vengeance on them for oppressing his children and his chosen.",
+  "62.12": "Enoch says that they will be a spectacle for the righteous and the chosen, who will rejoice over them, because the anger of the Lord of Spirits rests on them and his sword is drunk with their blood.",
+  "62.13": "Enoch says that the righteous and chosen will be saved on that day and will never again see the faces of sinners and the unrighteous.",
+  "62.14": "Enoch says that the Lord of Spirits will remain over them, and they will eat, lie down and rise up with that Son of Man for ever.",
+  "62.15": "Enoch says that the righteous and chosen will have risen from the earth and will no longer be downcast.",
+  "62.16": "Enoch says that they will be clothed in garments of glory, garments of life from the Lord of Spirits, and, addressing them, that their garments will not grow old nor their glory pass away before the Lord of Spirits.",
+  // ---------------------------------------------------------------- LXIII
+  "63.1": "Enoch says that in those days the mighty and the kings who possess the earth will beg God for a little respite from the angels of punishment to whom they were handed over, so that they may fall down, worship the Lord of Spirits and confess their sins before him.",
+  "63.2": "Enoch reports their words: they will bless and glorify the Lord of Spirits, saying, blessed is the Lord of Spirits, Lord of kings, of the mighty, of the rich, of glory and of wisdom;",
+  "63.3": "Enoch goes on with their words: your power is splendid in every secret thing for all generations, and your glory for ever; your secrets are deep and countless, and your righteousness beyond reckoning.",
+  "63.4": "Enoch goes on with their words: we have now learned that we should glorify and bless the Lord of kings, the King over all kings.",
+  "63.5": "Enoch reports that they will say: if only we had rest to glorify, give thanks and confess our faith before his glory!",
+  "63.6": "Enoch goes on with their words: now we long for a little rest and do not find it; we chase it and do not get it; light has vanished from before us, and darkness is our home for ever.",
+  "63.7": "Enoch goes on with their words: for we have not believed before him or glorified the name of the Lord of Spirits (Charles brackets 'nor glorified our Lord'), but our hope was in the sceptre of our kingdom and in our glory.",
+  "63.8": "Enoch goes on with their words: in the day of our suffering he does not save us, and we find no respite to confess that our Lord is true in all his works, judgements and justice, and his judgements show no favour.",
+  "63.9": "Enoch goes on with their words: we pass away from before his face because of our works, and all our sins are counted up in righteousness.",
+  "63.10": "Enoch reports that they will then say to themselves: our souls are full of unjust gain, but it does not stop us going down from it into the burden of Sheol (Charles marks 'burden' as corrupt).",
+  "63.11": "Enoch says that after that their faces will be filled with darkness and shame before that Son of Man; they will be driven from his presence, and the sword will remain among them before his face.",
+  "63.12": "Enoch reports the words of the Lord of Spirits: this is the ordinance and judgement on the mighty, the kings, the exalted and those who possess the earth.",
+  // ---------------------------------------------------------------- LXIV
+  "64.1": "Enoch says that he saw other forms hidden in that place.",
+  "64.2": "Enoch says that he heard the angel's voice saying: these are the angels who came down to the earth, revealed what was hidden to the children of men and led them into sin.",
+  // ---------------------------------------------------------------- LXV
+  "65.1": "The narrator says that in those days Noah saw that the earth had sunk down and its destruction was near.",
+  "65.2": "The narrator says that Noah got up, went to the ends of the earth and cried out to his grandfather Enoch three times, bitterly: hear me, hear me, hear me.",
+  "65.3": "Noah says that he asked Enoch to tell him what was happening on the earth, that it was in such a bad state and shaken, in case he should perish with it.",
+  "65.4": "Noah says that then there was a great upheaval on the earth, a voice was heard from heaven, and he fell on his face.",
+  "65.5": "Noah reports that his grandfather Enoch came, stood by him and said: why have you cried to me with such a bitter cry and weeping?",
+  "65.6": "Noah goes on with Enoch's words: a command has gone out from the Lord against those who live on the earth, that their ruin is complete, because they have learned all the secrets of the angels, all the violence of the Satans and all their most secret powers, and all the power of sorcerers, of witchcraft, and of those who make molten images for the whole earth,",
+  "65.7": "Noah goes on with Enoch's words: and how silver is produced from the dust of the earth, and how soft metal comes into being in the earth.",
+  "65.8": "Noah goes on with Enoch's words: lead and tin are not produced from the earth like the first; a fountain produces them, and an angel stands in it, a pre-eminent angel.",
+  "65.9": "Noah says that after that his grandfather Enoch took him by the hand, raised him up, and said: go, for I have asked the Lord of Spirits about this upheaval on the earth.",
+  "65.10": "Noah goes on with Enoch's words, who reports God's answer: because of their unrighteousness their judgement has been decided and I will not hold it back for ever; because of the sorceries they have sought out and learned, the earth and those who live on it will be destroyed.",
+  "65.11": "Noah goes on with Enoch's words: these have no place of repentance for ever, because they have shown people what was hidden, and they are damned; but as for you, my son, the Lord of Spirits knows that you are pure and innocent of this reproach about the secrets.",
+  "65.12": "Noah goes on with Enoch's words: God has destined your name to be among the holy, will keep you among those who live on the earth, has destined your righteous offspring for kingship and great honours, and from your offspring will come a fountain of the righteous and holy without number for ever.",
+  // ---------------------------------------------------------------- LXVI
+  "66.1": "Noah says that after that Enoch showed him the angels of punishment, ready to come and let loose all the powers of the waters beneath the earth to bring judgement and destruction on all who live on the earth (Charles brackets 'abide and').",
+  "66.2": "Noah says that the Lord of Spirits commanded the angels who were going out not to make the waters rise but to hold them back, for those angels were over the powers of the waters.",
+  "66.3": "Noah says that he went away from the presence of Enoch.",
+  // ---------------------------------------------------------------- LXVII
+  "67.1": "Noah reports that in those days the word of God came to him, saying: Noah, your lot has come up before me, a lot without blame, a lot of love and uprightness.",
+  "67.2": "Noah goes on with God's words: now the angels are making a wooden building, and when they have finished I will put my hand on it and keep it safe; the seed of life will come out of it, and a change will come so that the earth is not left without inhabitants.",
+  "67.3": "Noah goes on with God's words: I will make your offspring firm before me for ever and spread abroad those who live with you; it will not be unfruitful on the earth but blessed and multiplying in the name of the Lord.",
+  "67.4": "Noah says that God will imprison the angels who showed unrighteousness in the burning valley his grandfather Enoch had shown him in the west, among the mountains of gold, silver, iron, soft metal and tin.",
+  "67.5": "Noah says that he saw that valley, in which there was a great upheaval and an upheaval of the waters.",
+  "67.6": "Noah says that when this happened, a smell of sulphur came from the fiery molten metal and its upheaval, mixed with those waters, and the valley of the angels who had led mankind astray burned beneath that land.",
+  "67.7": "Noah says that streams of fire flow through its valleys, where the angels who led astray those living on the earth are punished.",
+  "67.8": "Noah says that in those days those waters will serve the kings, the mighty, the exalted and those who live on the earth, for healing the body but punishing the spirit; their spirit is full of lust, so that they will be punished in the body, for they have denied the Lord of Spirits, see their punishment daily and still do not believe in his name.",
+  "67.9": "Noah says that as the burning of their bodies grows severe, a matching change will come in their spirit for ever, for no one will speak an idle word before the Lord of Spirits.",
+  "67.10": "Noah says that the judgement will come on them because they believe in the lust of their body and deny the Spirit of the Lord.",
+  "67.11": "Noah says that those waters will change in those days: when the angels are punished in them, the springs will change their temperature, and when the angels come up, the water will turn cold.",
+  "67.12": "Noah says that he heard Michael answer: this judgement on the angels is a testimony for the kings and the mighty who possess the earth.",
+  "67.13": "Noah says that because these waters of judgement serve to heal the bodies of the kings and their bodily lust, they will not see or believe that the waters will change into a fire that burns for ever.",
+  // ---------------------------------------------------------------- LXVIII
+  "68.1": "Noah says that after that his grandfather Enoch gave him the teaching of all the secrets in the book and in the Parables that had been given to him, and put them together for him in the words of the book of the Parables.",
+  "68.2": "Noah reports that on that day Michael said to Raphael: the power of the spirit carries me away and makes me tremble at the severity of the judgement of the secrets, the judgement of the angels; who can bear the severe judgement that has been carried out, before which they melt away?",
+  "68.3": "Noah reports that Michael spoke again to Raphael: whose heart is not softened by it, and whose reins are not troubled by this word of judgement that has gone out against them because of those who led them out?",
+  "68.4": "Noah reports that when Michael stood before the Lord of Spirits he said to Raphael: I will not take their side under the Lord's eye, for the Lord of Spirits is angry with them because they act as if they were the Lord.",
+  "68.5": "Noah goes on with Michael's words: so all that is hidden will come on them for ever, for neither angel nor man will have a share in it; they alone have received their judgement for ever.",
+  // ---------------------------------------------------------------- LXIX
+  "69.1": "The narrator says that after this judgement they will terrify them and make them tremble, because they have shown this to those who live on the earth.",
+  "69.2": "The narrator gives, in a passage Charles puts in square brackets as an interpolation, the names of those angels: Samjâzâ, Artâqîfâ, Armên, Kôkabêl, Tûrâêl, Rûmjâl, Dânjâl, Nêqâêl, Barâqêl, Azâzêl, Armârôs, Batarjâl, Busasêjal, Hanânêl, Tûrêl, Sîmâpêsîêl, Jetrêl, Tûmâêl, Tûrêl, Rûmâêl and Azâzêl (Charles marks six of the names as corrupt).",
+  "69.3": "The narrator says, at the end of the brackets, that these are the chiefs of their angels, and their leaders over hundreds, fifties and tens.",
+  "69.4": "The narrator says that the first was named Jeqôn, who led astray the sons of God (Charles brackets 'all'), brought them down to the earth and led them astray through the daughters of men.",
+  "69.5": "The narrator says that the second was named Asbeêl, who gave the holy sons of God evil counsel and led them astray to defile their bodies with the daughters of men.",
+  "69.6": "The narrator says that the third was named Gâdreêl, who showed the children of men all the blows of death, led Eve astray, and showed them the shield, the coat of mail, the sword and all the weapons of death (Charles brackets a phrase that repeats this).",
+  "69.7": "The narrator says that from his hand these have gone out against those who live on the earth from that day on.",
+  "69.8": "The narrator says that the fourth was named Pênêmûe, who taught the children of men the bitter and the sweet and all the secrets of their wisdom.",
+  "69.9": "The narrator says that he taught mankind to write with ink and paper, and through this many have sinned from eternity to eternity and to this day.",
+  "69.10": "The narrator says that people were not created to confirm their good faith with pen and ink.",
+  "69.11": "The narrator says that people were created just like the angels, to stay pure and righteous, and death would not have taken hold of them; but through this knowledge they are perishing, and through this power it is consuming 'me' (words Charles marks as corrupt).",
+  "69.12": "The narrator says that the fifth was named Kâsdejâ, who showed the children of men all the wicked blows of spirits and demons, the blows that kill the embryo in the womb, the bites of the serpent (Charles brackets 'the smitings of the soul'), and the blows that come with the noonday heat, the son of the serpent named Tabâ‘ĕt.",
+  "69.13": "The narrator says that this is the task of Kâsbeêl, the chief of the oath, which he showed to the holy ones when he lived on high in glory; its name is Bîqâ.",
+  "69.14": "The narrator says that this angel asked Michael to show him the hidden name, so that he could speak it in the oath and those who revealed all secrets to the children of men would tremble before that name and oath.",
+  "69.15": "The narrator says that this is the power of the oath, which is powerful and strong, and he put this oath, Akâe, into Michael's hand.",
+  "69.16": "The narrator says that these are the secrets of the oath (words are lost here, as printed): they are strong through it, and the heaven was hung up before the world was created, and for ever.",
+  "69.17": "The narrator says that through it the earth was founded on the water, and beautiful waters come from the hidden recesses of the mountains, from the creation of the world to eternity.",
+  "69.18": "The narrator says that through that oath the sea was created, and God set the sand for it as its foundation (words Charles marks as corrupt) against the time of its anger, and it dare not pass beyond it.",
+  "69.19": "The narrator says that through that oath the depths are made firm, and stay without moving from eternity to eternity.",
+  "69.20": "The narrator says that through that oath the sun and moon complete their course and do not depart from their ordinance.",
+  "69.21": "The narrator says that through that oath the stars complete their course; God calls them by name and they answer him for ever.",
+  "69.22": "The narrator says, in a passage Charles puts in square brackets as an interpolation, that so too are the spirits of the water, the winds and all breezes, and their paths from every quarter of the winds.",
+  "69.23": "The narrator says, still within the brackets, that there the voices of the thunder and the light of the lightnings are kept, and the chambers of the hail, the hoar-frost, the mist, the rain and the dew.",
+  "69.24": "The narrator says, at the end of the brackets, that all these believe and give thanks before the Lord of Spirits, glorify him with all their power, and their food is in every act of thanksgiving, praising his name for ever.",
+  "69.25": "The narrator says that this oath is mighty over them; through it their paths are kept (Charles brackets 'they are preserved and') and their course is not destroyed.",
+  "69.26": "The narrator says, under Charles's heading 'Close of the Third Parable', that there was great joy among them, and they blessed, glorified and praised, because the name of that Son of Man had been revealed to them.",
+  "69.27": "The narrator says that he sat on the throne of his glory, the whole of judgement was given to the Son of Man, and he made the sinners and those who led the world astray pass away and be destroyed from the face of the earth.",
+  "69.28": "The narrator says that they will be bound with chains and imprisoned in their gathering-place of destruction, and all their works will vanish from the earth.",
+  "69.29": "The narrator says that from now on there will be nothing corruptible, for that Son of Man has appeared and sat on the throne of his glory; all evil will pass away before him, and his word will go out and be strong before the Lord of Spirits; and the passage closes: this is the third parable of Enoch.",
+  // ---------------------------------------------------------------- LXX
+  "70.1": "The narrator says that after this Enoch's name, while he was still alive, was raised up to that Son of Man and to the Lord of Spirits from among those who live on the earth.",
+  "70.2": "The narrator says that he was raised up on the chariots of the spirit, and his name vanished from among them.",
+  "70.3": "Enoch says that from that day he was no longer counted among them; he was set between the two winds, between the north and the west, where the angels took the cords to measure for him the place for the chosen and righteous.",
+  "70.4": "Enoch says that there he saw the first fathers and the righteous who have lived in that place from the beginning.",
+  // ---------------------------------------------------------------- LXXI
+  "71.1": "Enoch says that after this his spirit was carried away and went up into the heavens, and he saw the holy sons of God stepping on flames of fire, their garments white and their faces shining like snow (Charles brackets 'and their raiment').",
+  "71.2": "Enoch says that he saw two streams of fire, whose light shone like hyacinth, and he fell on his face before the Lord of Spirits.",
+  "71.3": "Enoch says that the angel Michael (Charles brackets 'one of the archangels') took him by his right hand, lifted him up, led him into all the secrets and showed him all the secrets of righteousness.",
+  "71.4": "Enoch says that he showed him all the secrets of the ends of the heaven and all the chambers of the stars and luminaries, from which they come out before the holy ones.",
+  "71.5": "Enoch says that he carried his spirit into the heaven of heavens, and there he saw something like a building made of crystals, with tongues of living fire between them.",
+  "71.6": "Enoch says that his spirit saw the belt of fire that circled that house, with streams full of living fire on its four sides.",
+  "71.7": "Enoch says that round about were the Seraphin, Cherubin and Ophannin, who do not sleep and who guard the throne of God's glory.",
+  "71.8": "Enoch says that he saw countless angels, thousands upon thousands, circling that house, and Michael, Raphael, Gabriel, Phanuel and the holy angels above the heavens going in and out of it.",
+  "71.9": "Enoch says that they came out of that house, Michael, Gabriel, Raphael and Phanuel, and many holy angels without number.",
+  "71.10": "Enoch says that with them came the Head of Days, his head white and pure as wool, and his clothing beyond description.",
+  "71.11": "Enoch says that he fell on his face, his whole body went limp and his spirit was transfigured, and he cried out with a loud voice (words are lost here, as printed) with the spirit of power, and blessed, glorified and praised.",
+  "71.12": "Enoch says that the blessings that came from his mouth pleased the Head of Days.",
+  "71.13": "Enoch says that the Head of Days came with Michael, Gabriel, Raphael and Phanuel and countless thousands of angels; Charles adds here, in square brackets and small type, his note that a passage is lost in which the Son of Man was described with the Head of Days and Enoch asked an angel who he was.",
+  "71.14": "Enoch reports that the angel (so Charles explains 'he') came to him, greeted him and said: this is the Son of Man who is born to righteousness; righteousness remains over him, and the righteousness of the Head of Days does not leave him.",
+  "71.15": "Enoch goes on with the angel's words: he proclaims peace to you in the name of the world to come, for peace has come from there since the creation of the world, and so it will be for you for ever.",
+  "71.16": "Enoch goes on with the angel's words: all will walk in his ways, since righteousness never leaves him; their homes and their inheritance will be with him, and they will never be separated from him.",
+  "71.17": "Enoch goes on with the angel's words: so there will be long life with that Son of Man, and the righteous will have peace and an upright way in the name of the Lord of Spirits for ever.",
 };
 
 export const PLAIN_BOOK_OF_ENOCH: Record<string, string> = Object.fromEntries(
