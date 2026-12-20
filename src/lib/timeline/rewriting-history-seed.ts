@@ -12,6 +12,7 @@
 import type { SeedEvent, SeedSource } from "./seed-types";
 import type { HistorySubjectModule, SeedHistoryActor, SeedHistoryLink, SeedHistorySubject } from "./rewriting-history/types";
 import { GREAT_ZIMBABWE } from "./rewriting-history/subjects/great-zimbabwe";
+import { BENIN_1897 } from "./rewriting-history/subjects/benin-1897";
 
 export {
   REWRITING_ANCHOR_SLUG,
@@ -22,7 +23,7 @@ export {
 } from "./rewriting-history/shared";
 
 /** In reading order: the order the collection page lists them in. */
-export const REWRITING_MODULES: HistorySubjectModule[] = [GREAT_ZIMBABWE];
+export const REWRITING_MODULES: HistorySubjectModule[] = [GREAT_ZIMBABWE, BENIN_1897];
 
 export const REWRITING_SUBJECTS: SeedHistorySubject[] = REWRITING_MODULES.map((module) => module.subject);
 
@@ -54,4 +55,12 @@ export const REWRITING_ACTORS: SeedHistoryActor[] = (() => {
  * pattern says only that two histories resemble each other, and the interface
  * says so in words. Resemblance is never offered as evidence of coordination.
  */
-export const REWRITING_LINKS: SeedHistoryLink[] = [];
+export const REWRITING_LINKS: SeedHistoryLink[] = [
+  {
+    from: "great-zimbabwe",
+    to: "benin-1897-and-the-bronzes",
+    relation: "comparable_pattern",
+    pattern: "attributed_to_outsiders",
+    note: "In both, British writers of the 1890s credited African work to outsiders (Arabians at Great Zimbabwe, Portuguese influence at Benin), and objects taken in that decade have since been returned. The resemblance is a pattern; no document read here connects the two cases.",
+  },
+];
