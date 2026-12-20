@@ -13,6 +13,7 @@ import type { SeedEvent, SeedSource } from "./seed-types";
 import type { HistorySubjectModule, SeedHistoryActor, SeedHistoryLink, SeedHistorySubject } from "./rewriting-history/types";
 import { GREAT_ZIMBABWE } from "./rewriting-history/subjects/great-zimbabwe";
 import { BENIN_1897 } from "./rewriting-history/subjects/benin-1897";
+import { SOVIET_PHOTOGRAPHS } from "./rewriting-history/subjects/soviet-photographs";
 
 export {
   REWRITING_ANCHOR_SLUG,
@@ -23,7 +24,7 @@ export {
 } from "./rewriting-history/shared";
 
 /** In reading order: the order the collection page lists them in. */
-export const REWRITING_MODULES: HistorySubjectModule[] = [GREAT_ZIMBABWE, BENIN_1897];
+export const REWRITING_MODULES: HistorySubjectModule[] = [GREAT_ZIMBABWE, BENIN_1897, SOVIET_PHOTOGRAPHS];
 
 export const REWRITING_SUBJECTS: SeedHistorySubject[] = REWRITING_MODULES.map((module) => module.subject);
 
