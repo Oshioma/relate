@@ -5,6 +5,7 @@ import Link from "@/components/ui/link";
 import { useRouter } from "next/navigation";
 import {
   BookOpenText,
+  History,
   ChevronDown,
   Footprints,
   Globe2,
@@ -87,6 +88,7 @@ import {
   seedMoorsOriginsDataset,
   seedHumanOriginsDataset,
   seedSerpentCivilizationsDataset,
+  seedRewritingOfHistoryDataset,
   seedBeninDeepPastDataset,
   seedBeninDahomeyDataset,
   seedBeninVodunDataset,
@@ -337,6 +339,7 @@ export function TimelineView({
   hasMoorsOrigins,
   hasHumanOrigins,
   hasSerpentCivilizations,
+  hasRewritingHistory,
   hasBeninDeepPast,
   hasBeninDahomey,
   hasBeninVodun,
@@ -419,6 +422,7 @@ export function TimelineView({
   hasMoorsOrigins: boolean;
   hasHumanOrigins: boolean;
   hasSerpentCivilizations: boolean;
+  hasRewritingHistory: boolean;
   hasBeninDeepPast: boolean;
   hasBeninDahomey: boolean;
   hasBeninVodun: boolean;
@@ -1771,6 +1775,17 @@ export function TimelineView({
           Ancient texts
         </Link>
 
+        {/* THE REWRITING OF HISTORY. The history of how these records came to
+            be told the way they are: its stories run across the strip at their
+            own dates, and the collection is where each is followed and compared. */}
+        <Link
+          href={`/c/${communitySlug}/timeline/rewriting-history`}
+          className="inline-flex items-center gap-1.5 rounded-full bg-muted/60 px-3.5 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+        >
+          <History className="h-4 w-4" />
+          The Rewriting of History
+        </Link>
+
         <Link
           href={`/c/${communitySlug}/timeline/map`}
           className="hidden items-center gap-1.5 rounded-full bg-muted/60 px-3.5 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground sm:inline-flex"
@@ -2436,6 +2451,25 @@ export function TimelineView({
           })}
         >
           Twenty-seven human species from Sahelanthropus, 7 million years ago, to Homo sapiens, each with its known time span, where it lived, its brain size and body, and why scientists date it as they do; twenty-two famous fossil finds, each shown twice (how old it is, and when it was found); twenty early achievements from walking upright to farming; disputed and discredited claims, labelled; and a second track for how humans spread across the world and interbred. Then press &ldquo;Bring hotlinked pictures in&rdquo; for the pictures.
+        </DatasetOffer>
+      )}
+
+      {isStaff && !hasRewritingHistory && (
+        <DatasetOffer
+          title="Add The Rewriting of History?"
+          busyLabel="Adding the collection…"
+          label="Add The Rewriting of History"
+          onAdd={() => new Promise<void>((resolve) => {
+            startSeed(async () => {
+              const result = await seedRewritingOfHistoryDataset(communitySlug);
+              if (result && "error" in result) setSeedError(result.error);
+              setReloadToken((token) => token + 1);
+              router.refresh();
+              resolve();
+            });
+          })}
+        >
+          A research collection about how history has been retold: each subject is a story laid across the timeline at its own dates — what happened, the earliest account, who changed the telling and when, what evidence emerged, and what is still unknown — with accounts to compare side by side, the people and institutions involved, and an evidence classification that keeps the kind of claim apart from how well it is supported. Starts with Great Zimbabwe. Press again after each new batch is merged; it only adds what is missing.
         </DatasetOffer>
       )}
 

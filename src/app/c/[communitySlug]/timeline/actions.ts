@@ -235,6 +235,16 @@ import {
   FLOOD_PHYSICAL_TRACK,
 } from "@/lib/timeline/flood-physical-seed";
 import {
+  REWRITING_ACTORS,
+  REWRITING_EVENTS,
+  REWRITING_LINKS,
+  REWRITING_SOURCES,
+  REWRITING_SUBJECTS,
+  REWRITING_TRACK,
+  rewritingPath,
+} from "@/lib/timeline/rewriting-history-seed";
+import { installHistorySubjects, type HistoryInstallResult } from "@/lib/timeline/rewriting-history/install";
+import {
   claimDraftSchema,
   eventDraftSchema,
   resolveDateInput,
@@ -2221,6 +2231,7 @@ const SEEDED_DATASETS: SeedDatasetSpec[] = [
   { label: "Ouidah, the Atlantic, colonial rule and modern B\u00e9nin", track: BENIN_ATLANTIC_TRACK, events: BENIN_ATLANTIC_EVENTS, sources: BENIN_ATLANTIC_SOURCES, links: BENIN_ATLANTIC_LINKS },
   ...VODUN_DIASPORA_DATASETS.map(({ label, track, events, sources, links }) => ({ label, track, events, sources, links })),
   { label: "The Serpent Across Civilizations", track: SERPENT_CIVILIZATIONS_TRACK, events: SERPENT_EVENTS, sources: SERPENT_SOURCES, links: SERPENT_LINKS },
+  { label: "The Rewriting of History", track: REWRITING_TRACK, events: REWRITING_EVENTS, sources: REWRITING_SOURCES },
   { label: "Sacred trees and sefirotic diagrams", track: SACRED_TREES_TRACK, events: SACRED_TREES_EVENTS, sources: SACRED_TREES_SOURCES },
   { label: "The Great Pyramid worked example", events: [{ ...SHOWCASE_EVENT, claims: SHOWCASE_CLAIMS }], sources: SHOWCASE_SOURCES },
   { label: "Hannibal", track: HANNIBAL_TRACK, events: HANNIBAL_EVENTS, sources: HANNIBAL_SOURCES },
@@ -3675,6 +3686,44 @@ export async function seedHumanOriginsDataset(communitySlug: string) {
     repaired: origins.repaired + migration.repaired,
     linked: origins.linked + migration.linked,
   };
+}
+
+/**
+ * THE REWRITING OF HISTORY. Two steps: the story records and their sources go
+ * through the ordinary seeder (skips records already present, never touches
+ * one a person has edited), then the layer's own installer adds the subjects,
+ * the chains, the accounts, the claims, the people and the open questions —
+ * inserting only what is missing and overwriting nothing. Safe to press again
+ * whenever a new batch of subjects has been merged. See rewriting-history-seed.ts.
+ */
+export async function seedRewritingOfHistoryDataset(
+  communitySlug: string
+): Promise<{ error: string } | { ok: true; added: number; skipped: number; failed: number; history: HistoryInstallResult }> {
+  const context = await requireTimelineWriter(communitySlug);
+  if ("error" in context) return context;
+  const { supabase, community, userId, isStaff } = context;
+  if (!isStaff) return { error: "Only staff can add this collection." };
+  const seeded = await seedDataset(supabase, community, userId, {
+    events: REWRITING_EVENTS,
+    sources: REWRITING_SOURCES,
+    track: REWRITING_TRACK,
+    label: "The Rewriting of History",
+    copyPicturesLater: true,
+  });
+  if ("error" in seeded) return seeded;
+  const resolved = await resolveSeedSources(supabase, community, userId, REWRITING_SOURCES);
+  if ("error" in resolved) return resolved;
+  const history = await installHistorySubjects(supabase, {
+    communityId: community.id,
+    userId,
+    sourceIds: resolved.sourceIds,
+    subjects: REWRITING_SUBJECTS,
+    actors: REWRITING_ACTORS,
+    links: REWRITING_LINKS,
+  });
+  revalidatePath(timelinePath(community.slug));
+  revalidatePath(rewritingPath(community.slug));
+  return { ok: true, added: seeded.added, skipped: seeded.skipped, failed: seeded.failed, history };
 }
 
 /**

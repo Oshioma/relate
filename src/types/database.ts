@@ -3425,6 +3425,233 @@ type CalendarResearchTable<R> = {
   Relationships: [];
 };
 
+
+// ---------------------------------------------------------------------------
+// The Rewriting of History (migration 20261219234313_rewriting_of_history.sql).
+// Keys are the vocabularies in src/lib/timeline/rewriting-history/taxonomy.ts.
+// ---------------------------------------------------------------------------
+
+export type HistoryStatus = "published" | "pending" | "rejected";
+
+export type TimelineHistorySubject = {
+  id: string;
+  community_id: string;
+  slug: string;
+  title: string;
+  summary: string;
+  region: string | null;
+  civilisations: string[];
+  categories: string[];
+  patterns: string[];
+  hero_image: { url: string; caption: string; credit: string; sourceUrl: string } | null;
+  taught: string | null;
+  taught_source_id: string | null;
+  earliest_records: string | null;
+  evidence_shows: string | null;
+  what_changed: string | null;
+  why_it_mattered: string | null;
+  status: HistoryStatus;
+  origin: "seed" | "member";
+  created_by: string | null;
+  reviewed_by: string | null;
+  reviewed_at: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type TimelineHistorySubjectEvent = {
+  id: string;
+  subject_id: string;
+  event_id: string;
+  stage: string;
+  position: number;
+  note: string;
+  patterns: string[];
+  created_at: string;
+};
+
+export type TimelineHistoryNarrative = {
+  id: string;
+  subject_id: string;
+  seed_key: string | null;
+  kind: string;
+  title: string;
+  summary: string;
+  author: string | null;
+  institution: string | null;
+  published_display: string | null;
+  published_year: number | null;
+  original_language: string | null;
+  context: string | null;
+  primary_evidence: string | null;
+  supporting_evidence: string | null;
+  contradictory_evidence: string | null;
+  limitations: string | null;
+  evidence_class: string;
+  position: number;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type TimelineHistoryClaim = {
+  id: string;
+  subject_id: string;
+  event_id: string | null;
+  seed_key: string | null;
+  statement: string;
+  claim_kind: string;
+  evidence_class: string;
+  reasoning: string;
+  contradicting: string | null;
+  what_would_change: string | null;
+  position: number;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type TimelineHistoryActor = {
+  id: string;
+  community_id: string;
+  slug: string;
+  name: string;
+  actor_type: string;
+  active_display: string | null;
+  country: string | null;
+  description: string;
+  status: HistoryStatus;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type TimelineHistoryActorRole = {
+  id: string;
+  actor_id: string;
+  subject_id: string;
+  event_id: string | null;
+  seed_key: string | null;
+  role: string;
+  note: string;
+  evidence_class: string;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type TimelineHistoryDepiction = {
+  id: string;
+  subject_id: string;
+  seed_key: string | null;
+  depicts: string;
+  kind: string;
+  image_url: string;
+  original_url: string | null;
+  caption: string;
+  credit: string | null;
+  created_display: string;
+  created_year: number | null;
+  subject_display: string | null;
+  subject_year: number | null;
+  artist: string | null;
+  commissioner: string | null;
+  country: string | null;
+  institution: string | null;
+  source_url: string | null;
+  licence: string | null;
+  material: string | null;
+  restoration: string | null;
+  colours: string;
+  timing: string;
+  modern_interpretation: boolean;
+  ai_involved: string;
+  identification_status: string;
+  cautions: string[];
+  position: number;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type TimelineHistoryCitation = {
+  id: string;
+  community_id: string;
+  source_id: string;
+  narrative_id: string | null;
+  claim_id: string | null;
+  actor_role_id: string | null;
+  depiction_id: string | null;
+  relation: "supports" | "disputes" | "context";
+  reference: string | null;
+  note: string;
+  created_at: string;
+};
+
+export type TimelineHistoryQuestion = {
+  id: string;
+  subject_id: string;
+  seed_key: string | null;
+  question: string;
+  why_open: string;
+  published: boolean;
+  position: number;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type TimelineHistorySubjectLink = {
+  id: string;
+  from_subject_id: string;
+  to_subject_id: string;
+  relation: "documented_relationship" | "comparable_pattern";
+  pattern: string | null;
+  note: string;
+  source_id: string | null;
+  created_at: string;
+};
+
+export type TimelineHistorySubmission = {
+  id: string;
+  community_id: string;
+  subject_id: string | null;
+  kind: string;
+  title: string;
+  body: string;
+  source_citation: string | null;
+  source_url: string | null;
+  is_unsourced_question: boolean;
+  status: "pending" | "approved" | "rejected";
+  review_note: string | null;
+  created_by: string;
+  reviewed_by: string | null;
+  reviewed_at: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type TimelineHistorySave = {
+  user_id: string;
+  community_id: string;
+  subject_id: string;
+  collection: string;
+  note: string;
+  created_at: string;
+};
+
+export type TimelineHistoryRevision = {
+  id: string;
+  community_id: string | null;
+  entity: string;
+  row_id: string | null;
+  action: "updated" | "deleted";
+  actor_id: string | null;
+  old_row: Record<string, unknown> | null;
+  new_row: Record<string, unknown> | null;
+  created_at: string;
+};
+
 type FKey<Col extends string, Referenced extends string> = {
   foreignKeyName: string;
   columns: [Col];
@@ -4656,6 +4883,90 @@ export type Database = {
         Insert: Partial<JourneyReport> & { space_id: string; reporter_id: string; reason: JourneyReportReason };
         Update: Partial<JourneyReport>;
         Relationships: [FKey<"reporter_id", "profiles">, FKey<"reported_user_id", "profiles">, FKey<"journey_id", "journeys">];
+      };
+      timeline_history_subjects: {
+        Row: TimelineHistorySubject;
+        Insert: Partial<TimelineHistorySubject> & { community_id: string; slug: string; title: string };
+        Update: Partial<TimelineHistorySubject>;
+        Relationships: [FKey<"community_id", "communities">, FKey<"taught_source_id", "timeline_sources">];
+      };
+      timeline_history_subject_events: {
+        Row: TimelineHistorySubjectEvent;
+        Insert: Partial<TimelineHistorySubjectEvent> & { subject_id: string; event_id: string; stage: string };
+        Update: Partial<TimelineHistorySubjectEvent>;
+        Relationships: [FKey<"subject_id", "timeline_history_subjects">, FKey<"event_id", "timeline_events">];
+      };
+      timeline_history_narratives: {
+        Row: TimelineHistoryNarrative;
+        Insert: Partial<TimelineHistoryNarrative> & { subject_id: string; kind: string; title: string; summary: string; evidence_class: string };
+        Update: Partial<TimelineHistoryNarrative>;
+        Relationships: [FKey<"subject_id", "timeline_history_subjects">];
+      };
+      timeline_history_claims: {
+        Row: TimelineHistoryClaim;
+        Insert: Partial<TimelineHistoryClaim> & { subject_id: string; statement: string; claim_kind: string; evidence_class: string; reasoning: string };
+        Update: Partial<TimelineHistoryClaim>;
+        Relationships: [FKey<"subject_id", "timeline_history_subjects">, FKey<"event_id", "timeline_events">];
+      };
+      timeline_history_actors: {
+        Row: TimelineHistoryActor;
+        Insert: Partial<TimelineHistoryActor> & { community_id: string; slug: string; name: string; actor_type: string };
+        Update: Partial<TimelineHistoryActor>;
+        Relationships: [FKey<"community_id", "communities">];
+      };
+      timeline_history_actor_roles: {
+        Row: TimelineHistoryActorRole;
+        Insert: Partial<TimelineHistoryActorRole> & { actor_id: string; subject_id: string; role: string; note: string; evidence_class: string };
+        Update: Partial<TimelineHistoryActorRole>;
+        Relationships: [FKey<"actor_id", "timeline_history_actors">, FKey<"subject_id", "timeline_history_subjects">, FKey<"event_id", "timeline_events">];
+      };
+      timeline_history_depictions: {
+        Row: TimelineHistoryDepiction;
+        Insert: Partial<TimelineHistoryDepiction> & { subject_id: string; depicts: string; kind: string; image_url: string; caption: string; created_display: string };
+        Update: Partial<TimelineHistoryDepiction>;
+        Relationships: [FKey<"subject_id", "timeline_history_subjects">];
+      };
+      timeline_history_citations: {
+        Row: TimelineHistoryCitation;
+        Insert: Partial<TimelineHistoryCitation> & { community_id: string; source_id: string };
+        Update: Partial<TimelineHistoryCitation>;
+        Relationships: [
+          FKey<"source_id", "timeline_sources">,
+          FKey<"narrative_id", "timeline_history_narratives">,
+          FKey<"claim_id", "timeline_history_claims">,
+          FKey<"actor_role_id", "timeline_history_actor_roles">,
+          FKey<"depiction_id", "timeline_history_depictions">,
+        ];
+      };
+      timeline_history_questions: {
+        Row: TimelineHistoryQuestion;
+        Insert: Partial<TimelineHistoryQuestion> & { subject_id: string; question: string };
+        Update: Partial<TimelineHistoryQuestion>;
+        Relationships: [FKey<"subject_id", "timeline_history_subjects">];
+      };
+      timeline_history_subject_links: {
+        Row: TimelineHistorySubjectLink;
+        Insert: Partial<TimelineHistorySubjectLink> & { from_subject_id: string; to_subject_id: string; relation: "documented_relationship" | "comparable_pattern"; note: string };
+        Update: Partial<TimelineHistorySubjectLink>;
+        Relationships: [FKey<"from_subject_id", "timeline_history_subjects">, FKey<"to_subject_id", "timeline_history_subjects">, FKey<"source_id", "timeline_sources">];
+      };
+      timeline_history_submissions: {
+        Row: TimelineHistorySubmission;
+        Insert: Partial<TimelineHistorySubmission> & { community_id: string; kind: string; title: string; body: string; created_by: string };
+        Update: Partial<TimelineHistorySubmission>;
+        Relationships: [FKey<"subject_id", "timeline_history_subjects">, FKey<"created_by", "profiles">];
+      };
+      timeline_history_saves: {
+        Row: TimelineHistorySave;
+        Insert: Partial<TimelineHistorySave> & { user_id: string; community_id: string; subject_id: string };
+        Update: Partial<TimelineHistorySave>;
+        Relationships: [FKey<"subject_id", "timeline_history_subjects">];
+      };
+      timeline_history_revisions: {
+        Row: TimelineHistoryRevision;
+        Insert: Partial<TimelineHistoryRevision> & { entity: string; action: "updated" | "deleted" };
+        Update: Partial<TimelineHistoryRevision>;
+        Relationships: [];
       };
     };
     Views: Record<string, never>;

@@ -57,6 +57,7 @@ import { OKOMILO_ANCHOR_SLUG } from "@/lib/timeline/okomilo-avhianwu-benin-seed"
 import { MOORS_ANCHOR_SLUG } from "@/lib/timeline/moors-origins-seed";
 import { HUMAN_MIGRATION_ANCHOR_SLUG, HUMAN_ORIGINS_ANCHOR_SLUG } from "@/lib/timeline/human-origins/shared";
 import { SERPENT_CIVILIZATIONS_ANCHOR_SLUG } from "@/lib/timeline/serpent-civilizations-seed";
+import { REWRITING_ANCHOR_SLUG } from "@/lib/timeline/rewriting-history/shared";
 import { BENIN_DEEP_PAST_ANCHOR_SLUG } from "@/lib/timeline/benin-deep-past-seed";
 import { BENIN_DAHOMEY_ANCHOR_SLUG } from "@/lib/timeline/benin-dahomey-seed";
 import { BENIN_VODUN_ANCHOR_SLUG } from "@/lib/timeline/benin-vodun-seed";
@@ -170,6 +171,7 @@ export default async function TimelinePage({
     hasMoorsOrigins,
     hasHumanOrigins,
     hasSerpentCivilizations,
+    hasRewritingHistory,
     hasBeninDeepPast,
     hasBeninDahomey,
     hasBeninVodun,
@@ -245,6 +247,7 @@ export default async function TimelinePage({
         ]).then(([origins, migration]) => origins && migration)
       : Promise.resolve(true),
     isStaff ? hasTimelineEvent(supabase, community.id, SERPENT_CIVILIZATIONS_ANCHOR_SLUG) : Promise.resolve(true),
+    isStaff ? hasTimelineEvent(supabase, community.id, REWRITING_ANCHOR_SLUG) : Promise.resolve(true),
     isStaff ? hasTimelineEvent(supabase, community.id, BENIN_DEEP_PAST_ANCHOR_SLUG) : Promise.resolve(true),
     isStaff ? hasTimelineEvent(supabase, community.id, BENIN_DAHOMEY_ANCHOR_SLUG) : Promise.resolve(true),
     isStaff ? hasTimelineEvent(supabase, community.id, BENIN_VODUN_ANCHOR_SLUG) : Promise.resolve(true),
@@ -345,6 +348,7 @@ export default async function TimelinePage({
         hasMoorsOrigins={hasMoorsOrigins}
         hasHumanOrigins={hasHumanOrigins}
         hasSerpentCivilizations={hasSerpentCivilizations}
+        hasRewritingHistory={hasRewritingHistory}
         hasBeninDeepPast={hasBeninDeepPast}
         hasBeninDahomey={hasBeninDahomey}
         hasBeninVodun={hasBeninVodun}
