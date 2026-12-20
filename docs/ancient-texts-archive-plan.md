@@ -3650,3 +3650,78 @@ No photograph of the Qumran Enoch fragments was found in the Commons category; t
 - The Geʽez, Greek and Aramaic were not read, and nothing is marked verified.
 - The modern dates and the facts about Qumran, the Geʽez manuscripts and Laurence are Wikipedia's, not checked at their sources.
 - The existing record dates the Watchers' composition to the third century BCE; Charles (1917) put xii–xxxvi in the pre-Maccabean period and i–v later, so a single third-century date for i–xxxvi simplifies a composite text. The record was left as it is.
+
+## 41. Stage 35: The Book of Enoch (1 Enoch), xxxvii–lxxi, the Parables, in Charles's English (1917)
+
+The same work, **`gnostic.book-of-enoch`** (§40), extended with its second book. Everything stage 34 made is left as it was: its passage keys, its records and tests, and the text of i–xxxvi. The generator now reads each range of the book on its own (`RANGES`, each with its own vote and its own list of hand corrections), so adding the Parables changed no byte of the Watchers' text. Only the comments on the `BookOfEnochUnit` type in the generated file were widened. `inventoryVerified` stays false and `expectedUnits` stays `null`: the whole book is not in.
+
+**What is imported, and what remains.** **The Parables, chapters xxxvii–lxxi (pp. 56–95), every verse, 294 units**, so 71 chapters and 542 units in all. Remaining, listed and not imported: the Heavenly Luminaries (lxxii–lxxxii, which begin on p. 95; they were not started, so that what went in could be proofread properly), the Dream-Visions (lxxxiii–xc), the Epistle (xci–cv), the Birth of Noah (cvi–cvii) and cviii, pp. 95–154.
+
+### Source and checking
+
+- The same three witnesses as stage 34. A's page images (pp. 56–95) were read for every page. Several pages where A's OCR lost whole lines (57, 67, 82 among them) were typed again from the images. B, the Global Grey transcription, was **not** used for the Parables.
+- **The vote** took 11 words, each checked on the images.
+- **`FIXES_PARABLES`**: 229 corrections: ocr 123, sign 49, heading 35, layout 21, and one `note`. That `note` is the 1917 editors' footnote on p. 69 ("Only six are mentioned; see Charles' note in his large edition.—EDD."): it is taken out of the text and quoted in the note on lii. 1. In the Parables Charles's thick type marks 37 emendations, from 'by' (xxxvii. 4) to 'him' (lxxi. 16).
+- **As printed, and noted:**
+  - the three single daggers of xxxix. 1;
+  - xxxix. 6–7, whose lines are lettered 6a, 7a, 6b, 7b, kept as one unit `gnostic.1en.39.6-7`;
+  - li. 5a, printed at the end of li. 1 and kept there;
+  - lx. 25, printed after lx. 6 and kept there (`OUT_OF_ORDER`);
+  - lvi. 5, misprinted ".5";
+  - the gaps ". . ." in lx. 21, 24, lxix. 16 and lxxi. 11;
+  - Charles's small-type note on a lost passage after lxxi. 13, kept as the last line of that verse and called his reconstruction;
+  - the brackets before verse numbers ("XXXIX. [1.", "[LIX. 1.", "[22.").
+- Compounds that fall at a line end keep Charles's hyphen (dwelling-places, long-suffering, hoar-frost), as he prints them elsewhere.
+
+### Units
+
+- `gnostic.1en.parables` (`part`), with Charles's divisions as `section`s:
+  - `.37`, the opening, which has no heading of its own;
+  - `.38-44`, "The First Parable";
+  - `.45-57`, "The Second Parable";
+  - `.58-71`, "The Third Parable".
+- **The Noah fragments, as Charles marks them**, are `section`s with no verses under them, placed before the chapter they begin in:
+  - `.noah-54-7`, Charles's heading "LIV. 7–LV. 2. Noachic Fragment on the first World Judgement";
+  - `.noah-60`, his heading "LX. Book of Noah—a Fragment";
+  - `.noah-65-69`, labelled as coming from his table (Oesterley, p. xiv: "lxv.–lxix. 25"), because no heading in the text marks these chapters.
+- 35 `chapter`s, `gnostic.1en.37` to `.71`, with summaries and themes.
+- 294 `verse`s.
+- A heading printed inside a chapter (xli. 3, liv. 7, lv. 3, lvi. 5, "Close of the Third Parable." before lxix. 26) stands at the head of the verse it precedes.
+
+### Dates
+
+On the part:
+- Charles's "circa 105-64 B.C." (Oesterley, p. xiv; stored −104 to −63, `decade`, approximate), with the dissent Oesterley reports on pp. xiv–xv quoted in its evidence: Schürer "not earlier than Herod the Great", Dalman, and Burkitt. The evidence calls it a claim, not a fact.
+- Wikipedia's "probably from c. 100 BC" (−99, `century`), marked second-hand.
+- Reported in the part's notes, marked as not checked at its sources: no fragment of the Parables was found among the Qumran fragments (Wikipedia).
+
+On each Noah fragment: Charles's "Pre-Maccabean at the latest", stored as ending in 167 BCE, as for vi–xi. The evidence says that the Book of Noah is Charles's source analysis.
+
+No date was made up. The existing Watchers record is unchanged.
+
+### Plain words
+
+One entry per verse, 294 in all, each ending "This is the text's religious claim, not a fact." Each entry names who is telling:
+- **the narrator**: xxxvii. 1, lxv. 1–2, lxix (which names no speaker) and lxx. 1–2;
+- **Enoch**: the three parables, lxx. 3–lxxi;
+- **Noah**, who speaks in the first person in lxv. 3–lxviii;
+- **"the speaker"** of lx. The text dates his vision "in the life of †Enoch†", but in lx. 8 he calls the one taken up, "the seventh from Adam", his grandfather.
+
+The words of others are given as reported by whoever is telling.
+
+### Links
+
+Four new links, all `proposed`, every one "None shown." for transmission (16 in all):
+
+| From | To | Class |
+|---|---|---|
+| lxxi. 11 | `gnostic.2en.22.10` (Enoch "like one of His glorious ones") | `close_conceptual_parallel` |
+| lxxi. 11 | `gnostic.ascisa.7.25` (Isaiah transformed at each heaven) | `close_conceptual_parallel` |
+| lxxi. 7 | `gnostic.2en.20.1` (cherubim and seraphim at the throne) | `close_conceptual_parallel` |
+| lxv. 6 | `gnostic.ps.20` (sorcery taught by transgressing angels) | `close_conceptual_parallel` |
+
+There are no links to the Gospels, which are not in the archive; the "Son of Man" is noted, not linked.
+
+### Images
+
+None added. No new picture was looked at for the Parables, and none is claimed.

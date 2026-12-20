@@ -2789,9 +2789,9 @@ test("1 Enoch is imported as its own work: the Book of the Watchers, i–xxxvi, 
   assert.equal(work.corpusGroup, "gnostic");
   assert.equal(work.traditionClass, "ancient_late_transmission");
   assert.equal(work.unitDivisionKind, "verse");
-  assert.equal(work.expectedUnits, null, "the whole book's count is not established; only i–xxxvi is imported");
+  assert.equal(work.expectedUnits, null, "the whole book's count is not established; only i–lxxi is imported");
   assert.equal(work.inventoryVerified, false);
-  assert.match(work.inventoryBasis, /Remaining, listed and not imported: the Parables \(xxxvii–lxxi/);
+  assert.match(work.inventoryBasis, /Remaining, listed and not imported: the Book of the Heavenly Luminaries \(lxxii–lxxxii/);
   assert.match(work.attributionNote!, /composite book by several hands/);
   assert.match(work.attributionNote!, /pseudepigraphic/);
   assert.match(work.attributionNote!, /Epistle of Jude/);
@@ -2807,25 +2807,25 @@ test("1 Enoch is imported as its own work: the Book of the Watchers, i–xxxvi, 
     assert.ok(INVENTORY_SOURCES.some((s) => s.key === key), key);
   }
   assert.match(INVENTORY_SOURCES.find((s) => s.key === "charles-1917-enoch")!.notes!, /1855-1931/);
-  // The book (citing the Geʽez only), the Book of the Watchers, Charles's four parts, 36 chapters and 248 verses.
+  // The book (citing the Geʽez only), the Book of the Watchers, Charles's four parts, 36 chapters and 248 verses (and, since stage 35, the Parables after them).
   const book = file.passages[0];
   assert.equal(book.key, "gnostic.1en.book");
   assert.ok(book.layers.some((l) => l.key === "gez" && l.content == null && l.language === "Geʽez"));
   assert.match(book.summary!, /composite Jewish apocalypse/);
   assert.match(book.summary!, /It is not a Gnostic text\.$/);
-  assert.match(book.notes!, /Remaining, listed and not imported: the Parables \(xxxvii–lxxi\)/);
+  assert.match(book.notes!, /Remaining, listed and not imported: the Book of the Heavenly Luminaries \(lxxii–lxxxii\)/);
   const parts = file.passages.filter((p) => p.parentKey === "gnostic.1en.watchers");
   assert.deepEqual(parts.map((p) => p.key), ["gnostic.1en.watchers.1-5", "gnostic.1en.watchers.6-11", "gnostic.1en.watchers.12-16", "gnostic.1en.watchers.17-36"]);
   const chapters = file.passages.filter((p) => p.divisionKind === "chapter");
-  assert.deepEqual(chapters.map((c) => c.key), Array.from({ length: 36 }, (_, i) => `gnostic.1en.${i + 1}`));
+  assert.deepEqual(chapters.map((c) => c.key), Array.from({ length: 71 }, (_, i) => `gnostic.1en.${i + 1}`));
   const verses = file.passages.filter((p) => p.divisionKind === "verse");
-  assert.equal(verses.length, 248);
-  assert.equal(BOOK_OF_ENOCH_UNITS.length, 248);
-  assert.equal(file.passages.length, 2 + 4 + 36 + 248);
-  const counts = chapters.map((c) => verses.filter((v) => v.parentKey === c.key).length);
+  assert.equal(verses.filter((v) => Number(v.parentKey!.split(".")[2]) <= 36).length, 248);
+  assert.equal(BOOK_OF_ENOCH_UNITS.filter((u) => Number(u.chapter) <= 36).length, 248);
+  assert.equal(file.passages.length, 2 + 4 + 36 + 248 + (1 + 4 + 3 + 35 + 294));
+  const counts = chapters.slice(0, 36).map((c) => verses.filter((v) => v.parentKey === c.key).length);
   assert.deepEqual(counts, [9, 3, 1, 1, 8, 8, 6, 4, 11, 22, 2, 6, 10, 25, 12, 4, 8, 16, 3, 8, 10, 14, 4, 6, 7, 6, 5, 3, 2, 3, 3, 6, 4, 3, 1, 4]);
   assert.deepEqual(verses.filter((v) => v.parentKey === "gnostic.1en.5").map((v) => v.label), ["v. 1", "v. 2", "v. 3", "v. 4", "v. 5", "v. 6–7", "v. 8", "v. 9"]);
-  assert.notEqual(deriveCompleteness(work, { importedUnits: 248, verifiedUnits: 0 }), "verified_against_edition");
+  assert.notEqual(deriveCompleteness(work, { importedUnits: 542, verifiedUnits: 0 }), "verified_against_edition");
   const text = (key: string) => file.passages.find((p) => p.key === `gnostic.1en.${key}`)!.layers.find((l) => l.key === "eng-1917")!.content!;
   for (const verse of verses) {
     assert.equal(verse.verificationStatus, "unverified", verse.key);
@@ -2839,12 +2839,12 @@ test("1 Enoch is imported as its own work: the Book of the Watchers, i–xxxvi, 
     // No OCR debris: no straight quotes, no stray marks, no doubled spaces, no hyphen breaks, no thick-type braces, no leftover verse numbers.
     assert.doesNotMatch(layer.content!, /"|™|_|�|\{|\}|\||  |\w- |[a-z]\. \d+\. [A-Z]/, verse.key);
   }
-  // Charles's signs are kept, and pair up (iii. 1 opens ⌜⌜ without closing it, as printed).
+  // Charles's signs are kept, and pair up (iii. 1 opens ⌜⌜ without closing it, and xxxix. 1 has three single daggers, as printed).
   for (const unit of BOOK_OF_ENOCH_UNITS) {
     const id = `${unit.chapter}.${unit.verse}`;
     assert.equal((unit.text.match(/\(/g) ?? []).length, (unit.text.match(/\)/g) ?? []).length, id);
     assert.equal((unit.text.match(/⟨/g) ?? []).length, (unit.text.match(/⟩/g) ?? []).length, id);
-    assert.equal((unit.text.match(/†/g) ?? []).length % 2, 0, id);
+    if (id !== "39.1") assert.equal((unit.text.match(/†/g) ?? []).length % 2, 0, id);
     if (id !== "3.1") assert.equal((unit.text.match(/⌜/g) ?? []).length, (unit.text.match(/⌝/g) ?? []).length, id);
   }
   assert.equal(BOOK_OF_ENOCH_UNITS.filter((u) => u.parallel).length, 14);
@@ -2864,6 +2864,81 @@ test("1 Enoch is imported as its own work: the Book of the Watchers, i–xxxvi, 
   assert.match(notes("1.9"), /Epistle of Jude/);
   assert.match(notes("6.6"), /thick type, as his emendation: 'Jared'/);
   assert.match(notes("22.2"), /side by side/);
+});
+
+test("1 Enoch's Parables (xxxvii–lxxi) are imported verse by verse in Charles's three parables, with his Noah fragments marked as he marks them, and dated only from what Charles, Oesterley and Wikipedia say", () => {
+  const file = corpusFor("gnostic.book-of-enoch")!;
+  const work = INVENTORY.find((w) => w.workKey === "gnostic.book-of-enoch")!;
+  assert.equal(work.inventoryVerified, false, "the whole book is not in");
+  assert.match(work.inventoryBasis, /The Parables, chapters xxxvii–lxxi, pp\. 56–95/);
+  const byKey = (key: string) => file.passages.find((p) => p.key === key)!;
+  const part = byKey("gnostic.1en.parables");
+  assert.equal(part.parentKey, "gnostic.1en.book");
+  assert.equal(part.divisionKind, "part");
+  assert.match(part.notes!, /Qumran/);
+  assert.match(part.notes!, /not checked at its sources/);
+  // The opening and the three parables, as Charles's headings divide them; the Noah fragments are sections without verses.
+  const sections = file.passages.filter((p) => p.parentKey === "gnostic.1en.parables");
+  assert.deepEqual(sections.map((p) => p.key), ["gnostic.1en.parables.37", "gnostic.1en.parables.38-44", "gnostic.1en.parables.45-57", "gnostic.1en.parables.58-71"]);
+  const noah = file.passages.filter((p) => p.key.startsWith("gnostic.1en.parables.noah-"));
+  assert.deepEqual(noah.map((p) => [p.key, p.parentKey]), [
+    ["gnostic.1en.parables.noah-54-7", "gnostic.1en.parables.45-57"],
+    ["gnostic.1en.parables.noah-60", "gnostic.1en.parables.58-71"],
+    ["gnostic.1en.parables.noah-65-69", "gnostic.1en.parables.58-71"],
+  ]);
+  assert.match(noah[0].label, /^liv\. 7–lv\. 2\. Noachic Fragment on the first World Judgement$/);
+  assert.match(noah[1].label, /^lx\. Book of Noah—a Fragment$/);
+  assert.match(noah[2].label, /Charles's table; no heading in the text/);
+  for (const fragment of noah) {
+    assert.equal(file.passages.filter((p) => p.parentKey === fragment.key).length, 0, fragment.key);
+    assert.match(fragment.dates![0].originalDateText, /Pre-Maccabean at the latest/);
+    assert.match(fragment.dates![0].evidence, /source analysis, a claim/);
+  }
+  // 35 chapters, 294 verses, in Charles's numbering.
+  const chapters = file.passages.filter((p) => p.divisionKind === "chapter" && Number(p.key.split(".")[2]) >= 37);
+  assert.deepEqual(chapters.map((c) => c.key), Array.from({ length: 35 }, (_, i) => `gnostic.1en.${i + 37}`));
+  const verses = file.passages.filter((p) => p.divisionKind === "verse" && Number(p.parentKey!.split(".")[2]) >= 37);
+  assert.equal(verses.length, 294);
+  assert.deepEqual(
+    chapters.map((c) => verses.filter((v) => v.parentKey === c.key).length),
+    [5, 6, 13, 10, 9, 3, 4, 1, 6, 8, 4, 10, 4, 5, 5, 9, 7, 10, 4, 8, 3, 6, 3, 25, 13, 16, 12, 2, 12, 3, 13, 5, 29, 4, 17]
+  );
+  for (const chapter of chapters) assert.ok(chapter.summary, chapter.key);
+  // lx. 25 stands after lx. 6, where Charles prints it; xxxix. 6–7 is one unit with his labels.
+  const lx = verses.filter((v) => v.parentKey === "gnostic.1en.60").map((v) => v.label);
+  assert.deepEqual(lx.slice(5, 8), ["lx. 6", "lx. 25", "lx. 7"]);
+  assert.ok(verses.some((v) => v.key === "gnostic.1en.39.6-7" && v.label === "xxxix. 6–7"));
+  const text = (key: string) => byKey(`gnostic.1en.${key}`).layers.find((l) => l.key === "eng-1917")!.content!;
+  const notes = (key: string) => byKey(`gnostic.1en.${key}`).notes ?? "";
+  assert.match(text("37.1"), /^THE PARABLES\.\nXXXVII–LXXI\.\n\nThe second vision which he saw, the vision of wisdom/);
+  assert.match(text("39.1"), /^XXXIX\. .*\n\n\[And it †shall come to pass in those days that elect and holy children †will descend/);
+  assert.match(text("46.1"), /And there I saw One, who had a head of days,\nAnd His head was white like wool,/);
+  assert.match(text("46.7"), /†And tread upon the earth and dwell upon it†/);
+  assert.match(text("51.1"), /And hell shall give back that which it owes\.\n5a\. For in those days the Elect One shall arise,$/);
+  assert.match(text("54.7"), /^LIV\. 7–LV\. 2\. Noachic Fragment on the first World Judgement\.\n\n‘And in those days shall punishment come/);
+  assert.match(text("60.1"), /^LX\. Book of Noah—a Fragment\.\nQuaking of the Heaven: Behemoth and Leviathan: the Elements\.\n\nIn the year five hundred/);
+  assert.match(text("60.1"), /in the life of †Enoch†\./);
+  assert.match(text("69.2"), /the first of them is Samjâzâ, .* the twenty-first †Azâzêl†\.$/);
+  assert.match(text("69.26"), /^Close of the Third Parable\.\n\nAnd there was great joy amongst them,/);
+  assert.match(text("71.13"), /\n\[Lost passage wherein the Son of Man was described as accompanying the Head of Days, .* as to who he was\.\]$/);
+  assert.match(text("71.14"), /‘This is the Son of Man who is born unto righteousness;/);
+  assert.doesNotMatch(text("52.1"), /EDD|¹/);
+  assert.match(notes("52.1"), /Only six are mentioned; see Charles’ note in his large edition\.—EDD\./);
+  assert.match(notes("39.1"), /single daggers before three words/);
+  assert.match(notes("39.1"), /† marks the word after it as corrupt/);
+  assert.match(notes("60.25"), /after verse 6/);
+  assert.match(notes("71.13"), /Charles's reconstruction, not part of the ancient text/);
+  assert.match(notes("56.5"), /misprinted '\.5'/);
+  assert.deepEqual(BOOK_OF_ENOCH_UNITS.find((u) => u.chapter === "71" && u.verse === "16")!.emended, ["his", "him", "him", "him", "him"]);
+  // Dates: Charles's (Oesterley, p. xiv) with the dissent he reports, and Wikipedia's, each a claim.
+  assert.deepEqual(part.dates!.map((d) => [d.role, d.startYear, d.endYear, d.sourceKey]), [
+    ["composition", -104, -63, "charles-1917-enoch"],
+    ["composition", -99, -99, "wikipedia-book-of-enoch"],
+  ]);
+  assert.match(part.dates![0].originalDateText, /circa 105-64 B\.C\. .*p\. xiv/);
+  assert.match(part.dates![0].evidence, /not earlier than Herod the Great/);
+  assert.match(part.dates![0].evidence, /A claim about the date of writing, not a fact/);
+  assert.match(part.dates![1].evidence, /second-hand/);
 });
 
 test("1 Enoch hangs off the existing Watchers record, whose dates are left as they are, and is dated from Charles's book and from what Wikipedia reports", () => {
@@ -2941,6 +3016,10 @@ test("1 Enoch's links are proposed resemblances, and none claims one text knew a
       ["gnostic.1en.7.2", "modern.scott.1896.11", "speculative_connection"],
       ["gnostic.1en.2.1", "modern.kyb.1908.11", "broad_thematic_resemblance"],
       ["gnostic.1en.7.6", "modern.vow.1885.kore.1", "symbolic_similarity"],
+      ["gnostic.1en.71.11", "gnostic.2en.22.10", "close_conceptual_parallel"],
+      ["gnostic.1en.71.11", "gnostic.ascisa.7.25", "close_conceptual_parallel"],
+      ["gnostic.1en.71.7", "gnostic.2en.20.1", "close_conceptual_parallel"],
+      ["gnostic.1en.65.6", "gnostic.ps.20", "close_conceptual_parallel"],
     ]
   );
   // Blavatsky's own distinction from the Watchers is reported, not overridden.
