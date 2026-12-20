@@ -2760,6 +2760,28 @@ export type TimelineDateClaim = {
   // the field carrying the educational weight.
   evidence: string | null;
   notes: string | null;
+  // EVIDENCE_STRENGTHS key (well_established … discredited): where scientific
+  // opinion stands on this claim. A label a researcher assigns, never a score.
+  // Optional on the type because claims created before the column existed are
+  // read through selects that may not name it. Null = not stated.
+  evidence_strength?: string | null;
+  // EVIDENCE_KINDS key: fossil, genetic, archaeological, geological,
+  // oral_religious. Null = not stated.
+  evidence_kind?: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+// STRUCTURED DETAIL FOR A RECORD — a species profile, a fossil discovery, a
+// milestone. One row per event at most, kept off timeline_events so the strip
+// never pays for it. Never holds dates. See HumanOriginsProfile in
+// src/lib/timeline/human-origins/profile.ts for the shape of `data`.
+export type TimelineEventProfile = {
+  event_id: string;
+  community_id: string;
+  created_by: string;
+  kind: "species" | "specimen" | "discovery" | "milestone" | "migration";
+  data: Record<string, unknown>;
   created_at: string;
   updated_at: string;
 };
@@ -4758,6 +4780,17 @@ export type Database = {
         };
         Update: Partial<TimelineTextImportRun>;
         Relationships: [];
+      };
+      timeline_event_profiles: {
+        Row: TimelineEventProfile;
+        Insert: Partial<TimelineEventProfile> & {
+          event_id: string;
+          community_id: string;
+          created_by: string;
+          kind: TimelineEventProfile["kind"];
+        };
+        Update: Partial<TimelineEventProfile>;
+        Relationships: [FKey<"event_id", "timeline_events">, FKey<"created_by", "profiles">];
       };
       timeline_measurement_claims: {
         Row: TimelineMeasurementClaim;

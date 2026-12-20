@@ -41,6 +41,7 @@ import { BENIN_DAHOMEY_EVENTS } from "./benin-dahomey-seed";
 import { BENIN_VODUN_EVENTS } from "./benin-vodun-seed";
 import { BENIN_ATLANTIC_EVENTS } from "./benin-atlantic-seed";
 import { VODUN_DIASPORA_EVENTS } from "./vodun-diaspora-seed";
+import { HUMAN_MIGRATION_EVENTS, HUMAN_ORIGINS_EVENTS } from "./human-origins-seed";
 import { PERIODS } from "./period-seed";
 import { REWRITING_EVENTS } from "./rewriting-history-seed";
 
@@ -59,6 +60,8 @@ const ALL: SeedEvent[] = [
   ...LEMURIA_EVENTS,
   ...HANNIBAL_EVENTS,
   ...DEEP_TIME_EVENTS,
+  ...HUMAN_ORIGINS_EVENTS,
+  ...HUMAN_MIGRATION_EVENTS,
   ...EARLY_SAPIENS_EVENTS,
   // EVERY DATASET THAT CARRIES PICTURES HAS TO BE IN THIS LIST, and nothing
   // enforces that but remembering. A dataset left out is not a failing test,

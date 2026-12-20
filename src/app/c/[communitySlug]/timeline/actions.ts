@@ -71,6 +71,18 @@ import { SACRED_TREES_EVENTS, SACRED_TREES_SOURCES, SACRED_TREES_TRACK } from "@
 import { OKOMILO_EVENTS, OKOMILO_LINKS, OKOMILO_SOURCES, OKOMILO_TRACK } from "@/lib/timeline/okomilo-avhianwu-benin-seed";
 import { MOORS_EVENTS, MOORS_LINKS, MOORS_SOURCES, MOORS_TRACK } from "@/lib/timeline/moors-origins-seed";
 import {
+  HUMAN_MIGRATION_ALSO_IN_TRACK,
+  HUMAN_MIGRATION_EVENTS,
+  HUMAN_MIGRATION_LINKS,
+  HUMAN_MIGRATION_SEED_SOURCES,
+  HUMAN_MIGRATION_TRACK,
+  HUMAN_ORIGINS_ALSO_IN_TRACK,
+  HUMAN_ORIGINS_EVENTS,
+  HUMAN_ORIGINS_LINKS,
+  HUMAN_ORIGINS_SEED_SOURCES,
+  HUMAN_ORIGINS_TRACK,
+} from "@/lib/timeline/human-origins-seed";
+import {
   SERPENT_CIVILIZATIONS_TRACK,
   SERPENT_EVENTS,
   SERPENT_LINKS,
@@ -1375,11 +1387,21 @@ async function seedDataset(
      * them all inside this one request would outlast it.
      */
     copyPicturesLater?: boolean;
+    /** Slugs of records other datasets seeded, to be filed in this lane too. Never duplicated. */
+    alsoInTrack?: string[];
   }
 ): Promise<
   { error: string } | { ok: true; added: number; skipped: number; failed: number; repaired: number; linked: number }
 > {
-  const { events: seedEvents, sources: seedSources, track, label, links: seedLinks = [], copyPicturesLater = false } = dataset;
+  const {
+    events: seedEvents,
+    sources: seedSources,
+    track,
+    label,
+    links: seedLinks = [],
+    copyPicturesLater = false,
+    alsoInTrack = [],
+  } = dataset;
 
   // --- The lane -------------------------------------------------------------
   const { data: existingTrack } = await supabase
@@ -1546,6 +1568,10 @@ async function seedDataset(
       chronology: claim.chronology,
       evidence: claim.evidence,
       notes: claim.notes ?? null,
+      // Only sent when the seed sets them, so a dataset written before these
+      // columns existed sends exactly the row it always did.
+      ...(claim.evidenceStrength ? { evidence_strength: claim.evidenceStrength } : {}),
+      ...(claim.evidenceKind ? { evidence_kind: claim.evidenceKind } : {}),
     }));
 
     const { data: insertedClaims, error: claimError } = await supabase
@@ -1750,6 +1776,23 @@ async function seedDataset(
       if (citationError) console.error(`${label} citations failed:`, JSON.stringify(citationError));
     }
 
+    // STRUCTURED PROFILE (Human Origins). Optional and non-fatal, like
+    // measurements: a record missing its profile is less complete, not
+    // undrawable, and its dates are claims either way.
+    if (seed.profile) {
+      const { error: profileError } = await supabase.from("timeline_event_profiles").upsert(
+        {
+          event_id: event.id,
+          community_id: community.id,
+          created_by: userId,
+          kind: seed.profile.kind,
+          data: seed.profile.data,
+        },
+        { onConflict: "event_id", ignoreDuplicates: true }
+      );
+      if (profileError) console.error(`${label} profile failed:`, JSON.stringify(profileError));
+    }
+
     if (trackId) {
       await supabase
         .from("timeline_event_tracks")
@@ -1757,6 +1800,61 @@ async function seedDataset(
     }
 
     added++;
+  }
+
+  // --- Profiles for records that were already here ----------------------------
+  //
+  // A record reused from another dataset (Homo heidelbergensis from Deep time,
+  // Jebel Irhoud from the Moors) is skipped above because it exists — but this
+  // dataset brings it a structured profile, which is added if it has none.
+  // Never overwritten: ignoreDuplicates leaves any existing profile alone.
+  const presentWithProfile = seedEvents.filter((seed) => present.has(seed.slug) && seed.profile);
+  if (presentWithProfile.length > 0) {
+    const { data: presentIds } = await supabase
+      .from("timeline_events")
+      .select("id, slug")
+      .eq("community_id", community.id)
+      .in("slug", presentWithProfile.map((seed) => seed.slug));
+    const idBySlug = new Map((presentIds ?? []).map((row) => [row.slug, row.id]));
+    const profileRows = presentWithProfile.flatMap((seed) => {
+      const eventId = idBySlug.get(seed.slug);
+      return eventId && seed.profile
+        ? [{ event_id: eventId, community_id: community.id, created_by: userId, kind: seed.profile.kind, data: seed.profile.data }]
+        : [];
+    });
+    if (profileRows.length > 0) {
+      const { error: profileError } = await supabase
+        .from("timeline_event_profiles")
+        .upsert(profileRows, { onConflict: "event_id", ignoreDuplicates: true });
+      if (profileError) console.error(`${label} profiles for present records failed:`, JSON.stringify(profileError));
+    }
+  }
+
+  // --- Records another dataset already seeded, filed in this lane too -------
+  //
+  // A record that exists already (Jebel Irhoud from the Moors track, the
+  // first arrival in Sahul from Early Australia) is NOT written a second time.
+  // It is added to this lane as well, so the lane reads whole without a
+  // duplicate. Absent records are skipped; nothing is ever removed.
+  if (trackId && alsoInTrack.length > 0) {
+    const { data: shared } = await supabase
+      .from("timeline_events")
+      .select("id")
+      .eq("community_id", community.id)
+      .in("slug", alsoInTrack);
+    const sharedIds = (shared ?? []).map((row) => row.id);
+    if (sharedIds.length > 0) {
+      const { data: already } = await supabase
+        .from("timeline_event_tracks")
+        .select("event_id")
+        .eq("track_id", trackId)
+        .in("event_id", sharedIds);
+      const have = new Set((already ?? []).map((row) => row.event_id));
+      const rows = sharedIds
+        .filter((id) => !have.has(id))
+        .map((id) => ({ event_id: id, track_id: trackId!, community_id: community.id }));
+      if (rows.length > 0) await supabase.from("timeline_event_tracks").insert(rows);
+    }
   }
 
   // --- The relationships ----------------------------------------------------
@@ -1946,6 +2044,10 @@ export async function seedTimePeriods(communitySlug: string) {
       chronology: claim.chronology,
       evidence: claim.evidence,
       notes: claim.notes ?? null,
+      // Only sent when the seed sets them, so a dataset written before these
+      // columns existed sends exactly the row it always did.
+      ...(claim.evidenceStrength ? { evidence_strength: claim.evidenceStrength } : {}),
+      ...(claim.evidenceKind ? { evidence_kind: claim.evidenceKind } : {}),
     }));
 
     const { data: insertedClaims, error: claimError } = await supabase
@@ -2121,6 +2223,8 @@ type SeedDatasetSpec = {
 const SEEDED_DATASETS: SeedDatasetSpec[] = [
   { label: "Okomilo family, Ogbona and Avhianwu (Kingdom of Benin, Nigeria)", track: OKOMILO_TRACK, events: OKOMILO_EVENTS, sources: OKOMILO_SOURCES, links: OKOMILO_LINKS },
   { label: "Origins of the Moors", track: MOORS_TRACK, events: MOORS_EVENTS, sources: MOORS_SOURCES, links: MOORS_LINKS },
+  { label: "Human Origins & Evolution", track: HUMAN_ORIGINS_TRACK, events: HUMAN_ORIGINS_EVENTS, sources: HUMAN_ORIGINS_SEED_SOURCES, links: HUMAN_ORIGINS_LINKS },
+  { label: "Human Migration", track: HUMAN_MIGRATION_TRACK, events: HUMAN_MIGRATION_EVENTS, sources: HUMAN_MIGRATION_SEED_SOURCES, links: HUMAN_MIGRATION_LINKS },
   { label: "B\u00e9nin before the kingdoms: archaeology, environment, peoples", track: BENIN_DEEP_PAST_TRACK, events: BENIN_DEEP_PAST_EVENTS, sources: BENIN_DEEP_PAST_SOURCES, links: BENIN_DEEP_PAST_LINKS },
   { label: "Dahomey: rulers, Abomey, the Agojie and the wars", track: BENIN_DAHOMEY_TRACK, events: BENIN_DAHOMEY_EVENTS, sources: BENIN_DAHOMEY_SOURCES, links: BENIN_DAHOMEY_LINKS },
   { label: "Vodun: cosmology, ritual, Fa, and the Atlantic", track: BENIN_VODUN_TRACK, events: BENIN_VODUN_EVENTS, sources: BENIN_VODUN_SOURCES, links: BENIN_VODUN_LINKS },
@@ -3538,6 +3642,50 @@ export async function seedMoorsOriginsDataset(communitySlug: string) {
   });
   revalidatePath(timelinePath(community.slug));
   return result;
+}
+
+/**
+ * Human Origins & Evolution and Human Migration: 27 species, 22 fossil finds
+ * (each a specimen-age record and a discovery-date record), 20 early
+ * achievements, disputed claims, and the spread of humans across the world.
+ * Two tracks, seeded one after the other. Records other datasets already hold
+ * are reused, never duplicated. See human-origins-seed.ts.
+ */
+export async function seedHumanOriginsDataset(communitySlug: string) {
+  const context = await requireTimelineWriter(communitySlug);
+  if ("error" in context) return context;
+  const { supabase, community, userId, isStaff } = context;
+  if (!isStaff) return { error: "Only staff can add this dataset." };
+  const origins = await seedDataset(supabase, community, userId, {
+    events: HUMAN_ORIGINS_EVENTS,
+    sources: HUMAN_ORIGINS_SEED_SOURCES,
+    track: HUMAN_ORIGINS_TRACK,
+    links: HUMAN_ORIGINS_LINKS,
+    label: "Human Origins & Evolution",
+    alsoInTrack: HUMAN_ORIGINS_ALSO_IN_TRACK,
+    // Over 80 pictures: staff press "Bring hotlinked pictures in" afterwards.
+    copyPicturesLater: true,
+  });
+  if ("error" in origins) return origins;
+  const migration = await seedDataset(supabase, community, userId, {
+    events: HUMAN_MIGRATION_EVENTS,
+    sources: HUMAN_MIGRATION_SEED_SOURCES,
+    track: HUMAN_MIGRATION_TRACK,
+    links: HUMAN_MIGRATION_LINKS,
+    label: "Human Migration",
+    alsoInTrack: HUMAN_MIGRATION_ALSO_IN_TRACK,
+    copyPicturesLater: true,
+  });
+  revalidatePath(timelinePath(community.slug));
+  if ("error" in migration) return migration;
+  return {
+    ok: true as const,
+    added: origins.added + migration.added,
+    skipped: origins.skipped + migration.skipped,
+    failed: origins.failed + migration.failed,
+    repaired: origins.repaired + migration.repaired,
+    linked: origins.linked + migration.linked,
+  };
 }
 
 /**
