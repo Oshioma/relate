@@ -42,6 +42,7 @@ import { BENIN_VODUN_EVENTS } from "./benin-vodun-seed";
 import { BENIN_ATLANTIC_EVENTS } from "./benin-atlantic-seed";
 import { VODUN_DIASPORA_EVENTS } from "./vodun-diaspora-seed";
 import { PERIODS } from "./period-seed";
+import { REWRITING_EVENTS } from "./rewriting-history-seed";
 
 const ALL: SeedEvent[] = [
   ...FLOOD_PHYSICAL_EVENTS,
@@ -84,6 +85,7 @@ const ALL: SeedEvent[] = [
   ...BENIN_VODUN_EVENTS,
   ...BENIN_ATLANTIC_EVENTS,
   ...VODUN_DIASPORA_EVENTS,
+  ...REWRITING_EVENTS,
 ];
 
 const PICTURES = ALL.flatMap((event) =>

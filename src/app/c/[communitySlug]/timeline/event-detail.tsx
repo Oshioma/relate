@@ -1,5 +1,6 @@
 "use client";
 
+import { FollowTheStory } from "./follow-the-story";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import Link from "@/components/ui/link";
@@ -586,6 +587,8 @@ export function EventDetail({
           })}
         </div>
       )}
+
+      <FollowTheStory communitySlug={communitySlug} eventId={event.id} eventSlug={event.slug} />
 
       {/* ---- Proposed dates ------------------------------------------------ */}
       <div className="mt-8">

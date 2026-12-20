@@ -56,6 +56,7 @@ import { SACRED_TREES_ANCHOR_SLUG } from "@/lib/timeline/sacred-trees-seed";
 import { OKOMILO_ANCHOR_SLUG } from "@/lib/timeline/okomilo-avhianwu-benin-seed";
 import { MOORS_ANCHOR_SLUG } from "@/lib/timeline/moors-origins-seed";
 import { SERPENT_CIVILIZATIONS_ANCHOR_SLUG } from "@/lib/timeline/serpent-civilizations-seed";
+import { REWRITING_ANCHOR_SLUG } from "@/lib/timeline/rewriting-history/shared";
 import { BENIN_DEEP_PAST_ANCHOR_SLUG } from "@/lib/timeline/benin-deep-past-seed";
 import { BENIN_DAHOMEY_ANCHOR_SLUG } from "@/lib/timeline/benin-dahomey-seed";
 import { BENIN_VODUN_ANCHOR_SLUG } from "@/lib/timeline/benin-vodun-seed";
@@ -168,6 +169,7 @@ export default async function TimelinePage({
     hasOkomilo,
     hasMoorsOrigins,
     hasSerpentCivilizations,
+    hasRewritingHistory,
     hasBeninDeepPast,
     hasBeninDahomey,
     hasBeninVodun,
@@ -237,6 +239,7 @@ export default async function TimelinePage({
     isStaff ? hasTimelineEvent(supabase, community.id, OKOMILO_ANCHOR_SLUG) : Promise.resolve(true),
     isStaff ? hasTimelineEvent(supabase, community.id, MOORS_ANCHOR_SLUG) : Promise.resolve(true),
     isStaff ? hasTimelineEvent(supabase, community.id, SERPENT_CIVILIZATIONS_ANCHOR_SLUG) : Promise.resolve(true),
+    isStaff ? hasTimelineEvent(supabase, community.id, REWRITING_ANCHOR_SLUG) : Promise.resolve(true),
     isStaff ? hasTimelineEvent(supabase, community.id, BENIN_DEEP_PAST_ANCHOR_SLUG) : Promise.resolve(true),
     isStaff ? hasTimelineEvent(supabase, community.id, BENIN_DAHOMEY_ANCHOR_SLUG) : Promise.resolve(true),
     isStaff ? hasTimelineEvent(supabase, community.id, BENIN_VODUN_ANCHOR_SLUG) : Promise.resolve(true),
@@ -336,6 +339,7 @@ export default async function TimelinePage({
         hasOkomilo={hasOkomilo}
         hasMoorsOrigins={hasMoorsOrigins}
         hasSerpentCivilizations={hasSerpentCivilizations}
+        hasRewritingHistory={hasRewritingHistory}
         hasBeninDeepPast={hasBeninDeepPast}
         hasBeninDahomey={hasBeninDahomey}
         hasBeninVodun={hasBeninVodun}
