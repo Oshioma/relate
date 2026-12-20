@@ -5,6 +5,7 @@ import Link from "@/components/ui/link";
 import { useRouter } from "next/navigation";
 import {
   BookOpenText,
+  History,
   ChevronDown,
   Globe2,
   Hash,
@@ -85,6 +86,7 @@ import {
   seedOkomiloDataset,
   seedMoorsOriginsDataset,
   seedSerpentCivilizationsDataset,
+  seedRewritingOfHistoryDataset,
   seedBeninDeepPastDataset,
   seedBeninDahomeyDataset,
   seedBeninVodunDataset,
@@ -334,6 +336,7 @@ export function TimelineView({
   hasOkomilo,
   hasMoorsOrigins,
   hasSerpentCivilizations,
+  hasRewritingHistory,
   hasBeninDeepPast,
   hasBeninDahomey,
   hasBeninVodun,
@@ -415,6 +418,7 @@ export function TimelineView({
   hasOkomilo: boolean;
   hasMoorsOrigins: boolean;
   hasSerpentCivilizations: boolean;
+  hasRewritingHistory: boolean;
   hasBeninDeepPast: boolean;
   hasBeninDahomey: boolean;
   hasBeninVodun: boolean;
@@ -1767,6 +1771,17 @@ export function TimelineView({
           Ancient texts
         </Link>
 
+        {/* THE REWRITING OF HISTORY. The history of how these records came to
+            be told the way they are: its stories run across the strip at their
+            own dates, and the collection is where each is followed and compared. */}
+        <Link
+          href={`/c/${communitySlug}/timeline/rewriting-history`}
+          className="inline-flex items-center gap-1.5 rounded-full bg-muted/60 px-3.5 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+        >
+          <History className="h-4 w-4" />
+          The Rewriting of History
+        </Link>
+
         <Link
           href={`/c/${communitySlug}/timeline/map`}
           className="hidden items-center gap-1.5 rounded-full bg-muted/60 px-3.5 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground sm:inline-flex"
@@ -2402,6 +2417,25 @@ export function TimelineView({
           })}
         >
           The deep human history of North Africa, from the Jebel Irhoud fossils of about 315,000 years ago through Taforalt, the Green Sahara, the Libyans of the Egyptian records, Carthage and the Etruscans, Numidia and Mauretania, the Garamantes and Roman Africa, to Tariq ibn Ziyad&apos;s crossing into Iberia in 711. Nobody before the Latin name Mauri existed is called a Moor; disputed theories sit in their own lane with the case for, the case against and the current scholarly view.
+        </DatasetOffer>
+      )}
+
+      {isStaff && !hasRewritingHistory && (
+        <DatasetOffer
+          title="Add The Rewriting of History?"
+          busyLabel="Adding the collection…"
+          label="Add The Rewriting of History"
+          onAdd={() => new Promise<void>((resolve) => {
+            startSeed(async () => {
+              const result = await seedRewritingOfHistoryDataset(communitySlug);
+              if (result && "error" in result) setSeedError(result.error);
+              setReloadToken((token) => token + 1);
+              router.refresh();
+              resolve();
+            });
+          })}
+        >
+          A research collection about how history has been retold: each subject is a story laid across the timeline at its own dates — what happened, the earliest account, who changed the telling and when, what evidence emerged, and what is still unknown — with accounts to compare side by side, the people and institutions involved, and an evidence classification that keeps the kind of claim apart from how well it is supported. Starts with Great Zimbabwe. Press again after each new batch is merged; it only adds what is missing.
         </DatasetOffer>
       )}
 
