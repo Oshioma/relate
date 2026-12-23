@@ -38,7 +38,7 @@ export const BOUTIQUE_GUIDE: HotelGuideDefinition = {
   categoryCaveat: CATEGORY_CAVEAT,
   featuredSection: {
     title: "Featured boutique hotels",
-    blurb: "Twelve exceptional small hotels and villa retreats, from an eight-room adults-only hideaway to architectural landmarks. Listed in no particular order of merit.",
+    blurb: "Thirteen exceptional small hotels and villa retreats, from an eight-room adults-only hideaway to architectural landmarks. Listed in no particular order of merit.",
     navGroup: "Featured hotels",
   },
   moreSection: {

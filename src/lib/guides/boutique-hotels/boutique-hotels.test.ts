@@ -31,16 +31,16 @@ const photo = (src: string, extra: Partial<GuidePhoto> = {}): GuidePhoto => ({
   ...extra,
 });
 
-test("the guide has the 12 featured hotels and 10 more gems from the brief, in order", () => {
+test("the guide has the 13 featured hotels and 10 more gems from the brief, in order", () => {
   assert.deepEqual(
     FEATURED_HOTELS.map((h) => h.key),
-    ["passion", "kilindi", "amani", "zanzibari", "xanadu", "sharazad", "the-palms", "pongwe-island", "white-sand", "qambani", "upendo", "zanzi"]
+    ["passion", "kilindi", "amani", "zanzibari", "xanadu", "sharazad", "the-palms", "pongwe-island", "white-sand", "qambani", "upendo", "zanzi", "kai"]
   );
   assert.deepEqual(
     MORE_GEMS.map((h) => h.key),
     ["z-hotel", "dhow-inn", "african-bungalows", "savera", "casa-paradis", "kupaga", "marafiki", "neela", "ocean-boutique", "be-zanzibar"]
   );
-  assert.equal(keys.size, 22, "hotel keys are unique");
+  assert.equal(keys.size, 23, "hotel keys are unique");
   assert.ok(FEATURED_HOTELS.every((h) => h.tier === "featured") && MORE_GEMS.every((h) => h.tier === "gem"));
 });
 

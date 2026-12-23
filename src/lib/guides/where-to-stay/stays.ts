@@ -79,6 +79,18 @@ export const STAYS: Record<string, StayRecommendation[]> = {
       positionNote: "On the shoreline with a jetty, but the water in front is tidal and not ideal for swimming.",
     },
     {
+      name: "Kai Zanzibar Hotel & Spa",
+      type: "Adults-only boutique hotel",
+      price: "$$",
+      suits: "Honeymooners and couples who want privacy, a private pool and a calm, alcohol-free stay",
+      why: "A small adults-only hotel of thatched villas with their own plunge pools, plus simpler garden bungalows, around a long central pool, with a spa and lots of African art. Bed and breakfast with a halal kitchen; no alcohol is served, but you can bring your own.",
+      position: "short-walk",
+      positionNote: "A few minutes' walk from Nungwi Beach, near the Baraka natural aquarium.",
+      website: "https://kaizanzibar.com/",
+      disclosure: "The hotel's founder wrote to Mzungu Zanzibar about this guide. Inclusion is never paid for.",
+      verificationNote: "Only a handful of guest reviews so far, as it's new. They're positive.",
+    },
+    {
       name: "Nungwi House",
       type: "Guesthouse",
       price: "$",
