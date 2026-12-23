@@ -88,7 +88,6 @@ export const STAYS: Record<string, StayRecommendation[]> = {
       positionNote: "A few minutes' walk from Nungwi Beach, near the Baraka natural aquarium.",
       website: "https://kaizanzibar.com/",
       disclosure: "The hotel's founder wrote to Mzungu Zanzibar about this guide. Inclusion is never paid for.",
-      verificationNote: "Only a handful of guest reviews so far, as it's new. They're positive.",
     },
     {
       name: "Nungwi House",

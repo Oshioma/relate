@@ -642,8 +642,6 @@ export const FEATURED_HOTELS: Hotel[] = [
       "Not beachfront — the sea is a few minutes' walk away.",
       "No alcohol is served on site. Bring your own if you'd like a drink with dinner.",
       "Spa treatments and floating breakfasts cost extra.",
-      "It's new, so there are only a handful of guest reviews so far. They're positive, though one guest reported a shower problem.",
-      "Booking sites describe it as three-star; the hotel calls itself four-star.",
     ],
     website: "https://kaizanzibar.com/",
     mapsUrl: maps("Kai Zanzibar Hotel & Spa", "Nungwi"),
