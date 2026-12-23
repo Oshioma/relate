@@ -623,7 +623,6 @@ export const FEATURED_HOTELS: Hotel[] = [
       { label: "Board", value: "Bed and breakfast; à la carte restaurant" },
       { label: "Food and drink", value: "Halal kitchen (no pork). No alcohol served; you're welcome to bring your own" },
       { label: "Spa", value: "Yes — Kai Spa" },
-      { label: "How it came to us", value: "The founder wrote to Mzungu Zanzibar about this guide. Inclusion is never paid for." },
     ],
     description: [
       "Kai is a small, adults-only hotel tucked into a garden in Nungwi, set back a few minutes' walk from the beach. Thatched villas sit around a long, curving pool, and the two villa types — the Kai Superior Villa and the larger Kai Royal Villa — each come with their own private plunge pool and garden terrace. The Kai Bungalows are simpler garden rooms without a private pool, facing the main one.",
