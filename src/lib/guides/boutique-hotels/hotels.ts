@@ -2,7 +2,7 @@ import type { Hotel } from "@/lib/guides/hotel-guide/types";
 import { AREA } from "./photos";
 import { HOTEL_PHOTOS } from "./hotel-photos";
 
-// THE HOTELS — 12 featured, 10 shorter "more gems".
+// THE HOTELS — 13 featured, 10 shorter "more gems".
 //
 // Facts in `facts`, and anything stated as fact in the prose, were checked on
 // the date in `verification` against the hotel's own published pages and at
@@ -603,6 +603,65 @@ export const FEATURED_HOTELS: Hotel[] = [
       checkedOn: CHECKED,
       gaps: [],
       sources: ["https://www.zanziresort.com/", "https://www.zanziresort.com/dining", "https://oyster.com/zanzibar/hotels/zanzi-resort"],
+    },
+  },
+  {
+    key: "kai",
+    name: "Kai Zanzibar Hotel & Spa",
+    area: "Nungwi",
+    coast: "North tip",
+    tier: "featured",
+    positioning: "A quiet, adults-only hideaway of private-pool villas, a short walk from Nungwi's beach.",
+    style: "Earthy boutique, with African art throughout",
+    atmosphere: "Calm, private and alcohol-free",
+    bestFor: ["Honeymooners", "Couples", "Halal and alcohol-free stays", "A quiet base in Nungwi"],
+    price: "$$",
+    facts: [
+      { label: "Size", value: "About 12 rooms (as listed by Hotels.com)" },
+      { label: "Adults only", value: "Yes, strictly" },
+      { label: "Rooms", value: "Kai Superior and Kai Royal Villas with private pools; Kai Bungalows without (all one bedroom, king bed, air conditioning)" },
+      { label: "Board", value: "Bed and breakfast; à la carte restaurant" },
+      { label: "Food and drink", value: "Halal kitchen (no pork). No alcohol served; you're welcome to bring your own" },
+      { label: "Spa", value: "Yes — Kai Spa" },
+      { label: "How it came to us", value: "The founder wrote to Mzungu Zanzibar about this guide. Inclusion is never paid for." },
+    ],
+    description: [
+      "Kai is a small, adults-only hotel tucked into a garden in Nungwi, set back a few minutes' walk from the beach. Thatched villas sit around a long, curving pool, and the two villa types — the Kai Superior Villa and the larger Kai Royal Villa — each come with their own private plunge pool and garden terrace. The Kai Bungalows are simpler garden rooms without a private pool, facing the main one.",
+      "The look is warm and handmade: carved wood, woven textiles, macramé, stone bathrooms with open showers, and a collection of African art that runs through the rooms. Add a spa, a poolside mocktail bar and floating breakfasts served in your own pool, and it's built squarely for couples who want privacy and slow days rather than a beach party.",
+    ],
+    whyIncluded:
+      "Nungwi is the island's busiest village, and genuinely quiet, adults-only places to stay there are rare. Kai pairs that calm with private-pool villas at a mid-range price, and it's one of the few boutique hotels on the island that is fully halal and alcohol-free, which some couples are specifically looking for.",
+    whatsDifferent:
+      "It's alcohol-free and halal, with a mocktail bar in place of a cocktail list — but you can bring your own drinks, so it works for couples whether they drink or not. Private pools at this size and price are unusual in the north.",
+    food: "Breakfast is included, and the à la carte restaurant serves local and international dishes from a halal kitchen (no pork or ham). There's no bar serving alcohol; the poolside bar makes fresh mocktails, and guests may bring their own drinks. Floating breakfasts in your villa pool can be arranged for an extra charge. Recent guest reviews single out the breakfast.",
+    beach:
+      "Kai isn't on the sand. The hotel describes Nungwi Beach as a short walk away; one booking site puts it at around 260 m and one guest at about five minutes on foot. Nungwi's west-facing beaches generally offer easier swimming through the tides than the east coast, but check a tide table for your dates and ask the hotel which stretch of beach is closest. In between, your own pool does the work.",
+    nearby:
+      "It's close to the Baraka natural aquarium, where you can swim with sea turtles in a natural tidal pool, and within walking distance of Nungwi's restaurants, dhow builders and sunset cruises. Kendwa's wider beach is about 15 minutes away by taxi, and the hotel can arrange tours to Mnemba, Stone Town and beyond. The drive from the airport takes about an hour and a half.",
+    considerations: [
+      "Not beachfront — the sea is a few minutes' walk away.",
+      "No alcohol is served on site. Bring your own if you'd like a drink with dinner.",
+      "Spa treatments and floating breakfasts cost extra.",
+      "It's new, so there are only a handful of guest reviews so far. They're positive, though one guest reported a shower problem.",
+      "Booking sites describe it as three-star; the hotel calls itself four-star.",
+    ],
+    website: "https://kaizanzibar.com/",
+    mapsUrl: maps("Kai Zanzibar Hotel & Spa", "Nungwi"),
+    photos: HOTEL_PHOTOS["kai"] ?? [],
+    areaPhotos: [AREA.nungwiMain, AREA.nungwiDhow],
+    verification: {
+      status: "partial",
+      checkedOn: "2026-12-23",
+      gaps: ["exact room count (one booking site)", "exact walking distance to the beach (sources give 260–700 m)", "opening date"],
+      sources: [
+        "https://kaizanzibar.com/",
+        "https://kaizanzibar.com/faq",
+        "https://kaizanzibar.com/stay/kai-royal-villa",
+        "https://kaizanzibar.com/stay/kai-superior-villa",
+        "https://kaizanzibar.com/stay/kai-bungalow",
+        "https://www.hotels.com/ho3708015232",
+        "https://www.expedia.co.uk/Nungwi-Hotels-Kai-Zanzibar-Hotel-And-Spa.h115844226.Hotel-Information",
+      ],
     },
   },
 ];

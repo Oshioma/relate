@@ -46,7 +46,7 @@ export const CATEGORIES: StayCategory[] = [
     id: "romantic-honeymoon",
     title: "Romantic honeymoon",
     blurb: "Intimate settings, beautiful rooms and the feeling of having the place to yourselves.",
-    hotelKeys: ["passion", "kilindi", "xanadu", "the-palms"],
+    hotelKeys: ["passion", "kilindi", "xanadu", "the-palms", "kai"],
   },
   {
     id: "extraordinary-architecture",
@@ -183,7 +183,7 @@ export const ITINERARY = {
       where: "Nungwi or Kendwa",
       focus: ["Swimming at any time of day", "Sunsets over the sea", "Restaurants and beach bars", "Dhow cruises and snorkelling trips", "Romantic dinners"],
       body: "Start where swimming is easiest and there's most to do. Watch the sunset from the beach, take a sunset dhow, snorkel off Mnemba or Tumbatu, and choose from the biggest spread of restaurants on the island.",
-      suggestions: ["kilindi", "zanzibari", "z-hotel", "african-bungalows"],
+      suggestions: ["kilindi", "zanzibari", "kai", "z-hotel", "african-bungalows"],
     },
     {
       nights: "Four nights",
